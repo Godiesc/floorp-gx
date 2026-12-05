@@ -1,938 +1,1087 @@
-/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text.
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text.
    https://github.com/Godiesc/firefox-gx */
 
-@media (prefers-color-scheme: dark){:root{ scrollbar-color: #38375580 #18173530 !important; }}      /* Scroll bar color */
-@media(prefers-color-scheme: light){:root{ scrollbar-color: #d8d9da #f4f2f7!important; }}           /* Scroll bar color */
-/**{ scrollbar-width: thin !important}*/                                                            /* Smaller Scroll bar */
+/* Styles for all 'about' pages \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@-moz-document url-prefix(about:) {
+    :root {
+        --color-accent-primary: var(--general-color) !important;                                    /* Main Accent color */
 
-@-moz-document url(chrome://browser/content/browser.xul), url(about:newtab), url(about:home), url(about:privatebrowsing) {
+        --border-radius-large: var(--my-border-radius) !important;                                  /* Roundness of all elements */
+        --border-radius-medium: calc(var(--border-radius-large) - 2px) !important;                  /* Roundness of all elements */
+
+        --button-background-color-primary: var(--color-accent-primary) !important;                  /* Primary button background */
+        --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;      /* Primary button background on 'hover' */
+        --button-background-color-primary-active: var(--color-accent-primary-active) !important;    /* Primary button background on 'hover' */
+        --button-text-color-primary: contrast-color(var(--color-accent-primary-hover)) !important;  /* Primary button text color */
+        --button-border-color-primary: var(--general-color) !important;                             /* Primary button border color */
+        --button-border-color-primary-hover: var(--color-accent-primary-hover) !important;          /* Primary button border color */
+        --button-border-color-primary-active: var(--color-accent-primary-active) !important;        /* Primary button border color */
+        --button-background-color-hover: color-mix(in srgb, 
+            var(--general-color), var(--button-background-color-menu)) !important;                  /* Normal button background on 'hover' */
+        --button-background-color-active: var(--color-accent-primary-medium) !important;            /* Normal button background on 'active' */
+        --button-border-color: var(--my-smooth-border-color) !important;                            /* Normal Button border color */
+        --button-border-color-ghost: transparent !important;                                        /* Ghost Button border color */
+        --button-border-color-hover: var(--color-accent-primary-xsmall) !important;                 /* Normal Button border color on 'hover' */
+        --button-border-radius: var(--border-radius-xsmall) !important;                             /* Normal button roundness */
+        
+        --border-color-interactive-hover: transparent !important;                                   /* 'select' - combobox border color when 'hover' */
+        
+        --select-background-color: var(--button-background-color) !important;                       /* Background color e.g. select a coockie site */
+
+        --customize-menu-bg: var(--newtab-background-color-secondary) !important;                   /* Slider background - !important - same variable into the slider class */
+        --my-box-button-background-color: color-mix(in srgb,                                        /* Variable used to in other 'about:' pages to fill 'Manage' buttons */
+            var(--customize-menu-bg, #181d25) 94%, 
+            var(--my-scheme-color), var(--general-color)) !important;
+
+        /* Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+        --toolbarbutton-icon-fill-attention: unset !important;                                                  /* Remove unwanted accent color in 'about:preferences' */
+        --color-accent-primary-selected: var(--general-color) !important;                                       /* Accent color bg into combobox */
+        --text-color-accent-primary-selected: var(--color-white) !important;                                    /* Accent color text */
+
+        --background-color-box: light-dark(var(--color-white), #111115) !important;                             /* Card default solid bg - about:config bg */
+
+        --background-color-canvas: var(--background-color-box) !important;                                      /* Background 'about:config' page */
+        --table-row-background-color-alternate: color-mix(in srgb,                                              /* Table rows distinction */
+            var(--background-color-box) 95%, FieldText) !important;
+        --table-background-color: var(--button-background-color-menu) !important;                               /* Table background */
+        --table-border-color: color-mix(in srgb, currentColor 21%, transparent) !important;                     /* Table border color */
+        --table-header-background-color: var(--color-accent-primary-xsmall) !important;                         /* Table th accent color */
+        --table-header-text-color: FieldText !important;                                                        /* Table th color */
+
+        --button-background-color-menu: light-dark(#dee2ed, var(--my-box-button-background-color)) !important;  /* Other Ghost button background */
+
+        --border-color: light-dark(var(--color-gray-50), #70707070) !important;                                 /* Border color */
+        --input-border-color: light-dark(var(--color-gray-45), var(--color-gray-60)) !important;                /* Border color of input text - searchbox - using outline for transition */
+
+        --link-color: var(--general-color) !important;                                                          /* Links color */
+        --link-color-hover: FieldText !important;                                                               /* Links color on 'hover' */
+        --link-color-active: var(--purple) !important;                                                          /* Links color on 'active' */
+        --link-color-visited: var(--general-color) !important;                                                  /* Links color on 'visited' */
+
+        --background-color-information: color-mix(in srgb, 
+            var(--my-scheme-color) 60%, var(--general-color)) !important;                                       /* Information message */
+        --icon-color-information: var(--general-color) !important;                                              /* Information message icon */
+        
+        --panel-border-color: lch(from var(--panel-background-color) calc(l + 20) c h) !important;              /* Border context menu */
+        --panel-border-radius: var(--border-radius-small) !important;                                           /* Roundness of context menu */
+        --panel-box-shadow: 0 0 1px black !important;                                                           /* Shadow context menu */
+        --panel-menuitem-margin: 0px !important;                                                                /* Margin each item */
+        --panel-menuitem-border-radius: 0px !important;                                                         /* Roundness each item */
+        
+        --my-font-color: light-dark(#000000, #ffffff) !important;                                               /* Needed variables to mix colors */
+        --my-small-main-background: color-mix(in srgb,
+            var(--general-color) 6%, var(--my-newtab-elements-background));                                     /* Color used below Â¯Â¯v */
+
+        --my-gradient-background: url("../icons/urlbar-noise-light.png"),
+            linear-gradient(to bottom,
+                var(--my-newtab-elements-background) 30%, var(--my-small-main-background));                     /* Smooth Gradient background used in main elements */
+
+        --my-gradient-background-hover: url("../icons/urlbar-noise-light.png"),
+            color-mix(in srgb, var(--general-color) 6%, var(--my-newtab-elements-background));                  /* Background color when 'hover' in main elements */
+    }
+
+    /* Toggle button \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .toggle-button {
+        --toggle-border-width: 1px !important;
+        --toggle-background-color-pressed: var(--color-accent-primary-small) !important;
+        --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
+        --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
+        --toggle-dot-background-color-on-pressed: currentColor !important;
+        --toggle-dot-margin: 2px !important;
+        --toggle-dot-transform-x: calc(var(--toggle-width) - 2 * var(--toggle-dot-margin) - 2px - var(--toggle-dot-width)) !important;
+        /* Toggle off */
+        --toggle-background-color: transparent !important;
+        --toggle-background-color-hover: var(--my-scheme-color) !important;/**/
+        --toggle-border-color-hover: var(--general-color) !important;
+        --toggle-dot-background-color-hover: var(--general-color) !important;
+        --toggle-border-radius: var(--border-radius-xsmall) !important;
+        --toggle-height: 20px !important;
+        --toggle-width: 34px !important;
+        
+        /* Needed set this here in userContent, not in userchrome.css --------------------------------------------------- */
+        --toggle-dot-height: calc(var(--toggle-height) - 2 * var(--toggle-dot-margin) - 2 * var(--toggle-border-width));
+        --toggle-dot-width: var(--toggle-dot-height);   
+        /* Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+        /* Toggle hexagon */
+        &::before {
+            --toggle-border-radius: calc(var(--border-radius-xsmall) - 2px) !important;
+        }
+    }
+
+    /* Toggle Opacity when not 'hover' */
+    .toggle-button:not([disabled],[aria-pressed="true"]):not(:hover) {
+        opacity: 0.8 !important;
+    }
+
+    /* Toggle on */
+    .toggle-button[aria-pressed="true"]:not([disabled]) {
+        border-color: var(--general-color) !important;
+    }
+
+    /* The same style like moz buttons */
+    moz-box-group {
+        background-color: color-mix(in srgb, var(--button-background-color-menu) 30%, transparent) !important;
+    }
+
+    /* All buttons? - 'Manage' Buttons \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .button:not([disabled]) {
+        &:hover {
+            outline: 1px solid var(--color-accent-primary-small) !important;
+        }
+    }
+    
+    /* Combobox 'select' - test in newtab & about:preferences */
+    
+    .select-wrapper {
+        --select-background-color: var(--button-background-color-menu) !important;
+    }
+    
+    /* General Scheme color when using light/dark wallpaper \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    /* When using 'Dark' wallpaper */
+    .darkWallpaper  {
+        color-scheme: dark !important;
+    }
+
+    /* When using 'light' wallpaper */
+    .lightWallpaper {
+        color-scheme: light !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --my-scheme-color: black;                                        /* Background for dark theme */
+            --my-contrast-color: white;                                      /* Contrast color */
+            --my-border-color-scheme: #09080d;                               /* Border color for contrast */
+            --my-smooth-border-color: #50505050;                             /* Border with transparency */
+            --my-arrowpanel-border-color: #302b3a;                           /* border color for menus */
+        }
+
+        .lightWallpaper,
+        .nova-tokens:has(> body.activity-stream.lightWallpaper) {
+            --my-scheme-color: white !important;                             /* Test in dark theme + light wallpaper */
+            --my-contrast-color: black;                                      /* Contrast color */
+            --newtab-background-color: #eaeaea !important;                   /* Replace newtab background color - variable used in slider */
+            --my-border-color-scheme: #10101920;                             /* Border of 3 dot context menu */
+            --my-smooth-border-color: #10101920;                             /* Border with transparency */
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --my-scheme-color: white;                                        /* Background for dark theme */
+            --my-contrast-color: black;                                      /* Contrast color */
+            --my-border-color-scheme: #10101920;                             /* Border color for contrast */
+            --my-smooth-border-color: #10101920;                             /* Border with transparency */
+            --my-arrowpanel-border-color: #302b3a60;                         /* border color for menus */
+        }
+
+        .darkWallpaper,
+        .nova-tokens:has(> body.activity-stream.darkWallpaper) {
+            --my-scheme-color: black !important;                             /* Test in light theme + dark wallpaper */
+            --my-contrast-color: white;                                      /* Contrast color */
+            --newtab-background-color: #101019 !important;                   /* Replace newtab background color - variable used in slider */
+            --my-border-color-scheme: #09080d;                               /* Border of 3 dot context menu */
+            --my-smooth-border-color: #50505030;                             /* Border with transparency */
+        }
+    }
+}
+
+/* __________________________________________________________ Newtab styles __________________________________________________________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home"), url-prefix("about:privatebrowsing") {
     
     body {
-    --newtab-search-icon: url(chrome://global/skin/icons/search-glass.svg) !important;            /* Image in the newtab searchbox */
-    --newtab-background-color-secondary: transparent !important;                                    /* Background color of pinned sites and search box */
-    --newtab-element-hover-color: var(--button-active-bgcolor) !important;                          /* Background color when clicking on the 3 dot menu icon */
-
-    --newtab-element-secondary-hover-color: linear-gradient(to right,                               /* color when 'hover' on menu items three dots */
-      var(--button-hover-bgcolor) 49%, transparent) !important;
-
-    --newtab-element-secondary-active-color: linear-gradient(to right,                              /* Color clic en items del menú de 3 puntos */
-      var(--button-active-bgcolor) 69%, transparent) !important;
-
-    --newtab-border-color: color-mix(in srgb, var(--newtab-background-color) 92%,                   /* 3-point menu and input-box border color when editing a site*/
-        var(--newtab-wordmark-color)) !important;
+        --newtab-text-primary-color: FieldText !important;                                            /* General font color */
+        --newtab-text-secondary-color: FieldText !important;                                          /* 'Recent Activity' first line */
+        --newtab-contextual-text-primary-color: FieldText !important;                                 /* Pinned font color*/
         
-    --newtab-primary-action-background: var(--button-active-bgcolor) !important;                    /* Colors for 'Save' buttons and radiobuttons */
+        --newtab-overlay-color: color-mix(in srgb,                                                    /* - Original variable but needs to be here for some reason */
+            var(--newtab-background-color) 45%, transparent);                                         /* test 'edit site' when using darkTheme + light wallpaper  */        
+        --newtab-background-card: var(--newtab-background-color) !important;                          /* When 'edit site' -> Site icon background */
         
-    --newtab-primary-element-text-color: var(--newtab-text-primary-color) !important;               /* check-box color */
+        --newtab-button-hover-background: var(--color-accent-primary-hover) !important;               /* Newtab button 'hover' - 3 dot button */
+        --newtab-button-active-background: var(--color-accent-primary-active) !important;             /* Newtab button 'active' - 3 dot button */
         
-    --newtab-element-secondary-color: color-mix( in srgb,                                           /* Color of inactive elements */
-      var(--newtab-background-color) 85%, var(--newtab-text-primary-color) ) !important;
+        --newtab-background-color-secondary: var(--my-context-menu-background) !important;            /* 3 dot context menu background */
+        --background-color-box: var(--my-context-menu-background) !important;                         /* 'Weather' context menu background */
         
-    --newtab-overlay-color: color-mix(in srgb, var(--contrast-color) 46%, transparent) !important;  /* Big background when editing a site, semi-transparent */
+        --card-border: var(--card-border-width) solid var(--card-border-color) !important;
+        --card-border-width: 0px !important;
+        
+        --my-opaque-background: color-mix(in srgb, var(--my-scheme-color), transparent);              /* Background with transparency - follow newtab scheme*/
+        --my-small-opaque-background: color-mix(in srgb, var(--my-scheme-color) 20%, transparent);    /* Background with transparency - follow newtab scheme*/
+        --my-big-opaque-background: color-mix(in srgb, var(--my-scheme-color) 90%, transparent);      /* Background with transparency - follow newtab scheme*/
+        
+        --my-context-menu-background: var(--newtab-background-color);                                 /* Background color for menus */
+        
+        --my-box-shadow:                                                                              /* General 'box shadow' style */
+            0 0.25px 0.75px var(--box-shadow-color-lighter-layer-1),
+            0 2px 6px var(--box-shadow-color-lighter-layer-2);
     }
     
-    @media (prefers-color-scheme: dark){
-        
-        body {
-            --contrast-color: black !important;                                                     /* Personal background color for contrast */
-            --border-contrast-color: #09080d !important;                                            /* Personal border color for contrast */
-            --arrowpanel-background: #1c1726 !important;                                            /* Background color for 3 dot menu */
-        }}
-    
-    @media (prefers-color-scheme: light){
-        
-        body{
-            --contrast-color: white !important;                                                     /* Personal background color for contrast */
-            --border-contrast-color: #acacac50 !important;                                          /* Personal border color for contrast */
-            --arrowpanel-background : #f9f9f9 !important;                                           /* Background color for 3 dot menu */
-
-        }}
-    
-/* _______________________________________________________ Wallpapers _______________________________________________________ */
-    
-    @media not (-moz-bool-pref:"floorpgx.main-image"){
-
-        /* Dark 1 - Fuchsia */
-        #dark-sky,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/e94b1e49-c518-40d6-98e3-dffab6cc370d.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/e94b1e49-c518-40d6-98e3-dffab6cc370d.avif);"]{
-            background-image: var(--wallpaper-dark1) !important;
-        }
-
-        /* Dark 2 - Ultraviolet */
-        #dark-mountain,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/af6073d2-cbb2-4e28-b642-3327d14808b2.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/af6073d2-cbb2-4e28-b642-3327d14808b2.avif);"]{
-            background-image: var(--wallpaper-dark2) !important;
-        }
-
-        /* Dark 3 - Blue */
-        #dark-panda,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/6b8eb3cf-f232-4c7b-a179-afd174555134.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/6b8eb3cf-f232-4c7b-a179-afd174555134.avif);"]{
-            background-image: var(--wallpaper-dark3) !important;
-        }   
-
-        /* Dark 4 - Swamp */
-        #dark-landscape,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/10e23599-85bc-4660-ae06-7a67befbbcf9.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/10e23599-85bc-4660-ae06-7a67befbbcf9.avif);"]{
-            background-image: var(--wallpaper-dark4) !important;
-        }
-
-        /* Dark 5 - Gray */
-        #dark-beach,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/966b18ad-3733-41c4-92f6-c89cdf1381d0.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/966b18ad-3733-41c4-92f6-c89cdf1381d0.avif);"]{
-            background-image: var(--wallpaper-dark5) !important;
-        }
-
-        /* Light 1 - Fuchsia */
-        #light-panda,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/dfd3762e-f77d-4b6e-ac75-32eb2549ef40.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/dfd3762e-f77d-4b6e-ac75-32eb2549ef40.avif);"]{
-            background-image: var(--wallpaper-light1) !important;
-        }
-
-        /* Light 2 - Ultraviolet */
-        #light-landscape,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/d9289c5b-8c78-4b27-b5d8-afe7285ce7d1.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/d9289c5b-8c78-4b27-b5d8-afe7285ce7d1.avif);"]{
-            background-image: var(--wallpaper-light2) !important;
-        }
-
-        /* Light 3 - BLue */
-        #light-mountain,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/5344443f-f427-4029-bc6b-68bc22f83355.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/5344443f-f427-4029-bc6b-68bc22f83355.avif);"]{
-            background-image: var(--wallpaper-light3) !important;
-        }
-
-        /* Light 4 - Rose */
-        #light-sky,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/45ecab20-ffb9-47b4-94ff-07a5f8b9f53f.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/45ecab20-ffb9-47b4-94ff-07a5f8b9f53f.avif);"]{
-            background-image: var(--wallpaper-light4) !important;
-        }
-
-        /* Light 5 - Green */
-        #light-beach,
-        #photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/56a7f3ae-70cc-45f2-82ec-1d39acdd3b8d.avif");'],
-        body[style*="--newtab-wallpaper-light: url(https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/56a7f3ae-70cc-45f2-82ec-1d39acdd3b8d.avif);"]{
-            background-image: var(--wallpaper-light5) !important;
-        }
+    /* __________________________________________________________ Wallpapers _________________________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */    
+    /* Wallpaper default brightness */
+    body::before {
+        position: fixed;
+        content: "";
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: color-mix(in srgb, var(--newtab-background-color), transparent var(--brightness-wallpaper));
+        pointer-events: none;
     }
     
-    /* Accent color for each wallpaper */
-    
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/e94b1e49-c518-40d6-98e3-dffab6cc370d.avif");']){
-        --general-color: var(--general-color-dark1) !important;    }
-
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/af6073d2-cbb2-4e28-b642-3327d14808b2.avif");']){
-        --general-color: var(--general-color-dark2) !important;    }
-    
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/6b8eb3cf-f232-4c7b-a179-afd174555134.avif");']){
-        --general-color: var(--general-color-dark3) !important;    }
-
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/10e23599-85bc-4660-ae06-7a67befbbcf9.avif");']){
-        --general-color: var(--general-color-dark4) !important;    }
-
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/966b18ad-3733-41c4-92f6-c89cdf1381d0.avif");']){
-        --general-color: var(--general-color-dark5) !important;    }
-
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/dfd3762e-f77d-4b6e-ac75-32eb2549ef40.avif");']){
-        --general-color: var(--general-color-light1) !important;   }
-
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/d9289c5b-8c78-4b27-b5d8-afe7285ce7d1.avif");']){
-        --general-color: var(--general-color-light2) !important;   }
-
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/5344443f-f427-4029-bc6b-68bc22f83355.avif");']){
-        --general-color: var(--general-color-light3) !important;   }
-
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/45ecab20-ffb9-47b4-94ff-07a5f8b9f53f.avif");']){
-        --general-color: var(--general-color-light4) !important;   }
-
-    :root:has(#photographs[style='background-image: url("https://firefox-settings-attachments.cdn.mozilla.net/main-workspace/newtab-wallpapers-v2/56a7f3ae-70cc-45f2-82ec-1d39acdd3b8d.avif");']){
-        --general-color: var(--general-color-light5) !important;   }
-    
-    /* rearrangement of wallpapers */
-    
-    #dark-sky { order: 1 !important; }    
-    #dark-mountain { order: 2 !important; }
-    #dark-panda { order: 3 !important; }    
-    #dark-landscape { order: 4 !important; }
-    #dark-beach { order: 5 !important; }    
-    #light-panda { order: 6 !important; }    
-    #light-landscape { order: 7 !important; }    
-    #light-mountain { order: 8 !important; }    
-    #light-sky { order: 9 !important; }    
-    #light-beach { order: 10 !important; }
-    
-    .wallpaper-input { border-color: transparent !important;}
-        
-    /* Border color when 'hover' over wallpapers */
-
-    .wallpaper-list .wallpaper-input:not(:checked):hover {
-        outline: 1px solid #80808080 !important;
-    }
-    
-    /* Border color when 'hover' over selected wallpaper */
-
-    .wallpaper-list .wallpaper-input:checked:hover {
-        filter: none !important;
-        outline-color: var(--button-active-bgcolor) !important;
-    }
-    
-    .wallpaper-input:checked{
-        padding: 1px !important;
-    }
-    
-    /* Remove credits from the image used as wallpaper */
-
-    .wallpaper-attribution, .releasenote { display: none !important; }
-    
-    /* Wallpaper default brightness and wallpaper para Main-image config */
-    
-    body{ backdrop-filter: var(--brightness-wallpaper) !important; }
-
-    @media (-moz-bool-pref:"floorpgx.main-image") {
-        
-        body{
-            background-image: var(--lwt-main-image, initial) !important;
-            background-repeat: repeat-x, var(--lwt-background-tiling), no-repeat !important;
-            background-size: calc(100% + var(--my-vertical-toolbar-width, 0px) + var(--extension-width, 0px)) !important;
-            background-attachment: fixed !important;
-            background-position-x: right !important;
-            background-position-y: var(--background-align-y, 0px) !important;
-            backdrop-filter: var(--brightness-wallpaper) !important;
-        }
-    }
-    
-/* _____________________________________________________ Logo & Wordmark ____________________________________________________ */
-    
-    .logo{
-        background: url("../icons/floorplogo.svg") no-repeat !important;
+    /* _______________________________________________________ Logo & Wordmark _______________________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .logo {
+        background: url("../icons/floorplogo.svg") no-repeat center !important;
+        background-size: 100% 100% !important;
         -moz-context-properties: fill !important;
         fill: var(--general-color) !important;
-        background-size: cover !important;
-        Opacity: var(--logo-wordmark-visibility) !important;
-        display: var(--logo-wordmark-display) !important;
-        transform: scale(0.8) !important;
-        }
+    }
 
     .wordmark {
-        background: url("../icons/floorp-wordmark.svg") no-repeat center center !important;
-        background-size: 140px !important;
-        max-width: 140px !important;
+        background: url("../icons/floorp-wordmark.svg") no-repeat center center / contain !important;
+        width: 160px !important;
+        max-width: 160px !important;
         fill: var(--general-color) !important;
-        Opacity: var(--logo-wordmark-visibility) !important;
-        display: var(--logo-wordmark-display) !important;
-        }
-
-    .search-wrapper .logo-and-wordmark {
-        margin-bottom: 0px !important;
-        }
-
-    .promo-cta .button {
-        color: #cacaca !important; 
-        }
-
-    main {
-        justify-content: var(--newtab-pinnedsites-position-top, center) !important;
-        }
-    
-    /* 'Wordmark,logo' and 'search box' side by side */
-
-    @media screen and (min-width: 1000px){
-
-        .wordmark{ 
-            margin-inline-end: 50px !important;  
-        }
-        
-        .search-wrapper, .search-inner-wrapper{
-            display: var(--orientation-display) !important;
-            justify-content: center !important;
-        }
-        
-        .search-inner-wrapper{
-            display: var(--searchbar-display) !important;
-            height: 52px !important;
-            margin-top: 16px !important;
-        }
     }
     
-/* __________________________________________________________________________________________________________________________ */
-    
-    /* Remove scrollbar */
-
-    *{scrollbar-width: none !important }
-
-    /* Colors when editing a pinned site */
-
-    .modal {
-        background: var(--newtab-overlay-color) !important;
-        border-image: var(--panel-separator-zap-gradient4) 1 !important;
-        border-radius: 0 !important; 
-        }
-
-    .modalOverlayOuter {
-        backdrop-filter: blur(26px); 
-        }
-
-    .topsite-form .actions {
-        border-image: var(--panel-separator-zap-gradient4) 1 !important;
-        }
-
-    .fields-and-preview input[type="text"], .fields-and-preview input[type="search"] {
-        border-radius: 4px !important;
-        box-shadow: 0 0 0 1px   #50505050 !important;
-        }
-
-    input:focus-visible, input:focus-visible {
-        outline: 3px solid var(--general-color) !important;
-        outline-offset: -2px !important;
-        border-color: var(--general-color) !important;
-        box-shadow: none !important;
-        }
-    
-    /* ####################################### Fix bugs only in Floorp browser ####################################### */
-    
-    button:is(.context-menu-item button, .a11y-link-button, .personalize-button),
-    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.wallpaper-input), 
-    textarea,
-    select,
-    [contenteditable="true"] {
-        background-color: transparent !important;
-        border-color: transparent !important;
+    /* ______________________________________________________ Various Changes ________________________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    /* Some buttons style - Ex. 'News' section \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .button-background {
+        backdrop-filter: var(--my-blur);
     }
     
-    button:focus, #row-selector:focus{ box-shadow: none !important; }
+    /* Colors when editing a pinned site or When deleting a pinned site \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    /* Big transparent background with blur effect */
+    .modalOverlayOuter::backdrop,
+    .confirmation-dialog::backdrop,
+    .modal-overlay {
+        backdrop-filter: var(--my-blur);
+    }
     
-    .context-menu-item button{ border-radius: 0px !important; }
-    
-    /* 3 dot contextual menu */
-
-    .context-menu {
-        background-color: var(--arrowpanel-background) !important; 
+    /* Modal & confirmation styles */
+    .modalOverlayOuter,
+    .confirmation-dialog {
         border-radius: 0px !important;
-        box-shadow: 0px 0px 0 1px var(--contrast-color) !important;
-        border: 1px solid var(--arrowpanel-background) !important;
-        border-image: var(--panel-separator-zap-gradient4) 1 !important;
-        }
+        border: unset !important; /* Used in cofirmation dialog */
+        box-shadow: 0 0 0 1px var(--my-border-color-scheme), var(--my-box-shadow) !important;
+        border: 1px solid transparent !important;
+        background-color: var(--newtab-background-color) !important;/**/
+        border-image: var(--panel-separator-zap-gradient2) 1 !important;
+        backdrop-filter: var(--my-blur) !important;
+    }
     
-    /* Separator line */
-
-    .context-menu .separator{
-        margin-block: 2px !important;
-        margin-inline: 6px !important;
-        width: -moz-available !important;
-        border-image: var(--panel-separator-zap-gradient4) 1 !important;
+    /* Edit form  */
+    .topsite-form {        
+        /* Gradient separator line */
+        .actions {
+            border-image: var(--panel-separator-zap-gradient2) 1 !important;
+        }
+        
+        /* Textbox */
+        input {
+            border-color: var(--border-color) !important;
+            
+            &:hover {
+                border-color: var(--general-color) !important;
+            }
+            
+            /* When input 'focus' */
+            &:focus-visible {
+                outline: 2px solid var(--general-color) !important;
+                border-color: var(--general-color) !important;
+            }
+        }
+        
+        /* 'X' button */
+        .icon.icon-clear-input {
+            &:hover {
+                fill: var(--general-color) !important;
+            }
+        }
     }
     
     /* Styles for the 'Save' button */
-
-    .actions button:not(.cancel), .actions button:focus:not(.cancel) {
-        color: white !important;  
-        border: transparent !important;
-        }
+    #topsites-form-save-button {
+        --button-border-radius: var(--border-radius-large) !important;
+    }
     
-    .actions button:hover:not(.dismiss) {
-        background-color: var(--button-hover-bgcolor) !important; 
-        color: white !important; 
-        box-shadow:none !important; 
-        }
-
     /* Styles for the 'Cancel' button */
-
-    .actions button:is(.cancel, [data-l10n-id="newtab-topsites-cancel-button"]){
-        background-color: var(--newtab-element-secondary-color) !important; 
-        border-color: color-mix(in srgb, var(--newtab-element-secondary-color) 90%, var(--newtab-text-primary-color)) !important; /**/
+    #topsites-form-cancel-button,                                                                           /* 'Edit site' cancel button */
+    moz-button[data-l10n-id="newtab-topsites-cancel-button"] {                                              /* 'Confirmation Dialog' cancel button */
+        --button-background-color: light-dark(lch(from var(--newtab-background-color) calc(l - 20) c h),
+            lch(from var(--newtab-background-color) calc(l + 20) c h)) !important;
+        --button-background-color-hover: color-mix(in srgb, var(--red) 60%, transparent) !important;
+        --button-background-color-active: color-mix(in srgb, var(--red) 80%, transparent) !important;
+        --button-border-color-hover: color-mix(in srgb, var(--red) 60%, transparent) !important;
+        --button-border-radius: var(--border-radius-large) !important;
+        --my-smooth-border-color: color-mix(in srgb, var(--red) 50%, transparent) !important;
     }
     
-    .actions button:is(.cancel):hover {
-        box-shadow:none !important; 
-        background-color: #da3633 !important; 
-        color: #f0f6fc !important; 
-        border-color: #f85149 !important;
-    }
-
-    /* 'Customize' button */
-
-    .icon.icon-settings {
-        background-image: url("../icons/edit.svg") !important; 
-        opacity: 0.5 !important;
-        transition: none !important;
+    /* Border in button for collapse/expand widgets */
+    .widgets-expand-button {
+        --newtab-primary-action-background: var(--my-smooth-border-color) !important;
     }
     
-    .personalize-button:is(:hover, :active) {
-        background-color: transparent !important;
-        opacity: 1 !important;
-        fill: white !important;
-    }
-
-    .lightWallpaper .personalize-button:hover{
-        fill: black !important;
-    }
-
-    /* Colors of the 'Close' button */
-
-    .close-button {
-        background-color: var(--newtab-element-secondary-color) !important;
-        color: var(--newtab-wordmark-color)  !important;
-        border-radius: 4px !important;
-        border-color: transparent !important; 
+    /* Keep 'customize' button collapse after close customize menu (slider) */
+    .open-customization-button.personalize-animate-enter.personalize-animate-enter-active,
+    .customize-menu.customize-animate-exit.customize-animate-exit-active {
+        display: none !important;
     }
     
-    .close-button:hover{
-        background-color: var(--button-active-bgcolor) !important;
-        color: white  !important;
-        border-radius: 4px !important;
-    }
-    
-/* _______________________________ Colors of the sliding sidebar used to customize the NewTab _______________________________ */
-    
-    /* Change animation when it appears */ 
-    
-    .customize-menu {
-        height: calc(100% - 12px) !important;
-        right: 6px !important;
-        top: 6px !important;
-        bottom: 6px !important;
-        padding-inline: 0px !important;
-        border-radius: 8px !important;
-        transform: none !important;
-        transition-duration: 0ms !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-    }
-    
-    .customize-menu.customize-animate-enter, .customize-menu.customize-animate-enter-done {
-        opacity: 1 !important;
-        visibility: visible !important;
-    }
-    
-    .customize-menu.customize-animate-exit, .customize-menu.customize-animate-exit-done {
-        opacity: 0 !important;
-        visibility: hidden !important;
-    }
-
-    .customize-menu.customize-animate-enter, .customize-menu.customize-animate-enter-done, 
-    .customize-menu.customize-animate-exit, .customize-menu.customize-animate-exit-done {
-        transition: visibility 300ms, opacity 300ms ease !important;
-    }
-    
-    /* Background */
-    
-    .customize-menu {
-        background-color: color-mix(in srgb, var(--newtab-background-color) ,var(--newtab-overlay-color)) !important;
-        color: var(--newtab-wordmark-color) !important;
-        backdrop-filter: var(--personal-blur); 
-    }
-    
-    /* Fixed 'wallpapers v2' section */
-    
-    .wallpaper-list.category {
-        background-color: var(--newtab-background-color) !important;
-        width: 432px !important;
-        height: 100% !important;
-        inset-inline-start: 0px !important;
-    }
-
-    .wallpaper-list{
-        padding: 25px 20px 25px 20px !important;
-        margin-block: 0px !important;
-    }
-    
-    /* Combobox */
-    
-    .home-section .section .selector {
-        background-color: var(--newtab-element-secondary-color) !important;
-        border-color: transparent !important;
-        border-radius: 4px !important; 
-    }
-
-    .home-section .section .selector:hover {
-        background-color: var(--button-active-bgcolor) !important;
-        border-color: var(--button-hover-bgcolor) !important;
-        color: white !important;
-    }
-    
-    /* Checkbox color for 'sponsored sites' */
-
-    .sponsored-checkbox:is(:checked):hover, .sponsored-checkbox:not(:checked):hover{ 
-        background-color: var(--button-hover-bgcolor) !important;
-    }
-
-    /* Radiobutton color into "Customize" */
-
-    .toggle-button[aria-pressed="true"] {
-        background: var(--button-active-bgcolor) !important;
-    }
-    
-    .toggle-button[aria-pressed="false"] {
-        opacity: 0.7 !important;
-    }
-
-    .toggle-button[aria-pressed="true"]:enabled:hover {
-        background: var(--button-hover-bgcolor) !important;
-    }
-
-    .toggle-button:enabled:hover {
-        opacity: 1 !important;
-    }
-    
-    /* Shadow */
-    
-    .customize-menu.customize-animate-enter-done, .customize-menu.customize-animate-enter-active {
-        box-shadow: 0 0 0 1px #50505050, 0 0 4px 0px var(--contrast-color) !important;
-    }
-    
-    /* Separador*/
-    
-    .home-section .divider { 
-        border-image: var(--panel-separator-zap-gradient4) 1 !important;
-        margin-inline: 0px !important;
-    }
-
-/* ______________________________________________________ Search box _______________________________________________________ */
-
-    /* Remove arrow */
-    
-    .search-wrapper .search-button { display: none !important; }
-    
-    /* Put unloaded search engine icon */
-    
-    .search-wrapper input {
-        background: var(--newtab-background-color-secondary) url(chrome://global/skin/icons/search-glass.svg) 16px center no-repeat !important;
-    }
-
-    /* General background */
-
-    .search-wrapper{ 
-        border-radius: 0px !important;
-        outline-color: transparent !important;
-        box-shadow: none !important;
-    }
-
-    .search-inner-wrapper{
-        opacity: var(--searchbar-on-off, 1) !important;
-        display: var(--searchbar-display, flex) !important;
-        box-shadow: 0 2px var(--button-bgcolor) !important;
-        width: 58% !important;
-    }
-    
-    /* Styles for the classic search box */
-    
-    @media not (-moz-bool-pref:"browser.newtabpage.activity-stream.improvesearch.handoffToAwesomebar"){
-
-        .search-inner-wrapper:not(:focus) input, .search-wrapper:not(:active) input:focus{
-            box-shadow: none !important;
-            outline-color: transparent !important;
+    /* 'Customize' button \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .button-background {
+        & img {
+            content: var(--my-button-icon-content, var(--button-icon-content)) !important;
         }
-
-        /* Font color when using light wallpaper */
-        .lightWallpaper :is(.search-inner-wrapper input, .search-wrapper input, #newtab-search-text[Keepfocus="true"]){
-            color-scheme: light !important;
-            color: #101019 !important;
+    }
+    
+    .open-customization-button {
+        --button-background-color-primary: transparent !important;
+        --button-border-color-primary: var(--my-smooth-border-color) !important;
+        --button-icon-content: url("../icons/more-options.svg") !important;
+        --button-icon-fill: var(--my-contrast-color) !important;
+        --button-icon-stroke: var(--my-contrast-color) !important;
+        
+        &:hover,
+        &:focus {
+            --button-background-color: var(--color-accent-primary-xsmall) !important;
+            --button-icon-fill: var(--button-text-color-primary) !important;
+            --button-icon-stroke: var(--button-text-color-primary) !important;
+        }
+    }
+    
+    /* ___________________________________________________ Customize menu Slider ____________________________________________________
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */    
+    /* Smooth gradient background */    
+    .customize-menu.nova-enabled,
+    .wallpaper-list.category,
+    .widgets-mgmt-panel,
+    .sections-mgmt-panel {
+        background-color: transparent !important;
+        /* Color used below */
+        --my-small-main-background: color-mix(in srgb, var(--general-color) 4%, var(--customize-menu-bg));
+        /* Smooth Gradient background */
+        background: url("../icons/urlbar-noise-light.png"), 
+            linear-gradient(to top, var(--my-small-main-background), var(--customize-menu-bg)) !important;
+    }
+    
+    /* Shape and border */
+    .customize-menu {
+        --customize-menu-bg: var(--newtab-background-color-secondary) !important;
+        --my-slider-border-color: color-mix(in srgb, var(--customize-menu-bg) 94%, var(--my-contrast-color));
+        min-height: 100% !important;
+        border-radius: 0px !important;
+        box-shadow: -1px 0 var(--my-slider-border-color), 0px 0px 20px rgb(1 1 1 / 16%), 0px 0px 10px rgb(0 0 0 / 93%) !important;
+        --space-xxsmall: 0px !important;
+    }
+    
+    .customize-menu-content .manage-settings-footer {
+        --my-slider-footer-background-color: color-mix(in srgb, var(--color-accent-primary-xsmall) 20%, var(--customize-menu-bg));
+        background: linear-gradient(var(--my-slider-footer-background-color), var(--my-slider-footer-background-color)),
+            linear-gradient(to bottom, transparent 10px, var(--customize-menu-bg) 20px) !important;
+        
+        &::before {
+            background: url("../icons/urlbar-noise-light.png"), 
+                linear-gradient(to top, var(--my-slider-footer-background-color), transparent) !important;
+            pointer-events: none !important;
+        }
+    }
+    
+    /* 'Close' button */    
+    .close-button-wrapper {
+        --newtab-background-color-secondary: transparent !important;
+        position: static !important; /* Make close button scroll up */
+        
+        /* Remove unwantes styles from 'buttons' styles */
+        #close-button {
+            --my-blur: none !important;
+            --my-box-shadow: none !important;
+        }
+    }
+    
+    /* Separator line */
+    
+    .home-section .divider {
+        border-image: var(--panel-separator-zap-gradient2) 1 !important;
+    }
+    
+    /* Test it without 'News' section - Small space above logo&wordmark - searchbox 
+    
+    .nova-enabled.container {
+        grid-auto-rows: 0px !important;
+    }*/
+    
+    .container.nova-enabled.logo-in-content {
+        .sidebar-inline-start,
+        .sidebar-inline-end {
+            height: 0px !important;
+            /*grid-row: 1/span 1 !important;/**/
+        }
+    }
+    
+    .nova-enabled.logo-in-content .content {
+        grid-row: 2/span 2 !important;
+    }
+    
+    /* __________________________________________________________ Search box _________________________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    /* Width */
+    @container content-grid (inline-size >= calc(750px + 6.75rem)) {
+        .nova-enabled .search-inner-wrapper {
+            width: calc(6 * var(--col-width) + 12 * var(--space-medium)) !important;
+        }
+    }
+    
+    @container outer-grid (inline-size >= calc(1050px + 8.25rem)) {
+        .nova-enabled .search-inner-wrapper {
+            width: calc(6 * var(--col-width) + 12 * var(--space-medium)) !important;
+        }
+    }
+    
+    .search-wrapper content-search-handoff-ui {
+        --newtab-background-color-secondary: transparent !important;
+        --newtab-text-primary-color: Fieldtext !important;
+        --content-search-handoff-ui-border-width: 0px !important;
+    }
+    
+    /* Remove arrow */
+    .non-handoff-container .search-button {
+        display: none !important;
+        border-radius: 0 calc(var(--border-radius-medium) + 22px) calc(var(--border-radius-medium) + 22px) 0px !important;
+    }
+    
+    /* Background color */
+    content-search-handoff-ui {
+        background: var(--my-gradient-background) !important;
+        backdrop-filter: var(--my-blur);
+    }
+    
+    /* Styles for both searchbox - classic & improved \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */    
+    #newtab-search-text,
+    .search-handoff-button {
+        backdrop-filter: var(--my-blur) !important;
+        border-radius: calc(var(--border-radius-medium) + 22px) !important;
+        box-shadow: inset 0 -1px var(--color-accent-primary-xsmall), inset 0 0 0 1px var(--my-smooth-border-color), var(--my-box-shadow) !important;
+        transition: box-shadow 0.2s ease, background-color 0.2s ease !important;
+        outline: 2px solid transparent !important; /* Remove unwanted outline but keep it transparent for 'accessibility' */
+        
+        &:hover,
+        &:hover:not([keepfocus]) {
+            box-shadow: inset 0 0px 0 1px var(--my-box-shadow-color, var(--color-accent-primary-hover)), inset 0 0 0 1px var(--my-smooth-border-color), var(--my-box-shadow), 0 0 2px 0px var(--my-scheme-color)  !important;/**/
+            transition-delay: 0.1s, 0s !important;
         }
         
-         /* Font color when using dark wallpaper */
-        .darkWallpaper :is(.search-inner-wrapper input, .search-wrapper input, #newtab-search-text[Keepfocus="true"]){
-            color-scheme: dark !important;
-            color: #eaeaea !important;
+        &[keepfocus] {
+            box-shadow: inset 0 0 0 1px var(--general-color), inset 0 0 0 1px var(--my-smooth-border-color), var(--my-box-shadow) !important;
+            transition-delay: 0s, 0s !important;
+        }
+    }
+    
+    /* Styles for the improved search box \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .non-handoff-container:focus-within,
+    content-search-handoff-ui[fakefocus] {
+        --my-box-shadow-color: var(--general-color) !important;
+        --my-smooth-border-color: var(--my-box-shadow-color) !important;
+    }
+    
+    /* Styles for the classic search box \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    #newtab-search-text {
+        padding-inline-start: 50px !important;
+    }
+    
+    /* Searchbox focus Animation line
+    - Styles for the classic search box
+    - Styles for the improved search box
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .non-handoff-container,
+    content-search-handoff-ui {
+        border-radius: calc(var(--border-radius-medium) + 22px) !important;
+        will-change: clip-path !important;
+        
+        &:before {
+            content: '' !important; display: flex !important; position: absolute !important;
+            width: -moz-available !important;
+            border-radius: calc(var(--border-radius-medium) + 22px) !important;
+            height: calc(100% - 0px) !important;
+            bottom: 0px !important;
+            box-shadow: inset 0 -1px var(--general-color), 0 1px 0 0 var(--general-color) !important;
+            clip-path: xywh(50% 0px 0% calc(100% + 0px)) !important;
+            transition: clip-path 0.8s ease, background 0.4s ease !important;
+            pointer-events: none !important;
+        }
+    }
+
+    .non-handoff-container:focus-within,
+    content-search-handoff-ui[fakefocus] {
+        &:before {
+            box-shadow: 0 0 0 1px var(--general-color), 0 0 4px var(--my-scheme-color) !important;
+            clip-path: xywh(-4px -4px calc(100% + 8px) calc(100% + 8px)) !important;
+            background: var(--my-gradient-background-hover) !important;
+            transition: clip-path 0.3s ease, background 0.4s ease !important;
+        }
+    }
+    
+    /* Search-box when it get sticky position \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */    
+    @media (height > 700px) {
+        .nova-outer-wrapper.stuck-search::before {
+            --my-solid-background-blur: color-mix(in srgb, var(--newtab-background-color), transparent) !important;
+            background-image: linear-gradient(
+                var(--my-solid-background-blur), var(--my-solid-background-blur)),
+                var(--newtab-wallpaper, none),
+                linear-gradient(var(--my-solid-background-blur, transparent), var(--my-solid-background-blur, transparent))!important;
+            background-size: cover;
+            background-position: var(--newtab-wallpaper-backgroundPosition);
+            background-attachment: fixed;
+            backdrop-filter: var(--my-blur) !important;
+            border-color: Field !important;
+            box-shadow: var(--my-box-shadow) !important;
+            
+            @media -moz-pref("firefoxgx.main-image") {
+                background-image: none !important;
+                background-color: var(--my-big-opaque-background) !important;
+            }
+        }
+    }
+    
+    /* __________________________________________________________ Widgets ___________________________________________________________
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    /*.widget-wrapper>/**/article {
+        background: var(--my-gradient-background) !important;
+        box-shadow: inset 0 0 0 1px var(--my-smooth-border-color), var(--my-box-shadow) !important;
+        outline-color: transparent !important;
+        transition: box-shadow ease-in-out 0.1s !important;
+        backdrop-filter: var(--my-blur) !important;
+
+        &:hover {
+            background: var(--my-gradient-background-hover) !important;
+            box-shadow:  inset 0 0 0 1px var(--color-accent-primary), 0 0 0 1px var(--color-accent-primary), var(--my-box-shadow) !important;
+        }
+    }
+    
+    /* 'Checklist widget' - button background \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */    
+    .lists {
+        --lists-button-background: var(--color-accent-primary) !important;
+    }
+    
+    /* _____________________________________________________ Weather _____________________________________________________ \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .weather-widget.col-4.small-widget {
+        height: 90px !important;
+    }
+    
+    .weather-widget {
+        --weather-sunny-background-color: light-dark(var(--color-yellow-0), var(--color-yellow-50)) !important;
+        
+        .forecast-footer {
+            display: none !important;
+        }
+    }
+    
+    /* _____________________________________________________ Pinned sites ________________________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */    
+    .top-sites-list {
+        --col-width: calc(var(--mrec-width) / 3.2) !important;
+
+        /* Pinned Site Colors (Small Background) */
+        .top-site-outer .tile {
+            width: var(--col-width) !important;
+            height: var(--col-width) !important;
+            border-width: 0px !important;
+            align-items: start !important;
+            padding-block-start: 10px !important;
+            box-shadow: inset 0 0 0 1px var(--my-smooth-border-color), var(--my-box-shadow) !important;
+            background-color: transparent !important;
+            background: var(--my-gradient-background) !important;
+            backdrop-filter: var(--my-blur) !important;
+            transition: box-shadow ease-in-out 0.1s !important;
+            
+            .icon-wrapper {
+                --size-item-large: 48px !important;
+                width: var(--size-item-large) !important;
+                height: var(--size-item-large) !important;
+            }
+        }
+        
+        /* Favicon size when their size is smaller */
+        & .default-icon {
+            background-size: var(--size-item-large) !important;
+            width: var(--size-item-large) !important;
+            height: var(--size-item-large) !important;
         }
 
-        .search-wrapper .search-inner-wrapper:active input, .search-wrapper input:focus {
-            outline-color: transparent !important;
-            border-color: transparent !important;
+        /* Pin icon removed 
+        .top-site-outer .icon.icon-pin-small { 
+            display: none !important;
+        }*/
+        
+        /* Label - pinned site */
+        .title {
+            padding-block: 0px !important;
+            
+        }
+        
+        .title-label  {
+            font-size: 14px !important;
+            min-height: 1lh !important;
+            margin-block-start: -28px !important;
+            padding-inline: 8px !important;
+            align-content: center !important;
+            text-shadow: 0px 0px 4px var(--my-scheme-color) !important;
         }
 
-        browser[primary="true"][tabDialogShowing="true"],
-        #main-window[window-modal-open="true"] > body > #browser{
-            filter: blur(10px)
+        /* Title label just in one line */
+        
+        .top-site-outer .title:not(.sponsored) .title-label {
+            -webkit-line-clamp: unset !important;
+        }
+        
+        .top-site-outer span[dir="auto"] {
+            text-wrap-mode: nowrap !important;
+        }
+        
+        /* Remove style when on 'hover' over pinned sites (larger background) */
+
+        /* remove unwanted padding of elements */
+        .top-site-outer .top-site-inner > a {
+            padding: 0 !important;
         }
 
-        #newtab-search-text{
+        /* size and background color */
+        .top-site-outer {
             border-radius: 0px !important;
-            box-shadow: 0 2px 0 0 var(--general-color) !important;
-            clip-path: polygon(0 0, 200% 0, 200% 84%, 0% 84%, 0% 200%, 0 200%);
-            transition-duration: 400ms !important;
         }
 
-        #newtab-search-text[Keepfocus="true"]{
-            color: inherit !important;
-            clip-path: polygon(0 0, 200% 0, 200% 84%, 200% 84%, 200% 200%, 0 200%);
-            transition-duration: 800ms !important;
-        }
-    }
-    
-    /* Styles for the improved search box */
-    
-    @media (-moz-bool-pref:"browser.newtabpage.activity-stream.improvesearch.handoffToAwesomebar"){
-
-        /* Border button */    
-        .search-inner-wrapper{
-            clip-path: polygon(0 0, 100% 0, 100% 90%, 90% 90%, 90% 104%, 8.5% 104%, 8.5% 95%, 0 95%);
-        }
-
-        /* Search-engine icon size */    
-        .search-wrapper .search-inner-wrapper .search-handoff-button {
-            background-size: 30px 30px !important;
-            margin-inline-start: -6px !important;
-        }
-
-        /* Margin to the left of - Search with google ... */     
-        .search-handoff-button, .fake-editable{
-            padding-inline-start: 54px !important;
-        }
-
-        /* Transparent border when 'focus' */    
-        .search-wrapper.fake-focus .search-inner-wrapper .search-handoff-button {
-            box-shadow: none !important;
-            border-color: transparent !important;
-            transition-duration: 0ms !important;
-        }
-
-        /* inputbox animation when 'focus' */
-
-        .search-wrapper .fake-editable{
-            border-color: transparent !important;
-            border-radius: 0px !important;
-            box-shadow: 0 2px 0 0 var(--general-color) !important;
-            opacity: 1 !important;
-            clip-path: polygon(0 0, 100% 0, 100% 93%, 0% 99%, 0% 114%, 0 114%);
-            transition-duration: 400ms !important;
-        }
-
-        .search-wrapper.fake-focus .fake-editable{
-            border-color: transparent !important;
-            border-radius: 0px !important;
-            box-shadow: 0 2px 0 0 var(--general-color) !important;
-            opacity: 1 !important;
-            clip-path: polygon(0 0, 100% 0, 100% 72%, 100% 72%, 100% 134%, 0 114%);
-            transition-duration: 400ms !important;
+        /* Styes when on 'hover' over 'Pinned sites' and 'Recent Activity' */
+        .top-site-outer:is(:hover, :focus-within, .active) {
+            .tile {
+                background: var(--my-gradient-background-hover) !important;
+                box-shadow:  inset 0 0 0 1px var(--color-accent-primary), 0 0 0 1px var(--color-accent-primary), var(--my-box-shadow) !important;
+                outline-color: transparent !important;
+            }
         }
     }
 
-/* _____________________________________________________ Pinned sites ______________________________________________________ */
-    
-    /* Small background of the favICON */
-    .top-site-icon{ background-color: transparent !important; }
-
-    /* Pin icon removed */
-    .top-site-outer .title span .icon.icon-pin-small { display: none !important; }
-
-    /* Label - pinned site */
-    .top-site-outer .title  {
-        width: 80px !important;
-        font-weight: 500 !important;
-        font-size: 14px !important;
-        margin-top: -40px !important;
-        margin-inline: 10px !important;
-    }
-    
-    .top-site-outer .title span {
-        color: var(--newtab-text-primary-color) !important;
-    }
-    
-    /* Align 'Pinned sites' with 'Recent Activity' */
-    .collapsible-section{
-            margin-left: 0px !important;
-    }
-    
-    .top-sites-list{
-        margin: 0px -40px 0px -18px !important;
-    }
-
-    /* Pinned Site Colors (Small Background) */
-    .top-site-outer .tile {
-        border-radius: 6px !important;
-        width: 100px !important;
-        height: 100px !important;
-        align-items: start !important;
-        padding-top: 12px !important;
-        outline: 1px solid #50505030 !important;
-        outline-offset: -1px !important;
-        background: linear-gradient(0deg, color-mix(in srgb, var(--general-color)6%, var(--newtab-pinnedsites-background)) , rgba(0,255,0,0) 64.71%),
-                    linear-gradient(190deg, var(--newtab-pinnedsites-background), var(--newtab-pinnedsites-background) 99.71%) !important;
-        backdrop-filter: var(--personal-blur) !important;
-    }
-
-    /* Remove style when on 'hover' over pinned sites (larger background) */    
-    .top-site-outer, .top-site-outer.active{
+    /* ____________________________________________________ Recent Activity ______________________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .card-outer {
         background-color: transparent !important;
-        border: none !important;
-        backdrop-filter: none !important;
-        margin-inline: 0px !important;
-    }
-    
-    /* Styes when on :hover over 'Pinned sites' and 'Recent Activity' */
-    .top-site-outer:hover .tile, .card-outer:hover .card{
-        background: linear-gradient(0deg, color-mix(in srgb, var(--general-color)13%, transparent) , rgba(0,255,0,0) 64.71%),
-                    linear-gradient(190deg, var(--newtab-pinnedsites-background), var(--newtab-pinnedsites-background) 99.71%) !important;
-        outline: 1px solid var(--button-hover-bgcolor) !important;
-    }
-    
-    /* Font color on 'hover' when using light wallpapers */
-    .lightWallpaper .top-site-outer:is(:hover, :active, .active) {
-      color-scheme: light;
-    }
-    
-    /* Font color on 'hover' when using dark wallpapers */
-    .darkWallpaper .top-site-outer:is(:hover, :active, .active) {
-      color-scheme: dark;
-    }
-    
-    /* Styles when clicking on a pinned site and moving the mouse away */
-    .top-site-outer:is(:focus-within) .tile, .card-outer:is(.active,:focus-within) .card{
-        background: linear-gradient(0deg, color-mix(in srgb, var(--general-color)18%, transparent) , rgba(0,255,0,0) 64.71%),
-                    linear-gradient(190deg, var(--newtab-pinnedsites-background), var(--newtab-pinnedsites-background) 99.71%) !important;
-        outline: 1px solid var(--button-hover-bgcolor) !important;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
-    }
-    
-/* ____________________________________________________ Recent Activity ____________________________________________________ */
-    
-    /* General */
-    .card-outer .card {
-        background: linear-gradient(0deg, color-mix(in srgb, var(--general-color)6%, var(--newtab-pinnedsites-background)) , rgba(0,255,0,0) 24.71%),
-                    linear-gradient(190deg, var(--newtab-pinnedsites-background), var(--newtab-pinnedsites-background) 99.71%) !important;
-        backdrop-filter: var(--personal-blur) !important;
-        border-radius: 6px !important;
-        border: 1px solid #50505030 !important;
-        outline-offset: -1px !important;
-    }
-    
-    /* Site preview image roundness */
-    .card-preview-image-outer { 
-        border-radius: 6px 6px 0 0 !important; 
-    }
-    
-    /* Font color when using a light wallpaper */
-    .lightWallpaper :is(
+        box-shadow: 0 0 0 1px var(--my-smooth-border-color), var(--my-box-shadow) !important;
+        transition: background ease 0.1s, box-shadow ease-in-out 0.1s !important;
+        
+        &:hover,
+        &.active {
+            background: var(--my-gradient-background-hover) !important;
+            box-shadow: 0 0 0 2px var(--color-accent-primary), var(--my-box-shadow) !important;
+        }
+        
+        .card {
+            border-radius: inherit;
+            background: var(--my-gradient-background) !important;
+            backdrop-filter: var(--my-blur) !important;
+            
+            & .card-title {
+                transition: text-decoration ease 0.19s !important;
+                text-underline-offset: 2px !important;
+            }
+            
+            /* Icon */
+            .card-context {                
+                border-radius: 50% !important;
+
+                &> .card-context-icon {
+                    fill: currentColor !important;
+                }
+            }
+        }
+        
+        /* Underline on 'hover' */
+        &:is(:hover, :focus, :active, :focus-within, .active):not(.placeholder) .card-title {
+            --newtab-primary-action-background: var(--newtab-text-primary-color) !important;
+            text-decoration: underline !important;
+        }
+        
+        /* Text shadow */
         .card-host-name,
-        .card-outer:not(.placeholder) .card-title,
-        .card-outer .icon) {
-        color-scheme: light !important;
-        color: #454e54 !important;
+        .card-title {
+            text-shadow: 0px 0px 4px var(--my-scheme-color) !important;
+        }
     }
     
-    /* Font color when using a light wallpaper */
-    .darkWallpaper :is(
-        .card-host-name,
-        .card-outer:not(.placeholder) .card-title,
-        .card-outer .icon) {
-        color-scheme: dark !important;
-        color: #eaeaea !important;
+    /* ______________________________________________________ News Section _______________________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .section-context-wrapper {
+        margin-inline-end: 14px !important;
     }
 
-    /* Underline on 'hover' */
-    .card-outer:is(:hover, :focus, :active, :focus-within, .active):not(.placeholder) .card-title {
-        --newtab-primary-action-background: var(--newtab-text-primary-color) !important;
-        text-decoration: underline !important;
+    .ds-card {
+        --color-accent-primary: FieldText !important;                                   /* Accent color in 'News' when 'hover' */
+        --newtab-text-secondary-color: var(--general-color) !important;                 /* Source of information in 'News' */
+        background-color: transparent !important;
+        background: var(--my-gradient-background) !important;
+        box-shadow: transparent !important;
+        box-shadow:  inset 0 0 0 1px transparent, 0 0 0 2px transparent, var(--my-box-shadow) !important;
+        backdrop-filter: var(--my-blur) !important;
+        transition: box-shadow ease-in-out 0.1s !important;
+
+        &:hover {
+            box-shadow:  inset 0 0 0 1px var(--color-accent-primary), 0 0 0 2px var(--color-accent-primary), var(--my-box-shadow) !important;
+            background: var(--my-gradient-background-hover) !important;
+        }
+
+        .ds-card-link {
+            background-color: transparent !important;
+            border-radius: var(--border-radius-large) !important;
+            box-shadow: inset 0 0 0 1px var(--my-smooth-border-color), var(--my-box-shadow) !important;
+            transition: box-shadow ease-in-out 0.1s !important;
+
+            &:hover {
+                box-shadow:  inset 0 0 0 1px transparent, 0 0 0 1px var(--color-accent-primary) !important;
+            }
+        }
+
+        .info-wrap {
+            text-shadow: 0px 0px 4px var(--my-scheme-color) !important;
+        }
+    }
+
+    /* Underline when 'hover' */
+    .ds-card-grid .ds-card:hover h3,
+    .ds-card-grid .ds-card.active h3 {
+        text-decoration: underline 1px !important;
     }
     
-    .compact-cards .card-outer .card-context>.card-context-icon {
-        fill: var(--newtab-wordmark-color) !important;
-        opacity: 0.7 !important;
-    }
-    
-/* _______________________________________________________ 3 dot icon ______________________________________________________ */
-    
-    /* 3 dot icon pinned sites */    
-    .card-outer .context-menu-button{
-        margin-top: 15px !important;
-        margin-right: 15px !important;
-        background-image: url("../icons/more.svg") !important;
-        border-radius: 3px 6px 3px 6px !important;
-        border-color: #50505030 !important;
-        transition-delay: 0ms !important;
-    }
-    
-    /* 3 dot icon recent activity*/
+    /* _________________________________________________ 3 dot contextual menu ___________________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+    /* 3 dot icon pinned sites */
+
     .top-site-outer .context-menu-button {
-        background-image: url("../icons/more.svg") !important;
-        background-color: transparent !important;
-        border-radius: 2px 4px 2px 8px !important;
-        inset-inline-end: 6px !important;
-        margin-block-start: 20px !important;
-        top: 2px !important;
-        transition: opacity 200ms;
+        --size-item-medium: 18px !important;
+        background-image: url("../icons/more.svg") !important;        
+        border-radius: var(--border-radius-medium) !important;
+        border-start-start-radius: 0px !important;
+        border-start-end-radius: calc(var(--my-border-radius) - 3px) !important;
+        border-end-end-radius: 0px !important;
+        inset-block-start: 1px !important;
+        inset-inline-end: 1px !important;
+        transition: opacity 100ms;
+        
+        & ~ .context-menu {
+            margin-inline-start: -6px !important;
+            top: 16px !important;
+        }
     }
-    
-    /*  3 dot icon on 'hover' and 'click' */
-    .card-outer .context-menu-button:is(:hover,[open], :active),  
-    .card-outer.active .context-menu-button,
-    .top-site-outer .context-menu-button:is(:hover, :focus) {
-        background-color: var(--contrast-color) !important;
-        transition: opacity 200ms;
-        fill: var(--general-color) !important;
-    }
-    
-/* _________________________________________________________________________________________________________________________ */
-    
-    /* Background of popup message when trying to delete a site */
 
-    .modal{
-        backdrop-filter: var(--personal-blur) !important;
-        outline: 1px solid var(--contrast-color) !important;
-        }    
+    /* 3 dot icon recent activity */
+
+    .card-outer .context-menu-button {
+        background-color: var(--my-opaque-background) !important;
+        top: 2px !important;
+        inset-inline-end: 2px !important;
+        border-radius: var(--border-radius-large) !important;
+        fill: currentColor !important;
+        transition-duration: 150ms !important;
+        transition-delay: 0ms !important;
+
+        &:hover,
+        &[aria-expanded="true"] {
+            background-color: var(--general-color) !important;
+        }
+    }
+
+    /* 3 dot contextual menu */
+
+    .context-menu,
+    #weather-context-menu {
+        --newtab-element-secondary-hover-color: var(--panel-separator-zap-gradient3) !important;    /* 'Hover' menuitem gradient */
+        --newtab-element-secondary-active-color: var(--panel-separator-zap-gradient4) !important;    /* 'clic' menuitem gradient */
+        
+        border-radius: 0px !important;
+        box-shadow: 0px 0px 0 1px var(--my-border-color-scheme) !important;
+        border: 1px solid var(--my-arrowpanel-border-color) !important;
+        border-image: var(--panel-separator-zap-gradient2) 1 !important;
+        backdrop-filter: var(--my-blur) !important;
+
+        /* Separator */
+        & .separator {
+            margin-inline: 6px !important;
+            width: -moz-available !important;
+            border-image: var(--panel-separator-zap-gradient2) 1 !important;
+        }
+    }
+    
+    /* Menuitem hover text color */
+    .context-menu > ul > li > a:hover, 
+    .context-menu > ul > li > button:hover {
+        color: contrast-color(var(--color-accent-primary-hover)) !important;
+    }
+    
+    #weather-context-menu {
+        --button-background-color-hover: var(--color-accent-primary-hover) !important;
+    }
+    
+    /* _____________ Styles when using Firefox feature 'transparent browser' _____________
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+    @media -moz-pref("browser.tabs.allow_transparent_browser") {
+        
+        /* Remove unwanted solid background */
+        body {
+            background-color: transparent !important;
+        }
+    }
+    
+    /* ______________________________________________ For Main-image configuration _______________________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    
+    @media -moz-pref("firefoxgx.main-image") {
+        
+        body {
+            background: transparent !important;
+
+            /*Remove unwanted brightness */
+            &::before {
+                display: none !important;
+            }
+        }
+        
+        /* Previews - Firefox GX wallpapers deleted and show only accent color */        
+        moz-button[data-l10n-id="newtab-wallpaper-category-title-photographs"] ~ div :is(.theme-dark, .theme-light) {
+            background-size: 0px !important;
+            background-color: black !important;            
+            align-content: center !important;
+            text-align: center !important;
+            
+            &[aria-checked]::after {
+                width: 16px !important;
+                height: 16px !important;
+                margin-inline-start: -8px !important;
+                margin-block-start: -8px !important;
+            }
+        }
+        
+        .wallpaper-list>moz-button[data-l10n-id="newtab-wallpaper-category-title-photographs"] ~ div .theme-light {
+            background-color: white !important;
+        }
+    }
+    
+    /* Fix github icon in dark mode */
+    @media (prefers-color-scheme: dark) {
+        a.top-site-button[href*="github.com"] .top-site-icon {
+            background-image: url("../icons/github-light.svg") !important;
+        }
+    }
 }
 
-/* _______________________________ Background and font color when selecting text on websites _______________________________ */
-
+/* _____________ Background and font color when selecting text on websites _____________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
 ::selection {
-    color: black !important;
+    color: contrast-color(var(--my-selected-text-background)) !important;
     box-shadow: none !important;
     text-shadow: none !important;
-    background: var(--selected-text-background) !important;
+    background: var(--my-selected-text-background) !important;
 }
 
-/* ________________________________________________ Error Page Loading Page ________________________________________________ */
-
-@-moz-document url('about:config'),  url(about:privatebrowsing), regexp("^about:(neterror|certerror).*") , url('about:firefoxview') {
-
-    .button[autofocus], .button[type="submit"], .button[default], button.primary:not(:hover) {
-        background-color: var(--button-active-bgcolor) !important;
-        color: white !important;
-        border-color: transparent !important;
-    }
-
-    button.primary:hover{
-        background-color: var(--general-color) !important;
-        color: white !important; 
-    }
-}
-
-/* ___________________________________________________ Private Browsing ____________________________________________________ */
-
-@-moz-document url(about:privatebrowsing) {
-    
-    :root{ 
-        --general-color: var(--purple) !important; 
+/* _____________________________________________________ Private Newtab page _____________________________________________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@-moz-document url-prefix(about:privatebrowsing) {
+    :root {
+        --newtab-background-color: light-dark(#fefefe, #101019) !important;
     }
     
-    body {
-        --newtab-search-icon: url("chrome://global/skin/icons/indicator-private-browsing.svg") !important;
-        background: var(--lwt-private-image) no-repeat right top fixed !important;
+    /* Background & Font color - test changing to a light theme */
+    @media not (prefers-contrast) {
+        html.private {
+            background: none !important;
+            color-scheme: inherit !important;
+        }
+    }
+    
+    /* Firefox logo replaced by 'Private' logo */
+    .logo {
+        background: url("../icons/logo_private.svg") no-repeat !important;
         background-size: cover !important;
-        background-position-y: var(--background-align-y) !important;
-        backdrop-filter: var(--brightness-wallpaper) !important;
+    }
+    
+    /* Informative boxes */
+    .promo.below-search, 
+    .info {
+        --my-informative-background-color: light-dark(#ffffff, #0c0c0d) !important;
+        background: var(--my-gradient-background) !important;
+        backdrop-filter: var(--my-blur) !important;
+        outline: 1px solid #50505050 !important;
+
+        &:hover {
+            --my-gradient-background-hover: color-mix(in srgb,                                            /* Background color when 'hover' in main elements */
+            var(--general-color) 6%, var(--my-informative-background-color)) !important;
+            background: var(--my-gradient-background-hover) !important;
+        }
     }
 
-    .promo.below-search, .info {
-        background-color: var(--newtab-pinnedsites-background) !important;
-        backdrop-filter: var(--personal-blur) !important;
-        outline: 1px solid #50505030 !important;
-    }
-
-    .search-handoff-button {
-        background-color: transparent !important;
-        border: transparent !important;
+    .info-border {
+        background: none !important;
         box-shadow: none !important;
     }
-
-    .fake-textbox, .fake-editable {
-        color: var(--newtab-wordmark-color) !important;
+    
+    /* Primary buttons */
+    .promo-cta .primary {
+        background-color: var(--color-accent-primary-small) !important;
+        border-color: var(--color-accent-primary-xsmall) !important;
+        color: Fieldtext !important;
+        
+        &:hover {
+            background-color: var(--color-accent-primary-hover) !important;
+        }
+    }
+    
+    /* __________________________________ Searchbox __________________________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .search-handoff-button {
+        --content-search-handoff-ui-fill: FieldText !important;     /* Icon fill color */
+        background-color: transparent !important;
+        border-width: 0px !important;
+        border-color: transparent !important;
+        box-shadow: inset 0 -1px var(--color-accent-primary-small) !important;
+        opacity: 0.8 !important;
+    }
+    
+    /* 'Search with...' text color */
+    .fake-textbox, 
+    .fake-editable {
+        color: FieldText !important;
     }
 
+    /* Caret- insertion point */
     .fake-caret { 
-        background-color: var(--in-content-icon-color) !important;
+        background-color: FieldText !important;
     }
-
-    .search-inner-wrapper:not(:focus) {
-        backdrop-filter: var(--personal-blur) !important;
-    }
-
-    .logo {
-        background: url("chrome://global/skin/icons/indicator-private-browsing.svg") no-repeat !important;
-        background-size: cover !important;
-        height: 80px !important;
-        width: 80px !important;
-        Opacity: var(--logo-wordmark-visibility) !important;
-        display: var(--logo-wordmark-display) !important;
-    }
-
-    .wordmark {
-        Opacity: var(--logo-wordmark-visibility) !important;
-        display: var(--logo-wordmark-display) !important;
+    
+    /* I don't know why this keep the animation in searchbox */
+    .search-inner-wrapper {
+        --mrec-width: 300px;
+        --col-width: calc(var(--mrec-width) / 4);
+        width: calc(6 * var(--col-width) + 12 * var(--space-medium)) !important;
+        min-width: calc(6 * var(--col-width) + 12 * var(--space-medium)) !important;
+        backdrop-filter: var(--my-blur) !important;
+        margin-inline: auto !important;
     }
 }
 
-/* _______________________________________________________ Firefox View ____________________________________________________ */
+/* ________________________________________________________ Firefox View _________________________________________________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
 
 @-moz-document regexp("^about:firefoxview.*") {
     
-    :root{
-        --fxview-primary-action-background: transparent !important;                     /* background color of the selected category */
-        --fxview-element-background-hover: var(--button-hover-bgcolor) !important;      /* Context menu: color on 'hover' over items */
-        --fxview-element-background-active: var(--button-active-bgcolor) !important;    /* Context menu: color on 'clic' over items */
-        --fxview-border: var(--fxview-primary-action-background) !important;
-        --fxview-background-color: transparent !important;
-        --opaque: color-mix(in srgb, var(--in-content-page-background) 70%, transparent) !important;
+    :root {
+        --newtab-text-primary-color: unset !important;                                  /* Remove general font color */
+        --fxview-primary-action-background: var(--general-color) !important;            /* Accent color 'View all' & ... */
+        --fxview-element-background-hover: var(--color-accent-primary-hover) !important;      /* Context menu: color on 'hover' over items */
+        --fxview-element-background-active: var(--color-accent-primary-active) !important;    /* Context menu: color on 'clic' over items */
+        --fxview-background-color: transparent !important;                              /* Sticky background */
     }
     
     @media (prefers-color-scheme: dark) {
         :host, :root {
-            --newtab-background-color: #14141d !important;
-            --newtab-background-color-secondary: rgba(52, 55, 69, 0.7) !important;
-            --newtab-primary-action-background: var(--general-color) !important;
-            --in-content-primary-button-text-color: white !important;
-            --in-content-primary-button-background: var(--general-color) !important;
-            --in-content-primary-button-background-hover: var(--button-hover-bgcolor) !important;
-            --in-content-primary-button-background-active: var(--button-active-bgcolor) !important;
+            --newtab-background-color-secondary: rgba(32, 35, 49, 0.9) !important;          /* Category content background color */
         }
     }
     
     @media (prefers-color-scheme: light){
         :root{
-            --newtab-background-color: #efeff5 !important;
-            --newtab-primary-action-background: var(--general-color) !important;
-            --in-content-primary-button-text-color: white !important;
-            --in-content-primary-button-background: var(--general-color) !important;
-            --in-content-primary-button-background-hover: var(--button-hover-bgcolor) !important;
-            --in-content-primary-button-background-active: var(--button-active-bgcolor) !important;
+            --newtab-background-color-secondary: rgba(292, 295, 299, 0.9) !important;       /* Category content background color */
         }
     }
     
-    body, .sticky-container{
-        --bg: var(--lwt-main-image);
-        background-image: linear-gradient(var(--opaque), var(--opaque)),
-                          linear-gradient(var(--opaque), var(--opaque)), 
-                          var(--bg) !important;
-        background-repeat: repeat !important;
-        background-size: cover !important;
-        background-attachment: fixed !important;
-        background-position-y: var(--background-align-y) !important;
-        backdrop-filter: var(--brightness-wallpaper) !important;
+    /* Remove unwanted big vertical scrollbar */
+    body {
+        overflow-y: hidden !important;
     }
     
-    .sticky-container{
-        margin-block-end: 10px !important;
-        box-shadow: 0 4px 10px var(--in-content-page-background) !important;
+    /* All right side */
+    .main-container {
+        width: 100% !important;
+    }
+    
+    /* Sticky */
+    .sticky-container {
+        margin-inline: 0px !important;
+        padding-inline: 42px 52px !important;
+        box-shadow: 6px 0px 10px black !important;
         clip-path: polygon(0 0, 100% 0, 100% calc(100% + 10px), 0 calc(100% + 10px));
     }
     
-    button[selected] {
-        transition-duration: 0ms !important;
+    /* Search-box */
+    #input {
+        &[type="search"] {
+            background-color: color-mix(in srgb, var(--newtab-background-color) 80%, transparent) !important;
+            border-color: color-mix(in srgb, var(--newtab-background-color) 80%, FieldText) !important; 
+            border-radius: var(--border-radius-medium) !important;
+
+            &:hover {
+                background-color: color-mix(in srgb, var(--color-accent-primary-xsmall) 30%, var(--newtab-background-color)) !important;
+                border-color: var(--color-accent-primary-small) !important;
+            }
+            
+            &:focus-visible {
+                background-color: var(--newtab-background-color) !important;
+                border-color: var(--general-color) !important;
+                outline: 1px solid var(--general-color) !important;
+            }
+        }
     }
     
-    .search-container input:focus{
-      &:focus-visible {
-        border: none !important;
-    }}
-    
-/* Compatibility for aligning wallpaper when used with 'Main-image' config */
-    
-    @media (-moz-bool-pref:"floorpgx.main-image") {
+    /* Category Content */
+    .cards-container {
+        height: 66vh !important;
+        overflow: auto;
+        scrollbar-gutter: stable !important;
+        padding-inline: 42px 52px !important;
+        padding-block-start: 10px !important;
+    }
+}
 
-        body,.sticky-container{
-            background-repeat: repeat-x, var(--lwt-background-tiling), no-repeat !important;
-            background-size: calc(100% + var(--my-vertical-toolbar-width, 0px) + var(--extension-width, 0px)) !important;
-            background-attachment: fixed !important;
-            background-position-x: right !important;
-            background-position-y: var(--background-align-y, 0px) !important;
-            backdrop-filter: none !important;
-        }
+/* Fix pages background color when they didn't set a background in its body element \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@-moz-document regexp("^https?://.*")/*, regexp(".*about:blank.*")/**/ {                                     /* Twitch with extensions */
+    html:not([class*="dark"],[data-theme*="dark"]) > body:not([class*="dark"],[tabindex="-1"]) {
+        background-color: Field;
+    }
+
+    html > body[class*="redhat"] {
+        background-color: Field !important;
+    }
+}
+
+/* Some websites set the background color into 'html', need to remove the background color from body element setted above */
+@-moz-document 
+    regexp(".*startpage.*"),
+    regexp(".*https://ogs.google.*"),   /* Test in google.com - account button */
+    regexp(".*play.hbomax.*"),
+    regexp(".*hbomax.com.*"),
+    regexp(".*https://fastcomments.*"),
+    regexp(".*https://accounts.*"),
+    regexp(".*0day.*"),
+    regexp(".*https://playersquared.com.*") {
+    html:not([class*="dark"],[data-theme*="dark"]) > body:not([class*="dark"],[tabindex="-1"])  {
+        background-color: initial;
     }
 }

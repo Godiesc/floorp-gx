@@ -1,278 +1,418 @@
-/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
    https://github.com/Godiesc/firefox-gx */
 
-:root,
-:root[lwtheme],
-:root:not([lwtheme]){
-  
-  /*--lwt-accent-color: #09080d !important;                                             /* frame */
-  --lwt-frame: var(--lwt-accent-color, #09080d) !important;                             /* frame */
-  /*--lwt-text-color: inherit !important;                                               /* tab_background_text */
-  --lwt-accent-color-inactive: var(--lwt-accent-color, Field) !important;               /* frame_inactive */
-  
-  --lwt-selected-tab-background-color: var(--tab-selected-bgcolor) !important;          /* tab_selected */
-  
-  --toolbar-bgcolor: var(--lwt-selected-tab-background-color) !important;               /* toolbar */
-  
-  /*--toolbar-color: #8e8085 !important;                                                /* Bookmarks label color */
-  
-  /*--arrowpanel-background: #1c1726 !important;                                        /* popup */
-  /*--arrowpanel-color: var(--lwt-tab-text) !important;                                 /* popup_text */  
-  --arrowpanel-border-color: transparent !important;                                    /* popup_border */    
-  /*--autocomplete-popup-highlight-background: var(--button-hover-bgcolor);             /* popup_highlight */
-  
-  --panel-description-color: var(--general-color) !important;                           /* label color: mail, and connected devices */
-  --toolbar-field-background-color: transparent !important;                             /* toolbar_field */
-  --toolbar-field-color: var(--toolbar-color) !important;                               /* toolbar_field_text */
-  --toolbar-field-border-color: transparent !important;                                 /* toolbar_field_border */
-  
-  /*--toolbar-field-focus-background-color: color-mix(in srgb, 
-  var(--general-color) 4%, #2e273ffb) !important;                                       /* toolbar_field_focus */
-  --toolbar-field-focus-color: var(--lwt-tab-text) !important;                          /* toolbar_field_text_focus */
-  --toolbar-field-focus-border-color: transparent !important;                           /* toolbar_field_border_focus */
-  --lwt-toolbar-field-highlight: var(--general-color) !important;                       /* toolbar_field_highlight */
-  --lwt-toolbar-field-highlight-text: var(--contrast-color) !important;                 /* toolbar_field_highlight_text */
-  
-  --urlbar-box-hover-bgcolor: color-mix(in srgb,                                        /* 'hover' background urlbar icons */
-    var(--button-bgcolor) 90%, white) !important;
-  --urlbar-box-active-bgcolor: color-mix(in srgb,                                       /* :active background urlbar icons */
-    var(--button-bgcolor) 82%, white) !important;
-  --urlbar-icon-border-radius: 2px !important;                                          /* shape of url bar icons */
+:root {
+  --my-content-border-color: var(--toolbarbutton-hover-personal) !important;                          /* Border color for web content is some situations */
+  --my-font-color: light-dark(#101019, #ffffff) !important;                                           /* Color used for contrast */
+  --my-titlebar-spacer-width: 40px !important;                                                        /* Titlebar spacer width - used in 'online' and 'vertical tabs' */
+  --my-main-gradient-background: linear-gradient(to top,                                              /* Gradiente background used in themes with images */
+    var(--lwt-accent-color) calc(100% - 200px), 
+    transparent calc(100% - calc(
+      var(--menubar-height-personal, 0px) + 
+      var(--tab-height-personal)*4 + 
+      var(--bookmarksbar-height-personal, 0px)
+    ))
+  );
 
-  /*--toolbarbutton-icon-fill: #b6b6d2 !important;                                      /* icons */
-  /*--lwt-toolbarbutton-icon-fill-attention: var(--general-color) !important;           /* icons_attention */    
-  
-  --lwt-sidebar-background-color: var(--toolbar-bgcolor) !important;                    /* Sidebar-background */
-  
-  --toolbarbutton-inner-padding: 6px !important;                                        /* Smaller toolbar buttons */
-  --toolbarbutton-outer-padding: 2px !important;                                        /* More spaced buttons */
-  --toolbarbutton-border-radius: 2px !important;                                        /* Buttons roundness */
-  
-  --toolbarseparator-color: var(--toolbarbutton-hover-personal) !important;             /* Bookmarks-bar separator */
-  
-  --tab-block-margin: 0px !important;                                                   /* Tab margins - change this will break the theme */
-  --margin-top-personal: 0px !important;                                                /* Top margin of tabs - variable personal */
-  
-  --tab-min-height: var(--tab-height-personal) !important;                              /* Tab size */
-  --tabs-shadow-size: 0px !important;                                                   /* Tab shadow */
-  --tab-border-radius: 0px !important;                                                  /* Tab roundness */
-  
-  --arrowpanel-menuitem-padding: 8px !important;                                        /* Smaller dropdown menus */
-  --arrowpanel-border-radius: 0px !important;                                           /* Menus roundness */
-  --panel-subview-body-padding: 4px 0px !important;                                     /* Menu padding */
-  --arrowpanel-padding: 1.3em !important;                                               /* Another menu padding */
-  --arrowpanel-menuitem-margin: 0 0px !important;                                       /* Menu margins */
-  --menu-panel-width-wide: 32em !important;
-  
-  --arrowpanel-menuitem-border-radius: 0px !important;                                  /* Menuitems 'hover' roundness */
-  --panel-separator-margin-vertical: 3px !important;                                    /* Margin between separators */
-  --panel-separator-margin-horizontal: 8px !important;                                  /* Horizontal margin between separators */
-  
-  --panel-separator-margin: var(--panel-separator-margin-vertical) var(--panel-separator-margin-horizontal) !important;
-  
-  --urlbar-icon-padding: 4px !important;                                                /* Urlbar icon padding */
-  --panel-separator-color: var(--general-color) !important;                             /* Bookmarks-bar menu separator color */
-  
-  --urlbar-popup-url-color: var(--general-color) !important;                            /* 'Search suggestions' urls color */
-  --autocomplete-popup-hover-background: var(--button-bgcolor) !important;              /* 'Search suggestions' urls 'hover' color */
-  --urlbarView-separator-color: transparent !important;                                 /* Urlbar 'open' - separator color  */
-  --urlbarView-result-button-selected-background-color: color-mix(in srgb,              /* Urlbar 'open' - button on each result */
-    var(--button-bgcolor) 94%, white) !important;
-  
-  --border-radius-urlbar-personal: 4px;                                                 /* Personal variable to change urlbar buttons roundness with 'tab-shapes' config */
+  /* Toolbox Background & text color \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  /*--lwt-accent-color: #09080d !important;                                                           /* frame */
+  --lwt-accent-color-inactive: var(--lwt-accent-color, Field) !important;                             /* frame_inactive */
+  /*--toolbox-text-color: blue !important;                                                            /* tab_background_text - focused window */
+  /*--toolbox-text-color-inactive: red !important;                                                    /* tab_background_text - unfocused window */
+  /*--lwt-text-color: inherit !important;                                                             /* tab_background_text - general focus & unfocused window */
+  --inactive-titlebar-opacity: 1 !important;                                                          /* Opacity unfocused window */
 
-  --link-color: var(--general-color) !important;
-  --link-color-hover: var(--blue) !important;
-  --link-color-active: var(--purple);
-  --link-color-visited: var(--purple);
+  /* Tabs \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --tab-margin-block: 0px !important;                                                                 /* Tab margins - change this will break the theme */
+  --tab-min-height: calc(var(--tab-height-personal) - 1px) !important;                                /* Tab size */
+  --tabstrip-min-height: var(--tab-height-personal) !important;                                       /* Tab min size */
+  --tabs-shadow-size: 0px !important;                                                                 /* Tab shadow */
+  --tab-border-radius: 0px !important;                                                                /* Tab roundness */
+  --tab-attention-dot-color: var(--general-color) !important;                                         /* Dot below favicon */
+  --tab-margin-overflow-clip: 0px !important;                                                         /* Remove unwanted space between tabs */
+
+  /* Selected tab \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --tab-border-color-selected: var(--general-color) !important;                                       /* Selected tab border color */
+  /*--tab-text-color-selected: var(--red) !important;                                                 /* tab_selected text color */
+  /*--tab-icon-fill-loading: var(--general-color) !important;                                         /* Dot color when page loads */
+  --tab-background-color-hover: var(--color-accent-primary-xsmall) !important;                        /* Tab background when 'hover' */
+  --tab-background-color-selected: var(--toolbar-background-color) !important;                        /* tab-selected background color - Fix 'flash' bug when add tab 'hover' transition
+                                                                                                       - test in theme with images - theme with colored tab selected */
+  --my-tab-background-color-filter: color-mix(in srgb,                                                /* Personal variable to match dark filter when using _ */
+    var(--my-scheme-color), transparent var(--brightness-wallpaper));                                 /* the variable in 'ogx_root-personal.css' */
   
-    accent-color: var(--general-color) !important;
+  /* Split view tabs \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --split-view-tab-padding-inline: 0px !important;                                                    /* Remove space between 'split' tabs */
+  --split-view-padding-block: 0px !important;                                                         /* Remove space top&bottom in 'split' tabs */
+
+  /* Navbar \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  /*--toolbar-background-color: var(--tab-background-color-selected) !important;                      /* toolbar background */
+  /*--toolbar-text-color: var(--toolbarbutton-icon-fill) !important;                                  /* toolbar label color */
+  /*--tabs-navbar-separator-color: transparent !important;                                            /* Separator color between tabs and navbar */
+  /*--chrome-content-separator-color: none !important;                                                /* toolbar_bottom_separator */
+
+  /* Navbar field \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --toolbar-field-background-color: transparent !important;                                           /* toolbar_field */
+  --toolbar-field-text-color: var(--toolbar-text-color) !important;                                   /* toolbar_field_text */
+  --toolbar-field-border-color: transparent !important;                                               /* toolbar_field_border */
+
+  /* Navbar field - focus \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  /*--toolbar-field-background-color-focus: var(--panel-background-color) !important;                 /* toolbar_field_focus */
+  --toolbar-field-text-color-focus: var(--panel-text-color) !important;                               /* toolbar_field_text_focus */
+  --toolbar-field-border-color-focus: transparent !important;                                         /* toolbar_field_border_focus */
+  --lwt-toolbar-field-highlight: var(--general-color) !important;                                     /* toolbar_field_highlight */
+  --lwt-toolbar-field-highlight-text: var(--my-scheme-color) !important;                              /* toolbar_field_highlight_text */
   
-  --color-accent-primary: var(--button-active-bgcolor) !important;                      /* Radiobutton */
-  --color-accent-primary-hover: var(--button-hover-bgcolor) !important;                 /* Radiobutton 'hover' */
-  --color-accent-primary-active: var(--general-color) !important;                       /* Radiobutton 'active' */
-}
+  --urlbar-background-overhang-open: 4px !important;                                                  /* Pixels to expand urlbar 'open' */
+  --urlbarView-padding: 4px !important;                                                               /* Margin top of first search result urlbar 'open' */
+  --urlbar-joint-background-shadow-margin: 100vw !important;                                          /* Size of urlbar(open) shadow - enlarge for all screen */
 
-/* _________________________________________________________________ Dark theme _________________________________________________________________ */
-
-@media (prefers-color-scheme: dark){
-:root[brighttext],
-:root[lwt-toolbar-field-focus-brighttext],
-:root[lwtheme],
-:root:not([lwtheme]){
+  --urlbarview-separator-color: transparent !important;                                               /* Urlbar 'open' - Separator color  */
+  --urlbarView-row-gutter: 0px !important;                                                            /* Padding each urlbar(open) result */
+  --urlbarView-row-border-radius: 0px !important;                                                     /* Roundness each urlbar(open) result */
   
-  --contrast-color: #000000 !important;
-  --border-contrast-color: color-mix(in srgb, var(--arrowpanel-background) 40%, var(--contrast-color)) !important; 
-
-  --lwt-tab-text: #ffffff !important;                                                                                   /* tab_text */
+  --urlbarview-background-color-selected: var(--color-accent-primary-small) !important;               /* background 'Search suggestions' 'hover' ^|v */
+  --urlbarview-background-color-hover: var(--color-accent-primary-small) !important;                  /* background 'Search suggestions' 'hover' with mouse */
+  --urlbarview-text-color-hover: var(--my-font-color) !important;                                     /* Url text color when 'hover' */
+  --urlbarview-text-color-selected: var(--my-font-color) !important;                                  /* Url text color when 'selected' */
   
-  --chrome-content-separator-color: var(--toolbar-bgcolor) !important;                                                  /* toolbar_bottom_separator */
-
-  --toolbarbutton-hover-background: color-mix(in srgb, var(--toolbar-bgcolor) 80%, black) !important;                   /* button_background_hover */
-  --toolbarbutton-active-background: color-mix(in srgb, var(--toolbar-bgcolor) 50%, black) !important;                  /* button_background_active */
-  --toolbarbutton-hover-personal: var(--toolbar-field-focus-background-color) !important;                               /* Button personal color when 'hover' */
+  --urlbarview-action-button-background-color: var(--color-accent-primary-xsmall) !important;         /* Action buttons background */
+  --urlbarview-action-button-background-color-hover: var(--color-accent-primary-active) !important;   /* Action buttons background on 'hover' */
+  --urlbarview-rich-search-suggestion-icon-size: 16px !important;                                     /* Size favicon for rich suggestions */
   
-  scrollbar-color: #38375580 #18173530 !important;                                                                      /* Scroll bar colors */
-  --shield-icon-personal: url("../icons/shield-dark.svg") !important;                                                   /* Tracking protection icon */
-  --noise-urlbar-personal: url("../icons/urlbar-noise-light.png") !important;                                           /* Urlbar [open] - noise background */
+  --border-radius-urlbar-personal: 4px;                                                               /* Personal variable - urlbar buttons roundness with 'tab-shapes' config */
+
+  /* Navbar field items \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --urlbar-box-background-color-hover: var(--color-accent-primary-xsmall) !important;                 /* Background urlbar icons when 'hover' */
+  --urlbar-box-background-color-active: var(--color-accent-primary-small) !important;                 /* Background urlbar icons when 'active' */
+  /*--urlbar-box-text-color-hover: contrast-color(var(--color-accent-primary-xsmall)) !important;     /* Icon fill when 'hover' & 'open' */
+  --urlbar-inner-border-radius: 3px !important;                                                       /* Roundness of url bar icons */
+  --urlbar-icon-padding: calc((var(--urlbar-height) - 5px - 5px - 16px ) / 2) !important;             /* Urlbar icon padding */
+  --urlbar-input-gap: 10px !important;                                                                /* Margin between 'trust' icon and url */  
+  --urlbar-component-gap: 0px !important;                                                             /* To keep same margin 'trust' icon & url */
+  --urlbar-basic-component-size: calc(var(--urlbar-height) - 2.5 *                                    /* Url icon size - height & width */
+    var(--urlbar-input-container-padding)) !important;
   
-  --button-primary-bgcolor: var(--button-active-bgcolor) !important;                                                    /* Color of the 'Save' button */
-  --button-primary-color: #eaeaea !important;                                                                           /* Font Color of the 'Save' button */
-   
-  --button-primary-hover-bgcolor: var(--button-hover-bgcolor) !important;                                               /* Color of the 'Save' button 'hover' */
-  --button-primary-active-bgcolor: var(--button-active-bgcolor) !important;                                             /* Color of the 'Save' button 'clic' */
+  --urlbarview-row-border-radius: 0px !important;                                                     /* Urlbar results roundness for each row */
+  --urlbarview-row-gutter: 0px !important;                                                            /* Unwanted padding for each row of results */
 
-  --input-bgcolor: color-mix(in srgb, var(--arrowpanel-background)50%, var(--border-contrast-color)) !important;        /* Color of the 'input box' when saving a bookmark */
-  --focus-outline-color: var(--general-color) !important;                                                               /* Border color of the 'input box' when :focused */
-  --input-border-color: color-mix(in srgb, var(--arrowpanel-background) 88%, var(--lwt-tab-text)) !important;           /* Border Color of the 'input box' non focused */
-  --Button-background-personal: color-mix(in srgb, var(--arrowpanel-background) 82%, var(--general-color)) !important;  /* Buttons background color - personal variable */
+  /* Toolbar buttons \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  /*--toolbarbutton-icon-fill: blue !important;                                                       /* icons */
+  /*--toolbarbutton-icon-fill-attention: red !important;                                              /* icons_attention */
+  --toolbarbutton-padding-inner: 6px !important;                                                      /* Smaller toolbar buttons */
+  --toolbarbutton-padding-outer: 2px !important;                                                      /* Space between buttons */
+  --toolbarbutton-border-radius: 3px !important;                                                      /* Buttons roundness */
+  --toolbarseparator-color: var(--toolbarbutton-hover-personal) !important;                           /* Bookmarks-bar separator */
+  --toolbar-padding-inline: 9px !important;                                                           /* Padding left-right in first/last toolbar button */
 
-}}
+  /* Panels - Arrowpanels \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --arrowpanel-background: var(--panel-background-color) !important;                                  /* popup background - variable removed in firefox v.151 */
+  --panel-box-shadow-margin: 1px !important;                                                          /* Space for shadow - external border in panels */
+  --panel-border-radius: 4px !important;                                                              /* Roundness */
+  --panel-subview-body-padding: 4px 0px !important;                                                   /* Popup main padding */
+  /*--menu-panel-width-wide: 29em !important;                                                         /* Popup width */
+  /*--panel-text-color: red !important;                                                               /* popup_text */
+  /*--button-text-color-ghost: red !important;                                                        /* popup_text - other */
+  /*--panel-border-color: red !important;                                                             /* popup_border */
+  /*--autocomplete-popup-highlight-background: var(--color-accent-primary-hover);                     /* popup_highlight */
+  /*--panel-padding: 16px !important;                                                                 /* Padding in 'notification' popup */
 
-/* _________________________________________________________________ White Theme ________________________________________________________________ */
+  --panel-menuitem-margin: 0px !important;                                                            /* Marging for each item */
+  --panel-menuitem-padding-block: 6px !important;                                                     /* Padding block for each item */
+  --panel-menuitem-padding-inline: 1em !important;                                                    /* Padding inline for each item */
+  --panel-menuitem-border-radius: 0px !important;                                                     /* Menuitems 'hover' roundness */
 
-@media (prefers-color-scheme: light){
-:root:not([lwtheme-brighttext="true"]),
-:root:not([lwt-toolbar-field-focus-brighttext]),
-:root[lwtheme],
-:root:not([lwtheme]){
+  --panel-separator-padding-vertical: 4px !important;                                                 /* Padding block of separator */
+  --panel-separator-padding-horizontal: 6px !important;                                               /* Padding inline of separators */
+  /*--panel-separator-color: var(--general-color) !important;                                         /* Separator color */
+
+  /* Firefox Sidebar \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --sidebar-background-color: var(--toolbar-background-color) !important;                             /* Sidebar-background */
+  --sidebar-text-color: var(--toolbar-text-color, FieldText) !important;                              /* Sidebar label color */
+  /*--sidebar-border-color: var(--my-content-border-color) !important;                                /* Sidebar border color */
+
+  /* Links color \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --link-color: var(--general-color) !important;                                                      /* Links color */
+  --link-color-hover: var(--my-font-color) !important;                                                /* Links 'hover' color */
+  --link-color-active: var(--general-color);                                                          /* Links 'click' color */
+  --link-color-visited: var(--purple);                                                                /* Link 'visited' color */
+
+  /* Accent colors - Other variables placed in 'ogx_root-personal.css' \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --color-accent-primary: var(--general-color) !important;                                            /* Accent color */
+  --color-accent-attention: var(--general-color) !important;                                          /* Accent color - don't know where it applies */
+
+  /* Buttons \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --button-background-color: light-dark(
+    lch(from var(--arrowpanel-background, var(--background-color-canvas)) calc(l - 20) c h),
+    lch(from var(--arrowpanel-background, var(--background-color-canvas)) calc(l + 20) c h)) !important;  /* Normal buttons background */
+  --button-background-color-hover: var(--color-accent-primary-hover) !important;                          /* Normal buttons background 'hover' - test in Private - clear session button */
+  --button-background-color-ghost: transparent !important;                                                /* Ghost buttons background */
+  --button-background-color-ghost-hover: var(--color-accent-primary) !important;                          /* Ghost buttons background on 'hover' */
+  --button-border-radius: var(--border-radius-medium) !important;                                         /* Roundness of various buttons */
+  --button-border-color: transparent !important;                                                          /* border color of various buttons */
+  /*--border-radius-medium: 4px !important;                                                                 /* Roundness of various buttons */
   
-  --contrast-color: #f9f9f9 !important;
-  --border-contrast-color: #acacac50 !important; 
+  --border-width: 0px !important;                                                                         /* Remove border in many elements like findbar text box,
+                                                                                                           - combobox(select) e.g. 'Allow audio and video' permission, etc */
   
-  --lwt-tab-text: #101019 !important;                                                                                   /* tab_text */
+  --button-text-color-primary: contrast-color(var(--button-background-color-primary-hover)) !important;   /* Primary Button text color - Test it in Notification when closing the browser */  
+  --button-border-color-primary: var(--color-accent-primary-xsmall) !important;                           /* Primary Button border color */
+  --button-background-color-primary-disabled: var(--color-accent-primary-xsmall) !important;              /* Primary button when disabled */
+  --button-text-color-primary-disabled: GrayText !important;                                              /* Primary Button text color when disabled */  
+  --button-border-color-primary-disabled: transparent !important;                                         /* Primary Button border color when disabled */
 
-  --chrome-content-separator-color: #ddd9e8 !important;                                                                 /* toolbar_bottom_separator */
-  
-  --toolbarbutton-hover-background: color-mix(in srgb, var(--toolbar-bgcolor) 92%, black) !important;                   /* button_background_hover */
-  --toolbarbutton-active-background: color-mix(in srgb, var(--toolbar-bgcolor) 84%, black) !important;                  /* button_background_active */
-  --toolbarbutton-hover-personal: color-mix(in srgb, var(--toolbar-bgcolor) 88%, black) !important;                     /* Button personal color when 'hover' */
+  /* Trust arrowpanel \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --trustpanel-highlight-bg: var(--color-accent-primary-small) !important;                                /* Trust button - Background when 'connection secure' */
+  --trustpanel-graphic-bg: light-dark(var(--color-gray-20), var(--color-gray-100)) !important;            /* Trust button - Background when protection is off */
+  --trustpanel-inner-border: 1px solid var(--color-accent-primary-small) !important;                      /* Trust button - Border color - 0 trackers */
 
-  scrollbar-color: #d8d9da var(--toolbar-bgcolor) !important;                                                           /* Scroll bar colors */
-  --shield-icon-personal: url("../icons/shield-light.svg") !important;                                                  /* Tracking protection icon */
-  --noise-urlbar-personal: url("../icons/urlbar-noise-light.png") !important;                                           /* Urlbar [open] - noise background */
-
-  --button-primary-bgcolor: var(--general-color) !important;                                                            /* Color of the 'Save' button */
-  --button-primary-color: #eaeaea !important;                                                                           /* Font Color of the 'Save' button */
-   
-  --button-primary-hover-bgcolor: var(--button-active-bgcolor) !important;                                              /* Color of the 'Save' button 'hover' */
-  --button-primary-active-bgcolor: var(--button-primary-bgcolor) !important;                                            /* Color of the 'Save' button 'clic' */
-
-  --input-bgcolor: color-mix(in srgb, var(--arrowpanel-background) 86%, black) !important;                              /* Color of the 'input box' when saving a bookmark */
-  --focus-outline-color: var(--general-color) !important;                                                               /* Border color of the 'input box' when 'focused' */
-  --input-border-color: color-mix(in srgb, var(--arrowpanel-background) 66%, black) !important;                         /* Border Color of the 'input box' 'non focused' */
-  --Button-background-personal: color-mix(in srgb, var(--arrowpanel-background) 82%, var(--general-color)) !important;  /* Buttons background color - personal variable */
-
-}}
-
-/* __________________________________________________ Partial support for themes using "Images" _________________________________________________ */
-
-@media (prefers-color-scheme: dark){
-  :root:is([lwtheme-image],[style*="--lwt-additional-images"]){
-  --toolbar-bgcolor: #101019cf !important;                                                                       /* toolbar */
-  --toolbar-field-background-color: transparent !important;                                                      /* toolbar_field */
-  --toolbar-field-border-color: transparent !important;                                                          /* toolbar_field_border */
-  --lwt-selected-tab-background-color: transparent !important;                                                   /* tab_selected */
-  --toolbar-field-focus-background-color: color-mix(in srgb, var(--general-color) 4%, #2e273ffb) !important;     /* toolbar_field_focus */
-  --toolbarbutton-hover-background: color-mix(in srgb, 
-    var(--toolbar-field-focus-background-color) 50%, transparent) !important;                                    /* button_background_hover */
-  --toolbarbutton-active-background: var(--contrast-color) !important;                                           /* button_background_active */
-  --toolbarbutton-hover-personal: color-mix(in srgb, 
-    transparent 85%, color-mix(in srgb, var(--lwt-tab-text)80%, var(--general-color))) !important;               /* Button :hover color personal */
-  --lwt-background-alignment: right top, left top, right top !important;                                         /* Image alignment */
-  --chrome-content-separator-color: color-mix(in srgb, 
-    var(--toolbar-bgcolor) 84%, var(--contrast-color)) !important;                                               /* toolbar_bottom_separator */
+  /* Variable used for RTL languajes */
+  &:dir(rtl) {
+    --rtl-variable: -1;
+    --rtl-variable-px: -1px;
   }
 }
 
-@media (prefers-color-scheme: light){
-  :root:is([lwtheme-image],[style*="--lwt-additional-images"]){
-  --toolbar-bgcolor: #f9f9f9cf !important;                                                                       /* toolbar */
-  --toolbar-field-background-color: transparent !important;                                                      /* toolbar_field */
-  --toolbar-field-border-color: transparent !important;                                                          /* toolbar_field_border */
-  --lwt-selected-tab-background-color: transparent !important;                                                   /* tab_selected */
-  --toolbar-field-focus-background-color: color-mix(in srgb, var(--general-color) 14%, #f9f9f9fb) !important;    /* toolbar_field_focus */
-  --toolbarbutton-hover-background: color-mix(in srgb, 
-    var(--toolbar-field-focus-background-color) 100%, transparent) !important;                                   /* button_background_hover */
-  --toolbarbutton-active-background: color-mix(in srgb, 
-    var(--toolbar-field-focus-background-color) 94%, var(--lwt-tab-text)) !important;                            /* button_background_active */
-  --toolbarbutton-hover-personal: color-mix(in srgb, 
-    transparent 85%, color-mix(in srgb, var(--lwt-tab-text)80%, var(--general-color))) !important;               /* Button :hover color personal */
-  --lwt-background-alignment: right top, left top, right top !important;                                         /* Image alignment */
-  --chrome-content-separator-color: color-mix(in srgb, 
-    var(--toolbar-bgcolor) 90%, var(--lwt-tab-text)) !important;                                                 /* toolbar_bottom_separator */
-  }}
+/* ______________________________________________________ Variables for only 'Dark' theme _______________________________________________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --my-scheme-color: #000000 !important;                                                                          /* variable used to modify colors */
+    --my-scheme-border-color: #000000 !important;                                                                   /* variable used to modify colors */
 
-:root:is([lwtheme-image]){
-  --lwt-background-alignment: right top !important;                                                              /* Image alignment when there is only one image */
+    --toolbarbutton-hover-personal: var(--toolbar-field-background-color-focus) !important;                         /* Button personal color when 'hover' */
+    --toolbarbutton-background-color-hover: var(--toolbarbutton-hover-personal) !important;                         /* Toolbarbutton background when 'hover' */
+    --toolbarbutton-background-color-active: var(--my-scheme-color) !important;                                     /* Toolbarbutton background when 'click' */
+
+    --panel-border-color: lch(from var(--panel-background-color) calc(l + 10) c h) !important;                      /* popup_border */
+
+    --noise-urlbar-personal: url("../icons/urlbar-noise-light.png") !important;                                     /* Urlbar [open] - noise background */
+    --my-beats-image: url("../icons/Beats.webp") !important;                                                        /* Used in 'Extra' feature 'classic sound icon' */
+
+    --input-background-color: lch(from var(--panel-background-color) calc(l - 6) c h) !important;              /* Color of the 'input box' when saving a bookmark */
+    --input-border-color: lch(from var(--panel-background-color) calc(l + 10) c h) !important;                 /* Border Color of the 'input box' not focused e.g. save password */
+    --input-border-color: lch(from var(--panel-background-color) calc(l + 10) c h) !important;                      /* Border Color of the 'input box' not focused */
+    --focus-outline-color: var(--general-color) !important;                                                         /* Border color of the 'input box' when :focused */
+
+    scrollbar-color: #38375580 #18173530 !important;                                                                /* Scroll bar colors */
+  }
 }
 
-/* ___________________________________________________________ Private Browsing Mode ___________________________________________________________ */
+/* _____________________________________________________ Variables for only 'Light' Themes ______________________________________________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media (prefers-color-scheme: light) {
+  :root {    
+    --my-scheme-color: #f9f9f9 !important;                                                                          /* variable used to modify colors */
+    --my-scheme-border-color: lch(from var(--panel-border-color) l c h / 20%) !important;                           /* External border in some panels */  
 
-@media (prefers-color-scheme: dark){
-  
-:root:is([privatebrowsingmode="temporary"], 
-         [privatebrowsingmode="temporary"][style*="--lwt-additional-images"],
-         [privatebrowsingmode="temporary"][lwtheme-image]){
-  
-  --lwt-header-image: none !important; 
-  --lwt-additional-images: none !important;
-  --lwt-accent-color: #0d0c15 !important;                                                                        /* frame */
-  --arrowpanel-background: #1c1726 !important;                                                                   /* popup */
-  --toolbar-field-focus-background-color: #2e273ffb !important;                                                  /* toolbar_field_focus */    
-  --lwt-selected-tab-background-color: #070712 !important;                                                       /* tab_selected */
-  --toolbar-bgcolor: var(--lwt-selected-tab-background-color) !important;
-  --toolbarbutton-icon-fill: #b6b6d2 !important;                                                                 /* icons */
-  --lwt-toolbarbutton-icon-fill-attention: var(--general-color) !important;                                      /* icons_attention */
-  
-  --toolbarbutton-hover-background: color-mix(in srgb, var(--toolbar-bgcolor) 60%, black) !important;            /* button_background_hover */
-  --toolbarbutton-active-background: color-mix(in srgb, var(--toolbar-bgcolor) 20%, black) !important;           /* button_background_active */
+    --toolbarbutton-background-color-hover: lch(from var(--toolbar-background-color) calc(l - 5) c h) !important;   /* button_background_hover */
+    --toolbarbutton-background-color-active: lch(from var(--toolbar-background-color) calc(l - 10) c h) !important; /* button_background_active */
+    --toolbarbutton-hover-personal: lch(from var(--lwt-accent-color) calc(l - 5) c h) !important;                   /* Button personal color when 'hover' */
 
+    --panel-border-color: lch(from var(--panel-background-color) calc(l - 20) c h) !important;                      /* popup_border */
+    
+    --noise-urlbar-personal: url("../icons/urlbar-noise-light.png") !important;                                     /* Urlbar [open] - noise background */
+    --my-beats-image: url("../icons/Beats.gif") !important;                                                         /* Used in 'Extra' feature 'classic sound icon' */
+    
+    --input-background-color: color-mix(in srgb, var(--arrowpanel-background) 90%, black) !important;          /* Color of the 'input box' when saving a bookmark */
+    --input-border-color: lch(from var(--panel-background-color) calc(l - 15) c h) !important;                 /* Border Color of the 'input box' not focused e.g. save password */
+    --input-border-color: color-mix(in srgb, var(--arrowpanel-background) 70%, black) !important;                   /* Border Color of the 'input box' 'non focused' */
+    --focus-outline-color: var(--general-color) !important;                                                         /* Border color of the 'input box' when 'focused' */
+    
+    scrollbar-color: #d8d9da var(--toolbar-background-color) !important;                                            /* Scroll bar colors */
+  }
+}
+
+/* ___________ Tabs groups ___________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+:root {
+  tab-group {
+    --general-color: var(--tab-group-color) !important;                                                 /* General color becomes the group accent color */
+    --color-accent-primary: var(--general-color) !important;                                            /* Accent color */
+    --tab-group-line-thickness: var(--my-group-line-thickness) !important;                              /* Tab-group line width */
+    --my-classic-sound-icon-margin: calc(var(--tab-group-line-thickness) + 1px);                        /* Variable used for 'classic-sound-icon' feature */
+    --tab-group-label-padding: 5px !important;                                                          /* Group label padding inline */
+    --tab-group-background-color: lch(from 
+      var(--tab-group-color) l c h / 12%) !important;                                                   /* Group Background */
+    
+    /* Need to duplicate some variable */
+    --tab-border-color-selected: var(--general-color) !important;                                       /* Selected tab border color */
+    --tab-background-color-hover: var(--color-accent-primary-xsmall) !important;                        /* Tab background when 'hover' */
+    --tab-icon-fill-loading: var(--general-color) !important;                                           /* Dot color when page loads */
+    
+    /* These variables from 'ogx_root-personal.css' are also needed here */
+    --color-accent-primary-xsmall: color-mix(in srgb, transparent 75%, var(--color-accent-primary));                        /* Button background color smaller */
+    --color-accent-primary-small: color-mix(in srgb, transparent 60%, var(--color-accent-primary));                         /* Button background color small */
+    --color-accent-primary-medium: color-mix(in srgb, transparent 45%, var(--color-accent-primary));                        /* Button background color medium */
+    --color-accent-primary-hover: color-mix(in srgb, var(--my-scheme-color) 24%, var(--color-accent-primary)) !important;   /* Button background color when 'hover' */
+    --color-accent-primary-active: color-mix(in srgb, var(--my-scheme-color) 40%, var(--color-accent-primary)) !important;  /* Button background color when 'active' */
+  }
+}
+
+/* __________________________________________________ Partial support for themes using "Images" _________________________________________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+:root:is([lwtheme-image],[style*="--lwt-additional-images"]) {
+  --my-toolbar-bgcolor: light-dark(#f9f9f9, #101019);
+  --toolbar-background-color: color-mix(in srgb,var(--my-toolbar-bgcolor), transparent var(--brightness-toolbar)) !important;   /* toolbar */
+  --toolbar-field-background-color: transparent !important;                                                                     /* toolbar_field */
+  --toolbar-field-border-color: transparent !important;                                                                         /* toolbar_field_border */
+  --chrome-content-separator-color: var(--my-content-border-color) !important;                                                  /* Border web content - Test with alpen blue theme */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:is([lwtheme-image],[style*="--lwt-additional-images"]) {
+    /*--toolbar-field-background-color-focus: color-mix(in srgb, var(--general-color) 9%, #2e273ffb) !important;                /* toolbar_field_focus */
+    --toolbarbutton-background-color-hover: var(--toolbarbutton-hover-personal) !important;                                     /* button_background_hover */
+    --toolbarbutton-hover-personal: color-mix(in srgb, 
+      transparent 85%, color-mix(in srgb, var(--my-font-color) 60%, var(--my-scheme-color))) !important;                        /* Button :hover color personal */
   }}
 
-@media (prefers-color-scheme: light){
-  
-:root:is([privatebrowsingmode="temporary"], 
-         [privatebrowsingmode="temporary"][style*="--lwt-additional-images"],
-         [privatebrowsingmode="temporary"][lwtheme-image]){
-  
-  --lwt-header-image: none !important; 
-  --lwt-additional-images: none !important;  
-  --lwt-accent-color: #e0dfec !important;                                                                        /* frame */
-  --arrowpanel-background: #f0eff6 !important;                                                                   /* popup */
-  --toolbar-field-focus-background-color: #e0dfecfb !important;                                                  /* toolbar_field_focus */
-  --lwt-selected-tab-background-color: #f0eff6 !important;                                                       /* tab_selected */
-  --toolbar-bgcolor: var(--lwt-selected-tab-background-color) !important;
-  --toolbarbutton-icon-fill: #505050 !important;                                                                 /* icons */
-  --lwt-toolbarbutton-icon-fill-attention: var(--general-color) !important;                                      /* icons_attention */
-  
-  --toolbarbutton-hover-background: color-mix(in srgb, var(--toolbar-bgcolor) 50%, white) !important;            /* button_background_hover */
-  --toolbarbutton-active-background: color-mix(in srgb, var(--toolbar-bgcolor) 20%, white) !important;           /* button_background_active */
-
+@media (prefers-color-scheme: light) {
+  :root:is([lwtheme-image],[style*="--lwt-additional-images"]) {
+    --toolbar-field-background-color-focus: color-mix(in srgb, var(--general-color) 14%, #f9f9f9fb) !important;                 /* toolbar_field_focus */
+    --toolbarbutton-background-color-hover: lch(from var(--toolbar-field-background-color-focus) calc(l - 8) c h) !important;   /* button_background_hover */
+    --toolbarbutton-background-color-active: lch(from var(--toolbar-field-background-color-focus) calc(l - 4) c h) !important;  /* button_background_active */
+    --toolbarbutton-hover-personal: color-mix(in srgb, 
+      transparent 85%, color-mix(in srgb, var(--my-font-color) 80%, var(--general-color))) !important;                          /* Button :hover color personal */
   }}
 
-/* Sizes for other densities */
+/* ___________________________________________________________ Private Browsing Mode ___________________________________________________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+:root[privatebrowsingmode="temporary"] {
+  
+  /* Toolbox Background \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --toolbox-background-image: var(--lwt-private-image)  !important;                   /* Background image */
+  --toolbox-background-size: cover !important;                                        /* Background size */
+  --my-background-size: cover !important;                                             /* Bckground size used in selected tab */
+  --tabpanel-background-color: transparent !important;                                /* Remove default gradient background in newtab page */
+  --my-main-gradient-background: transparent !important;                              /* Remove unneeded gradient effect in newtab page */
 
-/* Compact */
+  /* Font color \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --toolbox-text-color: var(--my-font-color) !important;                              /* tab_background_text - focused window */
+  --toolbox-text-color-inactive: var(--my-font-color) !important;                     /* tab_background_text - unfocused window */
+  --tab-selected-textcolor: var(--my-font-color) !important;                          /* tab_selected text color */
 
+  /* Navbar \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --toolbar-background-color: color-mix(in srgb,
+    var(--my-toolbar-bgcolor), transparent var(--brightness-toolbar)) !important;     /* toolbar background - important! test in solid themes */
+  --toolbar-text-color: var(--my-font-color) !important;                              /* Toolbar text color */
+  --toolbarbutton-icon-fill: var(--toolbar-text-color) !important;                    /* Toolbar icons color */
+  --toolbarbutton-icon-fill-attention: var(--general-color) !important;               /* Toolbar icons fill */
+
+  /* Panels - Arrowpanels \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  --arrowpanel-background: light-dark(#eeedf7, #121221) !important;                   /* popup background - variable personal */
+  --panel-background-color: light-dark(#eeedf7, #121221) !important;                  /* popup background */
+  --panel-text-color: var(--my-font-color) !important;                                /* popup text color */
+  --input-color: var(--my-font-color) !important;                                     /* Label color - test it when saving a bookmark */
+  
+  /* _______-Â¯Dark theme colorsÂ¯-_______ \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  @media (prefers-color-scheme: dark) {
+    --my-font-color: #bebebe !important;                                              /* General variable to use in Fonts color */
+    --my-toolbar-bgcolor: #0e0c1d !important;                                         /* toolbar background */    
+    --toolbar-field-background-color-focus: #231e48 !important;                       /* toolbar_field_focus */
+  }
+  
+  /* _______-Â¯Light theme colorsÂ¯-_______ \
+  Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+  @media (prefers-color-scheme: light) {
+    --my-font-color: #404040 !important;                                              /* General variable to use in Fonts color */
+    --my-toolbar-bgcolor: #eeedf7 !important;                                         /* toolbar background */
+    --toolbar-field-background-color-focus: #cdc9e8 !important;                       /* toolbar_field_focus */
+  }
+}
+
+/* __________________________________ Colors when the theme selected is 'System theme - dark/light/automatic' __________________________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+:root:is([theme-in-app], 
+:not([lwtheme])), 
+:host {
+  @layer tokens-browser-theme-nova {
+    @media not ((forced-colors) or (-moz-native-theme)) {
+      --lwt-accent-color: light-dark(#f9f9f9, #09080d) !important;                                                          /* Frame */
+      --toolbar-background-color: light-dark(#f4f2f7, #120f19) !important;                                                  /* Toolbar */
+      --panel-background-color: light-dark(#f4f2f7, #1c1726) !important;                                                    /* Popup */
+      --toolbar-field-background-color-focus: light-dark(#f4f2f7, #2b2640) !important;                                      /* Urlbar focus */
+      --toolbarbutton-icon-fill-attention: unset !important;                                                                /* Remove */
+      --tab-border-color-accent: transparent !important;                                                                    /* Remove styles for default gradient themes */
+      --tab-background-color: transparent !important;                                                                       /* Remove styles for default gradient themes */
+      --toolbox-background-image: linear-gradient(to right, var(--lwt-accent-color), var(--lwt-accent-color)) !important;   /* Remove styles for default gradient themes */
+    }
+  }
+}
+
+/* Set height of menu-bar, Bookmarks-bar \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+/* Set menu-bar height */
+:root:not([sizemode="fullscreen"]):has(#toolbar-menubar:not([autohide],[collapsed])) {
+  --menubar-height-personal: 26px !important;
+}
+
+/* Set bookmarks-bar height */
+:root:not([sizemode="fullscreen"]):has(#PersonalToolbar:not([collapsed])) {
+    --bookmarksbar-height-personal: 28px !important;
+  }
+
+#PersonalToolbar {
+  max-height: var(--bookmarksbar-height-personal) !important;
+}
+
+/* _____________________ Sizes for other densities _____________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+/* Compact \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
 :root[uidensity="compact"] {
-    --tab-height-personal: 26px !important;
-    --toolbar-height-personal: 32px !important;
+  --tab-height-personal: 28px !important;
+  --tabstrip-min-height: var(--tab-height-personal) !important;
+  --toolbar-height-personal: 32px !important;
+  --toolbarbutton-padding-inner: 4px !important;
+  --toolbarbutton-padding-outer: 2px !important;
+  
+  &:root:has(#PersonalToolbar:not([collapsed])) {
+    --bookmarksbar-height-personal: 22px !important;
+  }
 }
 
-@media (-moz-bool-pref:"firefoxgx.left-sidebar") {
-  :root[uidensity="compact"]{
-  --my-vertical-toolbar-width: 35px !important;
+@media -moz-pref("floorp.panelSidebar.enabled"), -moz-pref("sidebar.revamp"), -moz-pref("firefoxgx.tree-tabs"), -moz-pref("firefoxgx.oneline") {
+  :root[uidensity="compact"] {
+    --my-vertical-toolbar-width: 37px !important;
   }}
 
-/* Touch */
-
+/* Touch \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
 :root[uidensity="touch"] {
-    --tab-height-personal: 36px !important;
-    --toolbar-height-personal: 42px !important;
+  --tab-height-personal: 38px !important;
+  --tabstrip-min-height: var(--tab-height-personal) !important;
+  --toolbar-height-personal: 42px !important;
+  --toolbarbutton-padding-inner: 8px !important;
+  --toolbarbutton-padding-outer: 4px !important;
+  
+  &:root:has(#PersonalToolbar:not([collapsed])) {
+    --bookmarksbar-height-personal: 34px !important;
+  }
 }
 
-@media (-moz-bool-pref:"firefoxgx.left-sidebar") {
+@media -moz-pref("floorp.panelSidebar.enabled"), -moz-pref("sidebar.revamp"), -moz-pref("firefoxgx.tree-tabs"), -moz-pref("firefoxgx.oneline") {
   :root[uidensity="touch"]{
-  --my-vertical-toolbar-width: 47px !important;
+    --my-vertical-toolbar-width: 47px !important;
   }}

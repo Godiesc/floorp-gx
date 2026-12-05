@@ -1,0 +1,744 @@
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text.
+   https://github.com/Godiesc/firefox-gx */
+
+:root {
+    --margin-left-icons-personal: calc(var(--panel-menuitem-padding-inline)) !important;
+    --margin-right-icons-personal: 1px !important;/**/
+    --label-color: var(--panel-text-color, var(--my-font-color));
+    --my-menu-button-height: calc(var(--tab-height-personal) - 1px) !important;
+}
+
+/* New font for 'Menu' label \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@font-face {
+    font-family: 'gamer';
+    src: url('../icons/Underwave-Bold.ttf');
+}
+
+/* Menu size when 'open' in non-maximized window \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#appMenu-popup panelview { 
+    width: 25.5em !important; 
+}
+
+/* Login Button \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#appMenu-fxa-status2:not([fxastatus]) {
+    padding-top: 4px !important;
+    & > #appMenu-fxa-label2 {
+        border-radius: 4px !important;
+    }}
+
+#appMenu-fxa-status2:not([fxastatus]) #appMenu-fxa-label2:hover {
+    background-color: var(--color-accent-primary-hover) !important;
+}
+
+/* Remove unwanted margin in 'Profile' item \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.subviewbutton-iconic.profile-item > .toolbarbutton-icon {
+    margin-inline-end: 0px !important;
+}
+
+/* 'Update Available' banner \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#appMenu-popup .panel-banner-item:not([disabled]):hover, 
+#appMenu-popup .addon-banner-item:not([disabled]):hover {
+    background: var(--color-accent-primary-active) !important;
+}
+
+/* __________________________________________________ Menu 'disabled' and Sidebar is ON __________________________________________________ */
+
+@media -moz-pref("firefoxgx.menu-disabled") , (-moz-gtk-csd-reversed-placement), (-moz-platform: macos) {
+    
+    /* New hamburger menu button icon */
+    :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+        #PanelUI-button {
+            /*z-index: 4 !important;  /* Test with 'oneline' feature - if needs change, change too in online css */
+            
+            .toolbarbutton-badge-stack {
+                list-style-image: url("../icons/floorplogo.svg") !important;
+            }
+            
+            @media -moz-pref("sidebar.verticalTabs"), -moz-pref("firefoxgx.oneline") {
+                margin-inline-end: var(--toolbar-padding-inline) !important;
+                
+                #PanelUI-menu-button {
+                    --toolbar-padding-inline: 0px !important;
+                }
+            }
+        }
+    }
+
+    @media -moz-pref("floorp.panelSidebar.enabled") {
+
+        :root {
+            --padding-left-tab: var(--my-vertical-toolbar-width) !important;                        /* Width for window controls - sidebars width */
+            --my-vertical-elements-width: calc(var(--my-vertical-toolbar-width) - 1px) !important;  /* Width used for elements into the sidebars */
+            --my-elements-left-margin: var(--my-vertical-toolbar-width) !important;                 /* Used in 'ogx_tabs-bar.css' for gradient line */
+            
+            @media (-moz-platform: macos) {
+                --padding-left-tab: 113px !important;
+            }
+        }
+
+        /* margin to the left of 'menubar-tabsbar-navbar' */
+
+        :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+            & #toolbar-menubar {
+                padding-inline-start: var(--padding-left-tab) !important;
+            }
+            & #TabsToolbar {
+                padding-inline-start: var(--my-vertical-elements-width) !important;
+            }        
+            & #nav-bar {
+                margin-inline-start: var(--padding-left-tab) !important;
+                box-shadow: -1px 0 var(--general-color) !important;
+            }
+        }
+    }
+    
+    @media -moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start") and (not -moz-pref("floorp.panelSidebar.enabled")) {
+        
+        :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]):not(:has(#sidebar-container[hidden],sidebar-main[hidden])) {
+            --padding-left-tab: var(--my-vertical-toolbar-width) !important;                        /* Width for window controls - sidebars width */
+            --my-vertical-elements-width: calc(var(--my-vertical-toolbar-width) - 1px) !important;  /* Width used for elements into the sidebars */
+            --my-elements-left-margin: var(--my-vertical-toolbar-width) !important;                 /* Used in 'ogx_tabs-bar.css' for gradient line */
+            
+            @media (-moz-platform: macos) {
+                --my-macos-left-margin: 112px !important;
+            }
+        }
+        
+        :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+            #toolbar-menubar {
+                padding-inline-start: var(--padding-left-tab, 0px) !important;
+            }
+            #TabsToolbar {
+                margin-inline-start: calc(var(--my-macos-left-margin, var(--my-vertical-elements-width, 0px)) - 0px) !important;
+            }
+            #nav-bar {
+                margin-inline-start: var(--my-elements-left-margin, 0px) !important;
+                box-shadow: -1px 0 var(--general-color) !important;
+            }
+        }
+    }
+}
+
+/* __________________________________________________ Menu on left-top __________________________________________________ 
+   ______________________________________________________________________________________________________________________ */
+
+@media (not -moz-pref("firefoxgx.menu-disabled")) and (not (-moz-gtk-csd-reversed-placement)) and (not (-moz-platform: macos)) {
+    
+    /* New margin right for the latest button of the navbar */
+    
+    @media not (-moz-pref("firefoxgx.tree-tabs") or -moz-pref("sidebar.verticalTabs") or -moz-pref("firefoxgx.oneline")) {
+
+        /* When 'Overflow' button is visible */
+        #nav-bar-overflow-button {
+            padding-inline-end: var(--toolbar-padding-inline) !important;
+        }
+        
+        /* when 'Overflow' button is hidden and 'Unfied extensions' is visible */
+        #nav-bar[unifiedextensionsbuttonshown="true"]:not([nonemptyoverflow],[customizing]) #nav-bar-customization-target > :last-child {
+            padding-inline-end: var(--toolbar-padding-inline) !important;
+        }
+        
+        /* When 'overflow' and 'Unified Extensions' are hidden */
+        
+        #nav-bar-customization-target {
+            padding-inline-end: var(--my-padding-last-child, unset) !important;
+        }
+        
+        #nav-bar:not([nonemptyoverflow],[customizing]) #nav-bar-customization-target:has(#unified-extensions-button[hidden]) {
+            --my-padding-last-child: var(--toolbar-padding-inline) !important;
+        }
+    }
+    
+    /*_______________________ Menu button Styles for windows and linux _______________________ 
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */    
+    @media (-moz-platform: windows), (-moz-platform: linux) {
+        
+        /* left margin of tabs-bar */
+        #TabsToolbar {
+            margin-inline-start: var(--padding-left-tab) !important;
+        }
+
+        :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+            
+            /* Position \
+            Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */            
+            & #PanelUI-button {
+                --toolbarbutton-background-color-active: color-mix(in srgb, var(--toolbarbutton-hover-personal) 70%, transparent) !important;
+                --my-icon-transform: 20px;
+                position: absolute; /* Keep absolute to autohide using fullscreen */
+                top: calc(0px - var(--tab-height-personal) - var(--my-tab-margin-top, 0px)) !important;
+                
+                /* Defined as a variable because it will be used in pseudoclase 'has' in some code below */
+                inset-inline-start: var(--my-inset-inline-start, unset) !important;
+                /*z-index: 5 !important;/**/
+
+                /* Logo size */
+                & .toolbarbutton-icon {
+                    width: var(--my-icon-transform, inherit) !important;
+                    /*transform: var(--my-icon-transform, unset) !important;/**/
+                }
+                
+                /* Logo image */
+                & .toolbarbutton-badge-stack {
+                    list-style-image: url("../icons/floorplogo.svg") !important;
+                    display: inline-flex !important;
+                    height: var(--my-menu-button-height) !important;
+                    width: var(--my-menu-button-width, var(--padding-left-tab)) !important;
+                    fill: var(--general-color) !important;
+                    justify-content: center !important;
+                    align-items: center !important;
+                    
+                    /* MenÃº Label */
+                    &::after {
+                        content: var(--menu-label);
+                        white-space: pre;
+                        color: initial;
+                        text-shadow: none;
+                    }
+                }
+            }
+            
+            /* Style and margins */            
+            & #PanelUI-menu-button {
+                --toolbarbutton-background-color-hover: var(--toolbarbutton-hover-personal) !important;
+                --toolbarbutton-border-radius: 0px !important;
+                --toolbarbutton-padding-outer: 0px !important;
+                --toolbar-padding-inline: 0px !important;   /* Unwanted padding because were the latest button in navbar */
+                padding-block-start: var(--my-tab-margin-top, 0px) !important;
+            }
+            
+            /* Update notification point */
+            #PanelUI-menu-button>.toolbarbutton-badge-stack>.toolbarbutton-badge {
+                margin: -7px -3px 0px !important;
+                margin-inline-end: -9px !important;
+            }
+        }
+    
+        /* _______________________ Styles when Popup is [open] _______________________
+        Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+        :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"],[sizemode="normal"]) {
+            
+            /* Space for 'logo + menuLabel' inside popup */
+            & #appMenu-popup panelview {
+                padding-block-start: 32px !important;
+            }
+            
+            /* Bigger width of popup - maximized window */            
+            &:not([sizemode="normal"]) #appMenu-popup panelview {
+                width: 28.5em !important;
+            }
+            
+            /* Transparent button background when popup is open */
+            #PanelUI-menu-button {
+                --toolbarbutton-background-color-active: transparent !important;
+            }
+            
+            /* Margins used to move up the menu popup when is 'open' */
+            & #appMenu-popup {
+                --panel-border-radius: 8px !important;
+                margin-top: calc(-1px - var(--my-menu-button-height) - var(--tab-margin-block)) !important;
+                
+                /* Logo & Label 'menu' inside popup */
+                &::before {
+                    content: "";
+                    position: absolute;
+                    display: inline-flex;
+                    width: 18px;
+                    height: 18px;
+                    top: 12px;
+                    inset-inline-start: var(--panel-menuitem-padding-inline);
+                    background-image: url("../icons/floorplogo.svg");
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    -moz-context-properties: fill;
+                    fill: var(--general-color);
+                }
+                
+                /* Label 'menu' inside popup */
+                &:after {
+                    --menu-label: 'Menu';
+                    content: var(--menu-label);
+                    position: absolute;
+                    top: 19px;
+                    background: linear-gradient(to right, transparent calc(var(--padding-left-tab) + 0px), transparent calc(var(--padding-left-tab) + 0px), var(--color-accent-primary-hover) 85%);
+                    background-size: calc(100% - 14px) 1px !important;
+                    background-repeat: no-repeat !important;
+                    width: -moz-available;
+                    height: 1px !important;
+                    display: inline-flex;
+                    -moz-context-properties: fill;
+                    fill: var(--general-color);
+                    inset-inline-start: calc(var(--panel-menuitem-padding-inline) + 24px);
+                    color: var(--general-color);
+                    font-size: 1rem;
+                    text-transform: uppercase;
+                    font-family: "gamer";
+                    align-items: center;
+                    mask: none !important;
+                }
+
+                &:dir(rtl) {
+                    --panel-border-radius: 8px 0px 8px 8px !important;
+                    &::before {
+                        background: linear-gradient(to left, transparent calc(var(--padding-left-tab) + 50px), transparent calc(var(--padding-left-tab) + 50px), var(--color-accent-primary-hover) 100%);
+                        inset-inline-end: 8px !important;
+                    }
+                }
+            }
+
+            /* Gradient line over Account label only in maximized window */
+            & #appMenu-fxa-status2 {
+                padding-top: 4px !important;
+                margin-inline-start: var(--margin-left-icons-personal) !important;
+                border-top: 1px solid var(--panel-separator-color) !important;
+                border-image: var(--panel-separator-zap-gradient5) 1 !important;
+            }
+
+            & #appMenu-fxa-status2[fxastatus="signedin"] {
+                padding-top: var(--panel-separator-padding-vertical) !important;
+                margin-inline-start: 0px !important;
+            }
+            
+             & #appMenu-fxa-status2:not([fxastatus="signedin"]) {
+                padding-inline-start: calc(var(--margin-left-icons-personal) + 2px) !important;
+                margin-inline-start: 0px !important;
+            }
+        }
+    }
+
+    /* _______________________________________ Hamburger menu when using 'Left-sidebar' or 'Firefox Sidebar' _______________________________________
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    /* Using 'left-sidebar' - in Floorp this is the 'Panel Sidebar' rail */
+    @media (-moz-pref("floorp.panelSidebar.enabled")) {
+
+            :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"],[invisibleBMS]) {
+                --padding-left-tab: calc(var(--my-vertical-toolbar-width) - 1px) !important;   /* Original upstream value - tabs sit on the rail edge so the vertical line rises straight into the tab outline */
+                --my-menu-button-width: var(--padding-left-tab) !important;                       /* Original upstream value - the button fills the rail column and its right edge stops on the rail's edge line */
+                --my-elements-left-margin: var(--my-vertical-toolbar-width) !important;         /* New variable for left space */
+                --my-menu-button-height: var(--toolbar-height-personal) !important;             /* New Menu height */
+            }
+
+            @media (-moz-platform: windows), (-moz-platform: linux) {
+
+                :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"],[invisibleBMS]) {
+                    
+                    /* Floorp logo in the menu button */
+                    & #PanelUI-button .toolbarbutton-badge-stack {
+                        list-style-image: url("../icons/floorplogo.svg") !important;
+                    }
+
+                    /* Correct 'position' because a new margin was added to the navbar Â¯Â¯v */
+                    & #PanelUI-button {
+                        --my-icon-transform: 24px !important;
+                        --my-inset-inline-start: calc(-1*var(--my-elements-left-margin, 0px)) !important; /* Upstream value - the button's right edge stops on the rail's edge line */
+                        width: var(--my-menu-button-width) !important;                  /* Keep the button inside the rail column */
+                        padding-inline: 0 !important;
+                        margin-inline: 0 !important;                                    /* Zero the skin's offsets - unconstrained button styling let the box reach the rail edge line */
+                        border: none !important;
+                        border-image: none !important;                                  /* No skin separator/border on the button */
+                    }
+
+                    /* New background color when 'hover' */
+                    & #PanelUI-menu-button {
+                        --toolbarbutton-background-color-hover: var(--color-accent-primary-xsmall) !important;
+                        padding-inline: 0 !important;                                   /* Proton pads this inner button 3px - that shifted the 39px badge-stack (logo + hover box) across the rail edge line */
+                    }
+
+                    /* Remove 'menu' label */
+                    & #PanelUI-menu-button .toolbarbutton-badge-stack::after {
+                        --menu-label: none;
+                    }
+                }
+            }
+    }
+    
+    /* Using 'sidebar revamp' whitout 'left-sidebar' - only change the use of 'has' pseudoclase in 'root' element */    
+    @media (not -moz-pref("floorp.panelSidebar.enabled")) and (-moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start")) {
+
+            :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"],[customizing]):not(:has(#sidebar-container[hidden])) {
+                --padding-left-tab: calc(var(--my-vertical-toolbar-width) - 1px) !important;            /* New size of the 'menu' button */
+                --my-menu-button-width: var(--padding-left-tab) !important;                            /* Original upstream value - the button fills the rail column and its right edge stops on the rail's edge line */
+                --my-vertical-elements-width: calc(var(--my-vertical-toolbar-width) - 1px) !important;  /* Width used for elements into the sidebars */
+                --my-elements-left-margin: var(--my-vertical-toolbar-width) !important;                 /* New variable for left space */
+                --my-menu-button-height: var(--toolbar-height-personal) !important;                     /* New Menu height */
+            }
+
+            @media (-moz-platform: windows), (-moz-platform: linux) {
+
+                :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"],[customizing]):not(:has(#sidebar-container[hidden])) {
+                    
+                    /* Correct 'position' because a new margin was added to the navbar Â¯Â¯v */
+                    & #PanelUI-button {
+                        --my-icon-transform: 24px !important;
+                        --my-inset-inline-start: calc(-1*var(--my-elements-left-margin, 0px)) !important; /* Upstream value - the button's right edge stops on the rail's edge line */
+                        width: var(--my-menu-button-width) !important;                  /* Cap the button inside the rail column */
+                        padding-inline: 0 !important;
+                        margin-inline: 0 !important;                                    /* Zero the skin's offsets - unconstrained button styling let the box reach the rail edge line */
+                        border: none !important;
+                        border-image: none !important;                                  /* No skin separator/border on the button */
+                    }
+
+                    /* New background color when 'hover' */
+                    & #PanelUI-menu-button {
+                        --toolbarbutton-background-color-hover: var(--color-accent-primary-xsmall) !important;
+                        padding-inline: 0 !important;                                   /* Proton pads this inner button 3px - that shifted the 39px badge-stack (logo + hover box) across the rail edge line */
+                    }
+
+                    /* Remove 'menu' label */
+                    & #PanelUI-menu-button .toolbarbutton-badge-stack::after {
+                        --menu-label: none;
+                    }
+                }
+            }
+    }
+    
+    /* _______________________________ margin left of 'Nav-bar' when using only 'Left-Sidebar' or 'Firefox Sidebar' ________________________________
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */    
+    @media -moz-pref("floorp.panelSidebar.enabled"),
+        (not -moz-pref("floorp.panelSidebar.enabled")) and (-moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start")) {
+
+            /* Move nav-bar buttons to the right */
+            #nav-bar {
+                margin-inline-start: var(--my-elements-left-margin, 0px) !important;
+                box-shadow: -1px 0 var(--general-color) !important;
+            }
+
+            /* Rules for aligning icons in the hamburger menu when using bigger sidebar width */            
+            &:not([sizemode="normal"]) #appMenu-popup {
+                /* New margin-left for 'Menu' logo & label */
+                --panel-menuitem-padding-inline: calc(var(--my-vertical-toolbar-width) / 2 - 10px) !important;
+
+                .subviewbutton,
+                .subview-subheader {
+                    /* New margin-left for menu items */
+                    --panel-menuitem-padding: var(--panel-menuitem-padding-block) calc(var(--my-vertical-toolbar-width) / 2 - 10px) !important;
+                }
+            }
+    }
+    
+    /* ____________________________________________________ New menu style for 'oneline' config ____________________________________________________
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    @media -moz-pref("firefoxgx.oneline") and ((not -moz-pref("sidebar.verticalTabs")) and (not -moz-pref("firefoxgx.tree-tabs"))) {
+
+        @media screen and (min-width: 1000px) {
+
+            @media (-moz-platform: windows), (-moz-platform: linux) {
+
+                :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+                    
+                    /* New Menu height - bug with bigger '--my-tab-margin-top' */
+                    & #PanelUI-button,
+                    & #appMenu-popup {
+                        --my-menu-button-height: var(--tab-height-personal) !important;
+                    }
+
+                    /* position */
+                    & #PanelUI-button {
+                        top: 0 !important;
+                        z-index: 1 !important;  /* test with menubar always active - enable click */
+                        --my-inset-inline-start: calc(-1*var(--padding-left-tab, 0px)) !important;    /* Test with left-sidebar hidden */
+                    }
+                }
+            }
+        }
+    }
+    
+/* ____________________________________________ Menu button in 'Firefox Vertical tabs' - 'Position start' ___________________________________________
+   __________________________________________________________________________________________________________________________________________________ */
+   
+    
+    @media -moz-pref("sidebar.verticalTabs") and -moz-pref("sidebar.position_start") {
+        
+        @media (-moz-platform: windows), (-moz-platform: linux) {
+
+            :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+                
+                /* Menubar margin left */
+                #toolbar-menubar:is([autohide],[collapsed])>toolbaritem>menubar {
+                    margin-inline-start: calc(var(--my-vertical-toolbar-width) + 2px) !important;
+                }
+
+                & #PanelUI-button {
+                    top: 0px !important;
+                }
+                
+                & #appMenu-popup {
+                    --my-menu-button-height: calc(var(--toolbar-height-personal) - 1px) !important;
+                }
+            }
+            
+            /* Vertical-tabs hidden \
+            Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+            #toolbar-menubar:is([autohide],[collapsed]) ~ #nav-bar {
+                margin-inline-start: var(--my-hidden-left-margin, var(--my-vertical-toolbar-width)) !important;
+                padding-inline-start: var(--my-hidden-left-padding) !important;
+            }
+            
+            /* Style in 'customize' mode */
+            #toolbar-menubar:is([autohide],[collapsed]) ~ #nav-bar[customizing] {
+                --my-hidden-left-margin: 0px !important;
+                --my-hidden-left-padding: var(--padding-left-tab) !important;
+                --my-elements-left-margin: var(--padding-left-tab) !important;
+                
+                /* Button position */
+                #PanelUI-button {
+                    --my-inset-inline-start: 0 !important;
+                    --my-menu-button-height: var(--menubar-height-personal, var(--toolbar-height-personal)) !important;
+                }
+            }
+            
+            :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]):has(#sidebar-container[hidden],sidebar-main[hidden]) {
+                --my-hidden-left-margin: 0px !important;
+                --my-hidden-left-padding: var(--padding-left-tab) !important;
+                --my-elements-left-margin: var(--padding-left-tab) !important;
+                
+                #toolbar-menubar:is([autohide],[collapsed]) ~ #nav-bar {                    
+                    @media -moz-pref("floorp.panelSidebar.enabled") {
+                        --my-hidden-left-margin: var(--my-vertical-toolbar-width) !important;
+                        --my-hidden-left-padding: 0px !important;
+                    }
+                }
+
+                #PersonalToolbar {
+                    --my-elements-left-margin: 0px !important;
+                }
+                
+                #PanelUI-button {
+                    --my-menu-button-height: var(--menubar-height-personal, var(--toolbar-height-personal)) !important;
+                }
+                
+                /* Button position */
+                #PanelUI-button {
+                    --my-inset-inline-start: 0 !important;
+                    
+                    /* Button position when 'left-sidebar' is visible */
+                    @media -moz-pref("floorp.panelSidebar.enabled") and (-moz-pref("browser.toolbars.bookmarks.visibility", 'always')) {
+                        --my-inset-inline-start: calc(-1px - var(--padding-left-tab)) !important;
+                    }
+                }
+            }
+        }
+
+        /* 'Vertical tabs' + 'Left-sidebar' */
+
+        @media -moz-pref("floorp.panelSidebar.enabled") and (not -moz-pref("browser.toolbars.bookmarks.visibility", 'always')) {
+
+            @media (-moz-platform: windows), (-moz-platform: linux) {                    
+                    :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+                        
+                        /* Navbar left-margin */
+                        #toolbar-menubar:is([autohide],[collapsed]) ~ #nav-bar,
+                        #nav-bar {
+                            margin-inline-start: 0 !important;
+                            padding-inline-start: var(--padding-left-tab) !important;
+                        }
+                        
+                        #PanelUI-button {
+                            --my-menu-button-height: var(--toolbar-height-personal) !important;
+                            --my-inset-inline-start: 0px !important;
+                        }
+                        
+                        #appMenu-popup  {
+                            --my-menu-button-height: calc(var(--toolbar-height-personal) - 1px) !important;
+                        }
+                    }
+            }
+        }
+    }
+    
+/* ________________________________________________________ 'Firefox vertical tabs' on right _______________________________________________________
+   _________________________________________________________________________________________________________________________________________________ */
+    
+    @media -moz-pref("sidebar.verticalTabs") and (not -moz-pref("sidebar.position_start")) {
+        
+        :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+            --my-menu-button-height: var(--toolbar-height-personal) !important;                                 /* New Menu height */
+        }
+        
+        /* Menu space in the nav-bar */
+            
+        :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) #toolbar-menubar:is([autohide],[collapsed]) ~ #nav-bar {
+            --my-elements-left-margin: calc(var(--padding-left-tab,0px) + 1px + var(--uc-window-drag-space-pre, 0px)) !important;
+        }
+        
+        #nav-bar {
+            margin-inline-start: 0px !important;
+            padding-inline-start: var(--my-elements-left-margin) !important;
+            
+            @media -moz-pref("floorp.panelSidebar.enabled") {
+                margin-inline-start: var(--my-elements-left-margin) !important;
+                padding-inline-start: 0px !important;
+            }
+        }
+        
+        @media (-moz-platform: windows), (-moz-platform: linux) {
+            :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+                
+                /* Menu button display into nav-bar */
+                #PanelUI-button {
+                    top: var(--windowed-top-padding, unset) !important;
+                    position: fixed !important;
+                    --my-inset-inline-start: 0px !important;
+                }
+            }
+        }
+    }
+
+    /* ___________________________________________________ Menu when using 'tree-tabs' extensions ____________________________________________________ 
+       _______________________________________________________________________________________________________________________________________________ */
+
+    
+    @media -moz-pref("firefoxgx.tree-tabs") {
+
+        @media (-moz-platform: windows), (-moz-platform: linux) {
+
+            :root:not([chromehidden~="toolbar"],[chromehidden*="menubar"]) {
+                --my-menu-button-height: var(--toolbar-height-personal) !important;     /* New Menu height */
+
+                /* Menubar on auto-hide */
+                #toolbar-menubar:is([autohide],[collapsed]) {
+                    padding-inline-start: calc(var(--padding-left-tab) + 2px) !important;
+                    
+                    /* navbar margin when menu is on auto-hide */
+                    & ~ #nav-bar {
+                        padding-inline-start: var(--padding-left-tab) !important;
+
+                        
+                        @media -moz-pref("floorp.panelSidebar.enabled"),
+                               -moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start") {
+                            padding-inline-start: 0px !important;
+                        }
+                        
+                        /* 'Left-sidebar' on but hidden + 'Sidebar-revamp' */
+                        @media -moz-pref("floorp.panelSidebar.enabled") and (not -moz-pref("browser.toolbars.bookmarks.visibility", 'always')) and
+                               -moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start") {
+                            padding-inline-start: var(--my-vertical-elements-width, 41px) !important;
+                        }
+                    }
+                }
+
+                /* Menu position */
+                #PanelUI-button {
+                    top: 0px !important;
+                    --my-inset-inline-start: 0 !important;
+                    
+                    /* Menu button when using 'Left-sidebar' */
+                    @media -moz-pref("floorp.panelSidebar.enabled"),
+                        -moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start") {
+                            --my-inset-inline-start: calc(0px - var(--my-vertical-toolbar-width)) !important;
+                            top: calc(0px - var(--menubar-height-personal)) !important;
+                            position: absolute !important;
+                    }
+                    
+                    /* menu button when using 'expand-on-hover' */
+                    @media -moz-pref("firefoxgx.verticalTabs-expandOnHover") {
+                        --my-inset-inline-start: 0 !important;
+                        
+                        /* Larger menu icon */
+                        .toolbarbutton-icon {
+                            transform: scale(1.5) !important;
+                        }
+                    }
+                }
+                
+                /* Tree-tabs with 'expand-on-hover' */
+                
+                @media -moz-pref("firefoxgx.verticalTabs-expandOnHover") {
+                    
+                    --my-menu-button-width: var(--my-vertical-elements-width) !important;
+                    --padding-left-tab: var(--my-vertical-toolbar-width) !important;
+                        
+                    
+                    & #PanelUI-menu-button .toolbarbutton-badge-stack::after {
+                        content: none !important;
+                    }
+                    
+                    #PanelUI-button {
+                        top: 0 !important;
+                        /*z-index: 5 !important;/**/
+                        
+                        /* Menu button when 'expand-on-hover' + 'left-sidebar' */
+                        @media -moz-pref("floorp.panelSidebar.enabled"),
+                        -moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start") {
+                            position: absolute !important;
+                            --my-inset-inline-start: calc(0px - var(--my-elements-left-margin, var(--padding-left-tab))) !important;
+                        }
+                        
+                        /* Menu button when 'left-sidebar' on but hidden + 'sidebar-revamp' */
+                        @media -moz-pref("floorp.panelSidebar.enabled") and (not -moz-pref("browser.toolbars.bookmarks.visibility", 'always')) and
+                        -moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start") {
+                            --my-inset-inline-start: 0 !important;
+                        }
+                    }
+                    
+                    /* Menubar when is always active */
+                    #toolbar-menubar:not([autohide],[collapsed]) {
+
+                        /* navbar margin when menu is always visible */
+                        & ~ #nav-bar {
+                            padding-inline-start: var(--padding-left-tab) !important;
+
+                            @media -moz-pref("floorp.panelSidebar.enabled"),
+                                   -moz-pref("sidebar.revamp") and -moz-pref("sidebar.position_start") {
+                                padding-inline-start: 0px !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* ____________________________________________________________________________________________________________________________________ */
+/* Menu button inside the rail column - ALWAYS-ON SIZE RULES FOR THE PANEL SIDEBAR
+
+   The positioning rules above are gated on 'firefoxgx.menu-disabled' being unset. This block repeats
+   the size constraints without that gate, so the logo and its hover box stay inside the rail column
+   and clear of the rail's edge line (the column's last pixel) beside the first tab.
+   It is gated only on the pref that is actually true, and only constrains the button size.  */
+
+@media -moz-pref("floorp.panelSidebar.enabled") {
+
+    @media (-moz-platform: windows), (-moz-platform: linux) {
+
+        :root:not([invisibleBMS], [chromehidden~="toolbar"], [customizing]) {
+
+            /* Logo centered over the rail, its right edge stopping on the rail's edge line */
+            --my-menu-button-width: var(--padding-left-tab) !important;
+
+            & #PanelUI-button .toolbarbutton-badge-stack {
+                list-style-image: url("../icons/floorplogo.svg") !important;
+                display: inline-flex !important;
+                width: var(--my-menu-button-width) !important;
+                justify-content: center !important;
+                align-items: center !important;
+                fill: var(--general-color) !important;
+            }
+
+            & #PanelUI-button {
+                --my-icon-transform: 24px !important;
+                width: var(--my-menu-button-width) !important;                  /* Keep the button box inside the rail column */
+                padding-inline: 0 !important;
+                margin-inline: 0 !important;
+                border: none !important;
+                border-image: none !important;
+            }
+
+            & #PanelUI-button .toolbarbutton-icon {
+                width: var(--my-icon-transform, inherit) !important;
+            }
+
+            & #PanelUI-menu-button {
+                padding-inline: 0 !important;                                   /* Proton pads this inner button 3px - that pushed the badge-stack (logo + hover box) across the rail edge line */
+                --toolbarbutton-background-color-hover: var(--color-accent-primary-xsmall) !important;
+            }
+        }
+    }
+}

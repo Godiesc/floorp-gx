@@ -1,247 +1,182 @@
-/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
    https://github.com/Godiesc/firefox-gx */
 
-menupopup {
+/* Menu padding \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+menupopup:not(.in-menulist) {
     --panel-padding: 4px 0px !important;
+    
+    /* without '>' to affect too the context navigation buttons */
+    & :is(menuitem, menu) {
+        --menuitem-border-radius: 0px !important;
+        --menuitem-padding: 0.34em 1em !important;
+        /*appearance: none !important;/**/
+    }
 }
 
-/* Menú contextual */
-
-menupopup > menuitem, menupopup > menu {
-    appearance: none !important;
-    padding-block: 4px !important;
-    border-radius: 0px !important;
-}
-
-/* Combo-box - Select Box more compact */
-
-#ContentSelectDropdown > menupopup > menuitem {
+/* Combo-box - Select Box more compact \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#ContentSelectDropdown > menupopup:not(.in-menulist) > menuitem {
     padding: 0 6px !important;
 }
 
-/* context menu top buttons radius */
+/* Separator \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+menupopup:not(.in-menulist)  menuseparator {
+    padding-inline: 6px !important;
+    
+    &::before {
+        appearance: none !important;
+        border-image: var(--panel-separator-zap-gradient2) 1 !important;
 
-menugroup > menuitem > hbox > image {
-    appearance: none !important;
-    border-radius: 2px !important;
-}
-
-/* Separator */
-
-#context-sep-navigation { padding-inline: 12px !important; }
-
-menuseparator::before {
-    appearance: none !important;
-    border-image: var(--panel-separator-zap-gradient1) 1 !important;
-    margin-inline: -6px !important;
-}
-
-@media (-moz-platform: linux) {
-    menuseparator::before {
-    appearance: none !important;
-    border-image: var(--panel-separator-zap-gradient1) 1 !important;
-    margin-inline: 6px !important;
+        @media (-moz-platform: linux) {
+            margin-inline: 6px !important;
+        }
     }
 }
 
-/* 'Menu inside menu' margin */
-
-menupopup:not(#PlacesToolbar) menupopup {
+/* 'Menu inside menu' margin \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+menupopup menupopup {
     appearance: none !important;
-    margin-block-start: -9px !important;
-    margin-inline-start: -10px !important;
-}
-
-/* 'Menu inside menu' margins opened from the bookmarks-bar */
-
-#PlacesToolbar menupopup menupopup {
-    appearance: none !important;
-    margin-block-start: -9px !important;
+    margin-block-start: -6px !important;
     margin-inline-start: -8px !important;
 }
 
-/* 'Permission select Box' margins opened from the urlbar icon */
-
-#permission-popup menupopup {
-    appearance: none !important;
-    margin-block-start: -3px !important;
+/* General Styles \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+:is(menupopup:not(.in-menulist), panel):where(:not([type="arrow"])) {
+    --panel-box-shadow-margin: 1px !important;  /* 1px to draw the external contrast border */
+    --panel-border-radius: 4px !important;
+    --panel-box-shadow: 0 0 0 1px var(--my-scheme-color) !important;    /* Test in 'search engine' button */
+    --panel-text-color: inherit !important;
 }
-
-/* General colors */
 
 .menupopup-arrowscrollbox {
-    appearance: none !important;
-    background-image: var(--noise-urlbar-personal, none) !important;
-    background-color: var(--arrowpanel-background, Menu) !important; 
-    box-shadow: 0px 0px 0 1px var(--border-contrast-color, #09080d) !important;
-    color: var(--arrowpanel-color, #ffffff) !important;
-    border-image: var(--panel-separator-zap-gradient1) 1 !important;
-    border-radius: 0px !important;
+    border-image: var(--my-border-image, none) !important;
+    background-image: var(--my-background-scroll, var(--my-background-image1, Field)) !important;
+    background-repeat: var(--my-background-repeat) !important;
+    background-size: var(--my-background-size) !important;
+    background-position: var(--my-background-position) !important;
+    background-color: var(--my-background-color, Field) !important;
+    border-color: var(--my-panel-border-color, var(--border-color)) !important;
+    box-shadow: var(--my-panel-box-shadow, var(--panel-box-shadow)) !important;
 }
 
-/* Font color in Contextual menus */
-
-menupopup > menuitem:not([disabled="true"]), menupopup > menu {
-    appearance: none !important;
-    color: var(--arrowpanel-color, var(--lwt-tab-text)) !important;
-}
-
-/* Gradient color when :hover items */
-
-menupopup > menuitem:not([disabled="true"]):hover, menupopup > menu:hover {
-    appearance: none !important;
-    background: linear-gradient(to right, var(--button-bgcolor) 49%, transparent) !important;
-    color: var(--arrowpanel-color, #ffffff) !important;
-}
-
-menupopup > menuitem:is([disabled="true"]):hover {
-    appearance: none !important;
-    background: transparent !important;
-}
-
-/* Necessary rules to remove unwanted glitch when moving the mouse quickly over menu items */
-
-menupopup > menuitem:not([selected="true"]),
-#context-navigation > menuitem:not([selected="true"]),
-menupopup > menu {
-    appearance: none !important;
-    background-color: transparent !important;
-}
-
-menupopup > menu[open="true"] {
-    appearance: none !important;
-    background: linear-gradient(to right, var(--button-bgcolor) 49%, transparent) !important;
-    color: var(--arrowpanel-color) !important;
-}
-
-/* Keep background color on selected element */
-
-menupopup > menuitem:is([selected="true"]):not([disabled="false"]) {
-    appearance: none !important;
-    background-color: var(--button-hover-bgcolor) !important;
-    color: var(--arrowpanel-color, var(--lwt-tab-text)) !important;
-}
-
-menupopup > menuitem:is([selected="true"]):hover:not([disabled="false"]) {
-    appearance: none !important;
-    background-color: var(--button-active-bgcolor) !important;
-}
-
-/* __________________________ Makes context navigation buttons appears as normal textual menuitems __________________________ */
-
-#context-navigation { flex-direction: column !important; }
-
-@media (-moz-bool-pref: "floorpgx.icon.disabled") {
-
-    #context-navigation > menuitem > .menu-iconic-left { display: none !important; }
-
-    #context-navigation > menuitem {
-        appearance: none !important;
-        padding-block: 0.4em !important;
-        padding-inline-start: 1em !important;
-        justify-content: flex-start !important;
-        -moz-box-pack: start !important;
-        width: auto !important;
-        border-radius: 0px !important;
-    }
-}
-
-#context-navigation > menuitem[_moz-menuactive="true"]:not([disabled]) {
-    background: linear-gradient(to right, var(--button-bgcolor) 49%, transparent) !important;
-    color: var(--arrowpanel-color, var(--lwt-tab-text)) !important;
-}
-
-#context-navigation > menuitem::after {
-    content: attr(aria-label);
-}
-
-/* 'back-forward-reload-addBookmark' buttons size */
-
-@media not (-moz-bool-pref: "floorpgx.icon.disabled") {
-
-    #context-navigation > menuitem > .menu-iconic-left .menu-iconic-icon {
-        appearance: none !important;
-        width: 30px !important;
-        height: 26px !important;
-        padding-block: 0px !important;
-        margin-block: 0px !important;
-    }
-
-    #context-navigation > menuitem {
-        appearance: none !important;
-        padding-block: 0.0em !important;
-        padding-inline-start: 6px !important;
-        justify-content: flex-start !important;
-        -moz-box-pack: start !important;
-        width: auto !important;
-        border-radius: 0px !important;
-    }
-}
-
-/* _______________________________________________________________ LINUX _______________________________________________________________ */
-
-@media (-moz-platform: linux) {
+menupopup:not(.in-menulist) {
+    --panel-background-color: var(--arrowpanel-background) !important;
+    --my-background-image1:                                              /* Soft gradient background - needs to be 1 */
+        radial-gradient( 100% 90% at 50% 100%,
+        color-mix(in srgb, var(--general-color) 10%, transparent) 0%,
+        var(--arrowpanel-background)) !important;
+    --my-background-repeat: no-repeat !important;
+    --my-background-size: auto auto !important;
+    --my-background-position: center center;
+    --my-background-color: var(--arrowpanel-background) !important;
+    --my-panel-border-color: lch(from var(--panel-background-color) calc(l + 10) c h) !important;       /* popup_border - internal */
+    --my-panel-box-shadow: 0 0 0 1px var(--my-scheme-color) !important;                                 /* popup border - external */
     
-    @media not (-moz-bool-pref: "floorpgx.icon.disabled") {
-    
-    /* Remove unwanted margin that interferes with icon margin */
-
-    .menu-text{ margin-inline-start: 0px !important; }
-
-    /* Remove double icon on certain menu items */
-
-    :is(#toggle_toolbar-menubar:not([checked="true"]), 
-        #show-other-bookmarks_PersonalToolbar:not([checked="true"]),
-        #spell-check-enabled:not([checked="true"]),
-        #goOfflineMenuitem,
-        #fullScreenItem,
-        #menu_devToolbox,
-        #menu_responsiveUI,
-        #menu_eyedropper,
-        #main-menubar #toggle_toolbar-menubar,
-        #main-menubar :is(#toggle_PersonalToolbar, #pageStyleMenu) menuitem,
-        #menu_bookmarksSidebar,
-        #menu_historySidebar,
-        #menu_tabsSidebar,
-        #toggle_zoom,
-        .unified-extensions-context-menu-pin-to-toolbar) .menu-iconic-left{
-            display: none !important;
+    @media (prefers-color-scheme: light) {
+        --my-panel-border-color: lch(from var(--panel-background-color) calc(l - 20) c h) !important;   /* popup_border - internal */
+        --my-scheme-color: var(--my-scheme-border-color) !important;                                    /* popup border - external */
     }
 
-    /* Align extension icons */    
-
-    .menuitem-iconic:not(#context-navigation>.menuitem-iconic), .menu-iconic:not(#PlacesToolbar){
-        padding-inline-start: 12px !important;
-    }
-
-    /* 'bookmarks items' margin from menubar */
-
-    .menu-iconic-left:not(#context-navigation>.menuitem-iconic>.menu-iconic-left) {
-        padding-inline-end: 5px !important;
-    }
-}
-    
-/* Align items when icons are disabled */
-    
-    @media (-moz-bool-pref: "floorpgx.icon.disabled") {
-        #context-navigation > menuitem {
-            padding-inline-start: 28px !important;
-            padding-block: 4px !important;
+    /* Backgroud color to 'hover' items */
+    &> menu,
+    & menuitem {
+        &:where([_moz-menuactive]) {
+            &:not([disabled]) {
+                background: var(--panel-separator-zap-gradient3) !important;
+                color: contrast-color(var(--color-accent-primary-hover)) !important;
+            }
+            &:is([disabled]) {
+                background: linear-gradient(to right, color-mix(in srgb, gray 20%, transparent), transparent) !important;
+            }
+            
+            /* Arrow fill color - test it in swamp theme */
+            &:not([badge="Nuevo"]):after {
+                color: var(--panel-text-color) !important;
+            }
         }
     }
     
-/* Items */
-    
-menupopup {
-    --panel-padding: 4px 0px !important;
+    /* Smooth colored border */
+    @media not -moz-pref("firefoxgx.gradientBorder-in-menus") {
+        &::after {
+            --my-arrowpanel-gradient: radial-gradient(ellipse at center, var(--color-accent-primary-hover), transparent);
+            content: "";
+            position: absolute;
+            inset: 1px;
+            padding: 1px;
+            border-radius: var(--panel-border-radius);
+            background: repeat var(--identity-icon-color, var(--my-arrowpanel-gradient)) !important;
+            background-repeat: no-repeat !important;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            pointer-events: none !important;
+        }
+    }
 }
-    
-menu, menuitem, menucaption {
-    border-radius: 0px !important;
+
+/* Autocomplete (example: login page) \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#PopupAutoComplete > richlistbox {
+    --border-radius-large: 4px !important;
+    --button-text-color-hover: contrast-color(var(--color-accent-primary-hover)) !important;
+    padding: 2px !important;
 }
+
+/* Makes context navigation buttons appears as normal textual menuitems \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#context-navigation { flex-direction: column !important; }
+
+#context-navigation > .menuitem-iconic {
+    /* size */
+    padding: var(--menuitem-padding) !important;
+    margin: var(--menuitem-margin) !important;
+    justify-content: flex-start !important;
+
+    /* Display label */
+    &::before { 
+        content: attr(aria-label); 
+        order: 1 !important; 
+        padding-block: 1px !important;  /* Needed to match other items height */
+    }
+}
+
+/* Remove icons when all icons are disabled */
+@media -moz-pref("firefoxgx.icon.disabled") {
+    /* Text */
+    #context-navigation > .menuitem-iconic {
+        /* Remove icon */
+        > .menu-icon { display: none !important; }
+    }
+}
+
+/* 'back-forward-reload-addBookmark' buttons size \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media not -moz-pref("firefoxgx.icon.disabled") {
     
-/* Arrow */
+    #context-navigation > .menuitem-iconic {
+        & > .menu-icon {
+            margin-top: var(--space-xxsmall) !important;
+            margin-inline-end: var(--space-small) !important;
+            padding: unset !important;
+        }
+    }
     
-.menu-right {
-        margin-inline-end: 10px !important;
-}}
+    /* For RTL languages \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    #context-back:-moz-locale-dir(rtl), 
+    #context-forward:-moz-locale-dir(rtl), 
+    #context-reload:-moz-locale-dir(rtl) {
+        transform: none !important;
+    }
+    
+    /* icons - Invert horizontal */
+    #context-navigation > .menuitem-iconic {
+        & > .menu-icon:-moz-locale-dir(rtl) {
+            transform: scaleX(-1);
+        }
+    }
+}

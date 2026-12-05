@@ -1,366 +1,614 @@
-/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
    https://github.com/Godiesc/firefox-gx */
 
-/* Selected tab line color */
-
-#tabbrowser-tabs {
-    --tab-selected-outline-color: transparent !important;
+/* Remove Top space when menubar is always active or 'Alt' state \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media not -moz-pref("firefoxgx.oneline") {
+    :root:not([chromehidden*="menubar"]):has(
+    #toolbar-menubar:not([autohide],[collapsed]), 
+    #toolbar-menubar:is([autohide]):not([inactive])) { /* not collapsed - test it in linux with global menu enabled */
+        --my-tab-margin-top: 0px !important;
+    }
 }
 
-/* Animation color on 'page load' */
-
-#tabbrowser-tabs {
-    --tab-loading-fill: var(--general-color) !important;
+/* Top space in non-maximized window \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media not (-moz-pref("firefoxgx.tree-tabs") or -moz-pref("sidebar.verticalTabs")) {
+    :root:is([customtitlebar][sizemode="normal"]) {
+        --my-tab-margin-top: 0px !important;
+        --windowed-top-padding: 6px;
+    }
 }
 
-/* Top space in non-maximized window */
-
-:root[tabsintitlebar][sizemode="normal"] {
-    --windowed-top-padding: 8px;
-}
-
-:root[tabsintitlebar][sizemode="normal"] #TabsToolbar {
+:root:is([customtitlebar][sizemode="normal"]) #toolbar-menubar:is([autohide][inactive],[collapsed]) ~ #TabsToolbar {
     padding-block-start: var(--windowed-top-padding, 0px) !important;
 }
 
-/* _____________________________________________________________ Selected tab _____________________________________________________________ */
-
-/* Remove the opacity difference on focused and unfocused window */
-
-:root[tabsintitlebar] #titlebar:-moz-window-inactive { opacity: 1 !important; }
-
-/* Necessary so that the first 'selected' tab does not remain under 'left-sidebar' */
-
-.tabbrowser-tab[selected] { z-index: 1 !important; }
-
-#titlebar{
-  will-change: unset !important;
-  transition: none !important;
-  opacity: 1 !important;
+/* Apply the padding in 'oneline' feature in all escenarios of menubar */
+@media -moz-pref("firefoxgx.oneline") and ((not -moz-pref("sidebar.verticalTabs")) and (not -moz-pref("firefoxgx.tree-tabs"))) {
+    :root:is([customtitlebar][sizemode="normal"]) :is(#toolbar-menubar, #TabsToolbar):not([autohide][inactive],[collapsed]) {
+        padding-block-start: var(--windowed-top-padding, 0px) !important;/**/
+    }
 }
 
-/* New selected tab shape */
+/* Tabs toolbar needed changes \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
 
-.tab-background, .tab-stack::before{ clip-path: polygon(5px 0%, 200% 0%, 0% 200%, 0% 5px); }
+#TabsToolbar {    
+    /* Test in 'oneline' feature */
+    will-change: unset !important;
+    
+    /* Add drag space in 'Tabs toolbar */
+    .toolbar-items {
+        margin-inline-end: var(--my-titlebar-spacer-width);
+        
+        @media (-moz-gtk-csd-reversed-placement), (-moz-platform: macos) {
+            margin-inline-end: 0px;
+        }
+    }       
+}
 
-.tab-background{ margin-block-start: 1px !important; margin-inline: 1px !important; border-radius: 0px 2px 0px 0px !important;}
+/* Gradient under tabs-bar \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#TabsToolbar::before {
+    content: "" !important; position: absolute !important; align-self: end !important;
+    inset-inline-start: calc(var(--my-elements-left-margin, 0px) - 1px) !important;
+    width: 100% !important;
+    border-block-end: 1px solid var(--general-color) !important;
+    border-image: var(--panel-separator-zap-gradient1) 1 !important;
+    /* vÂ¯Â¯ Important: Test it with oneline feature + using solid theme - Corrects the display of web content above this line */
+    /* Below the selected tab (z-index 3): the line is CUT by the selected tab
+       and picks up again on its right side, for as long as the gradient keeps
+       some opacity. It stays below the vertical rail edge (z-index 3) too, so
+       the rail's own line still ends exactly on this row at the corner. */
+    z-index: 2 !important;
+}
 
-.tab-background:is([selected]){
-    background-image: linear-gradient(var(--toolbar-bgcolor, transparent), var(--toolbar-bgcolor, transparent)), 
-                      var(--lwt-additional-images,none), var(--lwt-header-image, none) !important;
-    background-position: 0 0, var(--lwt-background-alignment), right top !important;
-    background-repeat: repeat-x, var(--lwt-background-tiling), no-repeat !important;
-    background-size: auto 100%, var(--lwt-background-size, auto auto), auto auto !important;
-    background-attachment: scroll, fixed, fixed !important;
+/* Necessary so that the 'selected' tab shows over gradient line _-^ 
+-  Test it in oneline & tab-shapes features */
+
+.tabbrowser-tab[visuallyselected] { z-index: 3 !important; }
+
+/* -------------------------------- Horizontal tabs --------------------------------- Â¬
+- Don't use '#tabbrowser-tabs[orient="horizontal"]' - to keep easy code in other files \ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media (not -moz-pref("sidebar.verticalTabs")) {
+    
+    /* General tab styles \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .tabbrowser-tab {
+        /* Tab shape - Test it too with 'tab-shapes' feature */
+        --my-tab-background-clip: polygon(5px 0, 100% 0, 100% 100%, 0 100%, 0 5px); 
+    }
+    
+    .tab-background {
+        --tab-border-radius: 0px 3px 0px 0px !important;
+        border: none !important;    /* Test it in splitview into a group */
+        margin-block-start: calc(1px + var(--my-tab-margin-top, 0px)) !important;
+        margin-inline: 1px !important;
+        clip-path: var(--my-tab-background-clip);
+
+        /* Remove unwanted roundness in splitview */
+        tab-split-view-wrapper & {
+            --tab-border-radius: 0px !important;
+            margin-block-end: 1px !important;
+        }
+    }
+    
+    
+    /* Selected tab \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .tabbrowser-tab[visuallyselected] {
+        .tab-background,
+        .tab-background::before,
+        .tab-background::after {
+            background-image: linear-gradient(var(--tab-group-background-color, var(--toolbar-background-color)), var(--tab-group-background-color, var(--toolbar-background-color))),
+                linear-gradient(var(--tab-group-background-color, var(--my-tab-background-color-filter)), var(--tab-group-background-color, var(--my-tab-background-color-filter))),
+                var(--toolbox-background-image, none),
+                linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color, Field)) !important;
+            background-position: 0 0, 0 0 , var(--lwt-background-alignment) !important;
+            background-position-y: top !important;
+            background-repeat: no-repeat, no-repeat, var(--lwt-background-tiling) !important;
+            /* '--my-background-size' used for 'main-image' feature and in 'Private window' */
+            background-size: var(--my-background-size, var(--lwt-background-size)) !important;
+            background-attachment: fixed !important;
+            box-shadow: none !important;
+            background-clip: padding-box;
+        }
+
+        /* Tab border */
+        .tab-stack::before {
+            content: "";
+            display: flex;
+            min-height: inherit;
+            grid-area: 1/1;
+            margin-block-start: var(--my-tab-margin-top, 0px) !important;
+            --tab-border-radius: 0px 2px 0px 0px !important;
+            border-radius: var(--tab-border-radius) !important;
+            clip-path: var(--my-tab-background-clip);
+            background: var(--tab-group-color, var(--general-color)) !important;
+        }
+
+        /* Tab border in split view */
+        tab-split-view-wrapper & .tab-stack::before {
+            --tab-border-radius: 0px !important;
+        }
+    }
+
+    /* Align tab content */
+    .tab-content {
+        margin-block-start: calc(0px + var(--my-tab-margin-top, 0px)) !important;
+    }
+}
+
+/* _________ Vertical tabs _________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#tabbrowser-tabs[orient="vertical"] {
+    .tab-background {
+        --tab-border: var(--border-width) solid var(--tab-border-color);
+        --border-width: 1px;
+        --tab-border-radius: 5px !important;
+        corner-shape: bevel !important;
+    }
+}
+
+/* Margins for horizontal tabs \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media (not -moz-pref("firefoxgx.tab-shapes")) and (not -moz-pref("sidebar.verticalTabs")) {
+    
+    /* Space between tabs */
+    .tabbrowser-tab:not(:last-of-type) {
+        padding-inline-end: 1px !important;
+        
+        /* Bug fix - Remove this space when group is collapsed */
+        tab-group[collapsed] & {
+            padding-inline-end: 0px !important;
+        }
+    }
+
+    /* Margin last element into a group */
+    tab-group:not([collapsed]) :is(.tabbrowser-tab, tab-split-view-wrapper)[last-tab-or-split-view] {
+        margin-inline-end: 1px !important;
+        box-shadow: inset 0 calc(0px - var(--tab-group-line-thickness)) 0px 0px var(--tab-group-color) !important;
+        border-inline-end: 3px solid transparent !important;
+    }
+
+    /* Spliter tabs in last group position - last tab */
+    tab-group:not([collapsed]) tab-split-view-wrapper[last-tab-or-split-view] :last-child .tab-stack::after {
+        content: "";
+        min-height: calc(100% + 2px);
+        grid-area: 1/1;
+        border-inline-end: 3px solid transparent !important;
+        margin-inline-end: -3px !important;
+        border-image: linear-gradient(to bottom, transparent calc(var(--my-tab-margin-top, 0px) - 2px), var(--tab-group-background-color) calc(var(--my-tab-margin-top, 0px) - 2px) ) 1 !important;/**/
+    }
+}
+
+/* _____________________________________________________ Split view _____________________________________________________ 
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+tab-split-view-wrapper {
+    border-radius: 0px !important;
     background-color: transparent !important;
-    box-shadow: none !important;
-    background-clip: padding-box;
-    border-radius: 0px 2px 0px 0px !important;
+    
+    /* Tab Background when 'hover' */
+    &:hover {
+        .tab-background {
+            background-color: var(--tab-background-color-hover) !important;
+        }
+    }
+
+    /* Split container background when has an active tab \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    &[hasactivetab] {
+        & .tabbrowser-tab {
+            
+            /* background color for non selected tab */
+            .tab-background {
+                background-color: var(--tab-background-color-hover, var(--color-accent-primary-xsmall)) !important;
+            }
+            
+            /* Selected tab */
+            &:not([visuallyselected]):hover .tab-background {
+                background-color: var(--color-accent-primary-small) !important;
+            }
+            
+            /* Transparent sepataror when a tab is active */
+            .tab-stack {
+                border-image: none !important;
+            }
+
+            /* Split 'selected tab' background - Test it in theme with images */
+            &[visuallyselected] .tab-background {
+                box-shadow: inset 0 0 100px var(--color-accent-primary-active) !important;
+            }
+        }
+    }
 }
 
-.tabbrowser-tab[selected] > .tab-stack::before{
-    content: "";
-    display: flex;
-    min-height: inherit;
-    border-radius: var(--tab-border-radius);
-    grid-area: 1/1;
-    margin-block: var(--tab-block-margin);
-  /* Edit gradient colors here */
-    background: var(--general-color) !important;
-    border-radius: 0px 2px 0px 0px !important;
+/* Split styles - Horizontal tabs \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#tabbrowser-tabs[orient="horizontal"] {
+    
+    /* Split container */
+    tab-split-view-wrapper {
+        align-items: start !important;
+        padding-inline: 1px !important;
+        /* Smaller tab height */
+        --tab-min-height: calc(var(--tab-height-personal) - 4px) !important;
+        
+        /* Remove unwanted extra tab margin */
+        & .tabbrowser-tab {
+            padding-inline: 0px !important;
+            
+            /* Style left tab */            
+            &:first-child {
+                --my-tab-background-clip: polygon(5px 0, 100% 0, 100% 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+            }
+
+            /* Style right tab */
+            &:last-child {
+                --my-tab-background-clip:  polygon(calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 0);
+                
+                /* Separator */
+                .tab-stack {
+                    border-image: 0 1 linear-gradient( transparent calc(25% + var(--my-tab-margin-top, 0px)/1.3), var(--tab-group-color,var(--color-accent-primary-hover)) calc(25% + var(--my-tab-margin-top, 0px)/1.3),
+                        var(--tab-group-color,var(--color-accent-primary-hover)) calc(75% + var(--my-tab-margin-top, 0px)/4), transparent calc(75% + var(--my-tab-margin-top, 0px)/4) );
+                }
+            }
+        }
+    }
+    
+    /* Split style when it is into a group */
+    tab-group tab-split-view-wrapper {
+        --tab-min-height: calc(var(--tab-height-personal) - 5px) !important;
+        padding-inline: 0px !important;
+    }
 }
 
-/* Remove shadow from tab label - Remove the shadow under all the tabs */
+/* Split styles - Vertical tabs \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media -moz-pref("sidebar.verticalTabs") {
+    
+    tab-split-view-wrapper {
+        padding-block: 1px !important;
+        gap: 0px !important;
+        
+        tab-group & {
+            padding-block: 0px !important;
+        }
+        
+        & .tabbrowser-tab {
+            #tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper & {
+                &:first-child {
+                    .tab-background {
+                        border-end-start-radius: 0px !important;
+                        border-end-end-radius: 0px !important;
+                        
+                        @container vertical-tabs-container (min-width: 211px) {
+                            border-start-end-radius: 0px !important;
+                            border-end-start-radius: var(--tab-border-radius) !important;
+                            border-end-end-radius: 0px !important;
+                        }
+                    }
+                    
+                    .tab-stack {
+                        @container vertical-tabs-container (max-width: 211px) {
+                            border-block-end: 1px solid transparent !important;
+                            border-image: 1 linear-gradient( to right,
+                                transparent 8px, var(--tab-group-color,var(--color-accent-primary-hover)) 8px,
+                                var(--tab-group-color, var(--color-accent-primary-hover)) calc(100% - 8px), transparent calc(100% - 8px));
+                        }
+                    }
+                }
 
+                &:last-child {
+                    .tab-background {
+                        border-start-start-radius: 0px !important;
+                        border-start-end-radius: 0px !important;
+                        
+                        @container vertical-tabs-container (min-width: 211px) {
+                            border-end-start-radius: 0px !important;
+                            border-start-end-radius: var(--tab-border-radius) !important;
+                            border-end-end-radius: var(--tab-border-radius) !important;
+                        }
+                    }
+                    
+                    .tab-stack {
+                        @container vertical-tabs-container (max-width: 211px) {
+                            border-image: none !important;
+                        }
+                        
+                        /* Split horizontal - separator line */
+                        @container vertical-tabs-container (min-width: 211px) {
+                            border-image: 0 1 linear-gradient(
+                                transparent 23%, var(--tab-group-color,var(--color-accent-primary-hover)) 23%,
+                                var(--tab-group-color,var(--color-accent-primary-hover)) 77%, transparent 77% );
+                        }
+                    }
+                }
+            }
+        }
+        
+        /* Avoid group line to dissappear: sidebar 'expand-on-hover' + sidebar collapsed + splitview begger */
+        .tab-group-line {
+            display: flex !important;
+        }
+    }
+    
+    /* Style when using 'expand-on-hover' - both styles of split when sidebar expand */
+    :root[sidebar-expand-on-hover] #tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper {
+        & .tabbrowser-tab {
+            &:first-child {
+                .tab-background {
+                    @container vertical-tabs-container (min-width: 211px) {                        
+                        border-start-end-radius: var(--tab-border-radius) !important;
+                        border-end-start-radius: 0px !important;
+                        border-end-end-radius: 0px !important;
+                    }
+                }
+            }
+
+            &:last-child {
+                .tab-background {
+                    @container vertical-tabs-container (min-width: 211px) {
+                        border-start-start-radius: 0px !important;
+                        border-start-end-radius: 0px !important;
+                        border-end-start-radius: var(--tab-border-radius) !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* ___________________________________________________________ Various Styles ___________________________________________________________
+   Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+/* Tab width reach a smaller size \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned])[fadein] {
+    --tab-min-width-pref: calc(var(--tab-min-width-personal) + 8px ) !important;
+    --tab-min-width-extra-icons: 0px !important;
+    container-name: smaller-tab;  /* used too in ogx_sound.css */
+    container-type: inline-size;
+}
+
+/* Smaller size for 'Split view' tabs */
+#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper {
+    --tab-min-width-pref: calc((var(--tab-min-width-personal) + 8px )) !important;
+
+    &:not([aria-hidden="true"]) {
+        &:has(tab:is([muted], [soundplaying], [activemedia-blocked])) {
+            min-width: calc((var(--tab-min-width-personal) + 8px ) * 2.2) !important;
+        }
+    }
+}
+
+@container smaller-tab (width < 52px) {
+    #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned])[fadein] {
+        /* Remove unwanted elements */
+        .tab-close-button,
+        .tab-label-container {
+            display: none !important;
+        }
+        
+        .tab-note-icon {
+            position: absolute !important;
+            color: transparent !important;
+        }
+
+        /* Remove unwanted margins */
+        .tab-content {
+            --tab-padding-inline: 0px !important;
+            --tab-icon-margin-inline-end: 0px !important;
+        }
+
+        /* Centered favicon */
+        .tab-icon-stack {
+            margin-inline: auto !important;
+        }
+    }
+    
+    /* Fix - remove extra padding into split */
+    #tabbrowser-tabs tab-split-view-wrapper {
+        & .tabbrowser-tab {
+            & .tab-content {
+                padding-inline: var(--tab-padding-inline) !important;
+            }
+        }
+    }
+}
+
+/* Bug fix - Overwrite default tab size in 'density:touch' */
+#tabbrowser-tabs[orient="horizontal"] {
+    :root[uidensity="touch"] & :not(tab-group)>.tabbrowser-tab[fadein]:not([pinned]),
+    :root[uidensity="touch"] & tab-group:not([collapsed]) > .tabbrowser-tab {
+        min-width: max(var(--tab-min-width-pref, var(--tab-min-width))) !important;
+    }
+}
+
+/* Smooth transition when 'hover' in 'non-selected' tab \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-background {
+    .tabbrowser-tab > .tab-stack > &:not([selected], [multiselected]) {
+        transition: background-color 0.2s ease !important;
+    }
+}
+
+/* ______ Rules for better 'multiselected' visualization ________
+   Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tabbrowser-tab[multiselected] {
+
+    /* Selected tab */
+    &[selected] {
+        .tab-background,
+        .tab-background::before,    /* 'before' & 'after' for tab-shapes config*/
+        .tab-background::after {    /* 'before' & 'after' for tab-shapes config*/
+            background: var(--tab-group-color, var(--general-color)) !important;
+            outline-color: transparent !important;
+        }
+    }
+
+    /* non-Selected tab */
+    &:not([selected]) {
+        .tab-background,
+        .tab-background::before,    /* 'before' & 'after' for tab-shapes config*/
+        .tab-background::after {    /* 'before' & 'after' for tab-shapes config*/
+            background-image: none !important;
+            filter: none !important;
+            background-color: var(--tab-group-color, var(--color-accent-primary-active)) !important;
+            outline-color: transparent !important;
+            transition: background 0.2s ease, fill 0.2s ease !important;
+        }
+    }
+}
+
+/* Bug fix: Unwanted larger tab-label-container - tested with 'oneline' in non-maximized window \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-label-container {
+    #tabbrowser-tabs:not([secondarytext-unsupported], [orient="vertical"]) & {
+        height: fit-content !important;
+    }
+}
+
+/* Remove tab-label in pinned tabs - bug fix for big tabs \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[pinned] .tab-label-container {
+    display: none !important;
+}
+
+/* Tab-label color the same as the group \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+tab-group .tab-label {
+    color: var(--tab-group-color, initial) !important;
+}
+
+/* Remove tab label shadow \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
 .tab-label { text-shadow: none !important; }
 
-#TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon, 
-#tabbrowser-tabs:not([noshadowfortests]) .tab-background:is([selected], [multiselected]) {
-    box-shadow: none !important; }
-
-#TabsToolbar{ --tabs-navbar-shadow-size: 0px !important; }
-
-/* Vertical alignment of all buttons in the 'tabs-bar' */
-
-#TabsToolbar .toolbarbutton-1 { margin: 0 0 1px !important; }
-
-/* Tab Label Vertical Alignment */
-
-.tab-content { margin-bottom: 1px !important; }
-
-/* ________________________________________________________________________________________________________________________________________ */
-
-/* Gradient under tabs */
-
-#nav-bar:not([tabs-hidden="true"]) { box-shadow: none !important; border-top: none !important; }
-
-#TabsToolbar::before{
-    content: "" !important; position: absolute !important; align-self: end !important;
-    height: 1px !important;
-    min-height: 1px !important;
-    max-height: 1px !important;
-    left: 0 !important;
-    width: 100% !important;
-    border-bottom: 1px solid var(--general-color) !important;
-    border-image: var(--panel-separator-zap-gradient2) 1 !important;
-}
-
-/* Non-selected tab :hover background-color */
-
-@media not (-moz-bool-pref:"floorpgx.tab-shapes") {
-
-    .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected], [multiselected]) {
-        background-color: transparent !important;
-    }
-    
-    /* used for smooth transition */
-    .tabbrowser-tab:not(:hover) > .tab-stack:not([selected],[multiselected]) {
-        clip-path: polygon(5px 0%, 200% 0%, 0% 200%, 0% 5px);  
-        transition: background-color 0.2s ease !important;
-    }
-
-    .tabbrowser-tab:hover > .tab-stack:not([selected],[multiselected]) {
-        background-color: color-mix(in srgb, var(--general-color) 25%, transparent) !important;
-        clip-path: polygon(5px 0%, 200% 0%, 0% 200%, 0% 5px);
-        transition: background-color 0.2s ease !important;
-    }
-
-    /* Rules for better visualization when selecting multiple tabs */
-    
-    .tabbrowser-tab:is([multiselected]):not([selected]) .tab-stack {
-        background: var(--button-hover-bgcolor) !important;
-        clip-path: polygon(5px 0%, 200% 0%, 0% 200%, 0% 5px);
-        outline-color: transparent !important;
-        transition: background 0.2s ease !important; /* Smooth transition for background color */
-    }
-    
-    .tab-background[multiselected]:not([selected]) {
-        background: transparent !important;
-        outline-color: transparent !important;
-        transition: background-color 0.2s ease !important; /* Smooth transition for background color */
-    }
-
-    .tab-background[multiselected][selected] {
-        background: var(--general-color) !important;
-    }
-}
-
-/* Margin between tabs */
-
-.tabbrowser-tab {
-    padding-inline: 0px 2px !important;
-}
-
-/* 'Open Newtab' button */
-
-#tabs-newtab-button, #TabsToolbar #new-tab-button {
-    fill: var(--general-color) !important;
-}
-
-#TabsToolbar #tabs-newtab-button image:not(.menu-iconic-icon), #TabsToolbar #new-tab-button image:not(.menu-iconic-icon) {
-    padding: 3px !important;
-    max-height: 22px !important;
-    min-height: 22px !important;
-    max-width: 22px !important;
-    min-width: 22px !important;
-    border-radius: 2px !important;
-}
-
-#tabs-newtab-button:hover .toolbarbutton-icon, #TabsToolbar #new-tab-button:hover .toolbarbutton-icon {
-    background: color-mix(in srgb, var(--general-color) 25%, transparent) !important;
-}
-
-/* Smaller size of 'tabs scroll' */
-
+/* 'tabs scroll' buttons \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
 #tabbrowser-tabs { --uc-tabs-scrollbutton-border: 0px !important; }
 
 #scrollbutton-up, #scrollbutton-down {
     border-block-width: var(--uc-tabs-scrollbutton-border, 0px) !important;
+    padding-block-start: var(--my-tab-margin-top) !important;
     margin-bottom: 1px !important;
+    border-radius: 0px !important;
 }
 
-/* Remove "Private navigation" label */
+/* Remove padding in bookmarks scroll buttons */
+.menupopup-arrowscrollbox {
+    --my-tab-margin-top: 0px !important;
+}
 
-#private-browsing-indicator-with-label > label {
+#tabbrowser-arrowscrollbox[orient="horizontal"] {
+    --my-scroll-border-image: linear-gradient(to bottom, 
+        transparent calc(var(--my-tab-margin-top) + 0px), 
+        var(--my-content-border-color) calc(var(--my-tab-margin-top) + 0px), 
+        var(--my-content-border-color) calc(100% - 2px),
+        transparent calc(var(--tab-min-height) - 2px)) 1;
+}
+
+spacer[part="overflow-start-indicator"],
+spacer[part="overflow-end-indicator"] {
+    border-image: var(--my-scroll-border-image, none) !important;
+}
+
+/* Show generic favicon when site don't give any \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-icon-image {
+  #tabbrowser-tabs[orient="horizontal"] &:not([src], [pinned], [crashed], [sharing], [pictureinpicture], [busy]) {
+      display: flex !important;
+    }
+}
+
+/* Remove "Private navigation" label \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.private-browsing-indicator-label {
     display: none !important;
 }
 
-/* Horizontal tab size */
-
-.tabbrowser-tab[fadein]:not([style^="max-width"]) {
-    max-width: 200px !important;
+/* Reduce spacing between pinned and regular tabs \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#pinned-tabs-container[orient="horizontal"] {
+    margin-inline-end: 2px !important;
 }
 
-/* Reduce spacing between pinned and regular tabs */
-
-#tabbrowser-tabs[haspinnedtabs]:not([positionpinnedtabs]) > #tabbrowser-arrowscrollbox > .tabbrowser-tab:nth-child(1 of :not([pinned], [hidden])) {
-    margin-inline-start: 0px !important;
+/* Remove left empty space on tabs when window is not maximized \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+@media (not (-moz-gtk-csd-reversed-placement)) and (not (-moz-platform: macos)) {
+    .titlebar-spacer[type="pre-tabs"] {
+        display: none !important
+    }
 }
 
-/* Remove left empty space on tabs when window is not maximized */
-
-.titlebar-spacer[type="pre-tabs"] {
-    display: none !important
+/* Size and color of the 'dot' when a tab needs attention \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected]) {
+    background-position: center bottom !important;
+    background-size: 8px 8px !important;
 }
 
-/* Size and color of the 'dot' when an tab needs attention */
-
-.tabbrowser-tab > .tab-stack > .tab-content[pinned][titlechanged]:not([selected="true"]) {
-    background-image: radial-gradient(circle, var(--general-color), var(--general-color) 2px, transparent 2px) !important;
-    background-position: center top calc(2px + var(--tabs-navbar-shadow-size)) !important;
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content[titlechanged]:not([selected]) {
+    --tab-attention-dot-color: var(--tab-group-color, var(--general-color)) !important;
+    background-position-y: bottom 2px !important;
+    background-position-x: calc(var(--my-vertical-elements-width)/2 - 2px) !important;
 }
 
-/* Code to tabs-bar reach lower height that 30px */
-
-#titlebar{ appearance: none !important; }
-
-.titlebar-buttonbox-container, .tab-close-button, .tab-label-container{
-  max-height: var(--tab-height-personal) !important;
+/* _______________________ New Tab button _______________________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#tabs-newtab-button,
+#new-tab-button,
+#vertical-tabs-newtab-button {
+    --toolbarbutton-background-color-hover: var(--color-accent-primary-xsmall) !important;
+    --toolbarbutton-background-color-active: var(--color-accent-primary-small) !important;
+    --toolbarbutton-padding-inner: calc((var(--tab-min-height) - 25px) / 2) !important;
+    padding-inline-start: var(--uc-margin-left-newtab, 5px) !important;
+    -moz-window-dragging: no-drag !important;
+    
+    /* In vertical tabs */
+    #tabbrowser-tabs[orient="vertical"] & {
+        --tab-margin-inline-inner: calc(var(--my-vertical-elements-width)/2 - 13px) !important;
+        width: calc(100% - var(--tab-margin-inline-inner)*2) !important;
+        min-height: 22px !important;
+        fill: var(--general-color) !important;
+        border-radius: var(--border-radius-urlbar-personal) !important;
+        margin-block: 3px !important;
+        justify-content: start !important;  /* To keep same position when sidebar expand/collapse */
+        
+        /* Bug fix - Code to drag in 'ogx_left-sidebar' makes this button glitch */
+        &::before { -moz-window-dragging: no-drag !important; }
+        
+        /* Alignt newtab label When Sidebar is expanded */
+        sidebar-main:is([expanded]) & {
+            --tab-icon-margin-inline-end: 5.5px !important;
+        }
+    }
 }
 
-/* Menu-bar */
-
-#main-menubar>menu{
-    background-color: transparent !important;
+/* Tab Preview \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-preview-thumbnail-container {    
+    border-top-color: var(--panel-border-color) !important;
 }
 
-#main-menubar>menu>.menubar-text{
-    padding: 1px 4px 3px 4px !important;
+#tab-preview-panel {
     margin-block-start: 0px !important;
-    margin-block-end: 1px !important;
-    margin-inline: 1px 5px !important;
+    --panel-border-radius: inherit !important;
 }
 
-@media (-moz-platform: linux) {
-#main-menubar>menu>.menubar-text{
-    margin-inline: -5px !important;
-    }}
-
-#main-menubar>menu:is(:hover,[open])>.menubar-text {
-    background-color: var(--button-active-bgcolor) !important;
-    color: white !important;
-    border-radius: 2px !important;
-    width: -moz-available !important;
-}
-
-/* 'Firefox-view' icon */
-
-toolbar:is(#TabsToolbar) #firefox-view-button {
-    padding-inline-start: 4px !important;
-}
-
-toolbar:is(#TabsToolbar) #firefox-view-button:hover .toolbarbutton-icon {
-    background-color: var(--toolbarbutton-hover-personal) !important;
-    fill: var(--general-color) !important;
-    transition: none !important;
-}
-
-:root:not([privatebrowsingmode="temporary"]) :is(toolbarbutton, toolbarpaletteitem) + #tabbrowser-tabs, 
-:root[privatebrowsingmode="temporary"] :is(toolbarbutton:not(#firefox-view-button), toolbarpaletteitem:not(#wrapper-firefox-view-button)) + #tabbrowser-tabs {
-    border-inline-start: 0px solid transparent !important;
-}
-
-toolbar:is(#TabsToolbar) #firefox-view-button .toolbarbutton-icon {
-    border-radius: var(--border-radius-urlbar-personal) !important;
-    height: calc(var(--tab-height-personal) - 6px) !important;
-    width: calc(var(--tab-height-personal) - 6px) !important;
-    padding: 4px !important;
-}   
-
-toolbar:is(#TabsToolbar) #firefox-view-button[aria-pressed="true"] .toolbarbutton-icon {
-    outline-color: transparent !important;
-    background: var(--button-hover-bgcolor) !important;
-    fill: var(--arrowpanel-color, var(--lwt-tab-text)) !important;
-    transition: none !important;
-}
-
-#firefox-view-button[aria-pressed="true"] .toolbarbutton-icon{
-    background: var(--button-hover-bgcolor) !important;
-    fill: var(--arrowpanel-color, var(--lwt-tab-text)) !important;
-}
-
-/* Tab Preview */
-
-#tab-preview-panel{
-    margin-top: 1px !important;
-    margin-right: 10px !important;
-}
-
-.tab-preview-thumbnail-container {
-    height: 140px !important;
-    border: 1px solid transparent !important;
-    border-top-style: dotted !important;
-    border-top-color: var(--button-hover-bgcolor) !important;
-}
-
-.tab-preview-thumbnail-container canvas{
-    width: -moz-available !important;
-}
-
-/* Workspaces in tabs-bar más pequeño por bug [open] */
-
-#workspaces-toolbar-button {
-    height: calc(var(--tab-height-personal) - 1px) !important;   
-}
-
-.workspaceButton {
-    min-height: 30px !important;
-}
-
-#workspacesPopupContent, #workspacesPopupContent {
-    padding-block-start: 4px !important;
-    padding-inline: 0px !important;
-    margin-inline: 0px !important;
-}
-
-#workspacesToolbarButtonPanel {
-    margin-bottom: -2px !important;
-    margin-left: -3px !important;
-}
-
-slot[part="content"] {
-    padding: 0px !important;
-    margin-inline: 0px !important;
-    }}
-
-#workspacesPopupContent toolbarbutton{
-    margin-inline: 0px !important;
-    padding-inline: 0px !important;
-    width: -moz-available !important;
-}
-
-#workspacesPopupContent toolbarbutton:hover{
-    background: linear-gradient(to right, var(--button-bgcolor) 49%, transparent) !important;
-}
-
-#workspacesPopupContent toolbarbutton[selected="true"]{
-    background: linear-gradient(to right, var(--button-active-bgcolor) 49%, transparent) !important;
-}
-
-#workspacesPopupContent toolbarbutton[selected="true"]:hover{
-    background: linear-gradient(to right, var(--button-hover-bgcolor) 49%, transparent) !important;
-}
-
-#workspacesPopupFooter,
-#workspacesPopupSeparator{
-    margin: 4px 8px 4px 6px !important;
-    border-image: linear-gradient(to left, transparent 12px, var(--general-color) 12px, transparent) 1 !important;
-}
-
-#workspacesPopupFooter #workspacesCreateNewWorkspaceButton:hover, 
-#workspacesPopupFooter #workspacesManageWorkspacesButton:hover .toolbarbutton-icon {
-    background-color: var(--button-bgcolor) !important;
-    border-radius: 4px !important;
-}
-
-/* ------------------------ config to MacOS ---------------------------
-   ------------- partial compatibility to window Controls ----------*/
-
-@media (-moz-platform: macos) {
-    #TabsToolbar {
-        padding-block-start: 6px !important;
+@media -moz-pref("sidebar.verticalTabs") {
+    #tab-preview-panel {
+        margin-block-start: -4px !important;
+        margin-inline:1px !important;
     }
-    :root:not([sizemode="fullscreen"]) .titlebar-buttonbox-container {
-        margin-inline: 6px 10px !important;
-    }
+}
+
+/* Tab Preview - Add Note  \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-preview-add-note {
+    --panel-menuitem-border-radius: var(--border-radius-medium) 0 0 var(--border-radius-medium) !important;
+    border-inline: 0px !important;
 }

@@ -1,0 +1,405 @@
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
+   https://github.com/Godiesc/firefox-gx */
+
+/* _________________________________________ New style for container line _________________________________________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+.tab-context-line {
+    opacity: 0 !important;
+}
+
+.tabbrowser-tab {
+    & .tab-throbber[busy], .tab-icon-pending, .tab-icon-image, .tab-sharing-icon-overlay {
+        outline: 2px solid var(--identity-icon-color, transparent) !important;
+        outline-offset: 2px !important;
+        border-radius: 3px !important;
+        clip-path: xywh(0px -4px calc(100% + 0px) calc(100% + 4px) round 0px);
+        transition: clip-path 0.1s ease !important;
+    }
+}
+
+/* Eliminar label del contenedor de la urlbar, manteniendo el Ã­cono */
+
+#userContext-label {
+    display: none !important;
+}
+
+/* ______________________________________________ Tabs groups styles ______________________________________________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+/* Tab groups icons in 'all tabs' button \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-group-icon.tab-group-icon {
+    list-style-image: url("../icons/tab-group-chicklet.svg") !important;
+    --menuitem-icon: url("../icons/tab-group-chicklet.svg") !important;
+}
+
+/* Tab groups icons into 'hamburger menu' \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-group-row-icon {
+    content: url("../icons/tab-group-chicklet.svg") !important;
+}
+
+/* Styles when creating a group by dragging a tab \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+/* 'Moving tab' when create a group */
+.tab-background {
+    #tabbrowser-tabs[movingtab-group] & {
+        &:is([selected], [multiselected]) {
+            margin-inline: 0px !important;
+            outline-color: var(--dragover-tab-group-color) !important;
+            outline-width: 3px !important;
+            outline-offset: -4px !important;
+            border-radius: 0px !important;
+            filter: none !important;
+            clip-path: none !important;
+            box-shadow: inset 0 -1px var(--general-color), 0 -1px var(--dragover-tab-group-color), inset 0 0 0 2px var(--dragover-tab-group-color) !important;
+            
+            &::before,
+            &::after {
+                filter: none !important;
+                clip-path: none !important;
+                margin-inline:  var(--uc-tab-corner-half-size) !important;
+            }
+        }
+    }
+}
+
+/* 'Static tab' when creating a group */
+.tabbrowser-tab[dragover-groupTarget] {            
+    .tab-background {
+        background-color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color)) !important;
+        border-radius: 0px !important;
+        outline-color: transparent !transparent;
+        clip-path: none !important;
+        color: contrast-color(var(--dragover-tab-group-color)) !important;
+        filter: drop-shadow(-1px -0px 0px var(--dragover-tab-group-color))
+            drop-shadow(1px -0.5px 0px var(--dragover-tab-group-color));
+
+        &::before,
+        &::after {
+            background-size: var(--uc-tab-corner-half-size) var(--uc-tab-corner-half-size) !important;
+            background-color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color)) !important;
+        }
+    }
+    
+    .tab-content {
+        color: contrast-color(var(--dragover-tab-group-color)) !important;
+    }
+}
+
+/* Remove group 'hover' background \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-group-label-hover-highlight {
+    background-color: transparent !important;   /* Remove background color - test too for 'Vertical tabs' */
+    margin-inline: 0px !important; /* Remove unwanted margin inline in 'Vertical tabs' */
+    padding-inline: 0px !important; /* Remove unwanted padding inline in 'Vertical tabs' */
+}
+
+/* Group line color the same when is collapsed and a tab is 'selected' \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+tab-group {
+    --tab-group-line-color: var(--tab-group-color) !important;
+    --my-group-background-margin-top: calc(var(--my-tab-margin-top) - 3px) !important;
+
+    /* Tabs group Background color */
+    & .tabbrowser-tab {
+        background-image: linear-gradient(to bottom, 
+            transparent var(--my-group-background-margin-top),
+            var(--tab-group-background-color) var(--my-group-background-margin-top),
+            var(--tab-group-background-color)) !important;
+    }
+    
+    /* Tab group 'label' style \
+    Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+    .tab-group-label {
+        line-height: calc(var(--tab-height-personal) - 12px) !important;
+        min-width: calc(var(--tab-height-personal) - 12px) !important;
+        background-color: lch(from var(--tab-group-color) l c h / 90%) !important;
+        border-radius: var(--border-radius-urlbar-personal) !important;
+        outline: 1px solid transparent !important;
+        outline-offset: -1px !important;
+        transition: outline 0.1s ease-in-out, box-shadow 0.1s ease-in-out !important;
+        box-shadow: inset 0 0 0 1px var(--tab-group-line-color) !important;
+        
+        @media (not -moz-pref("firefoxgx.tab-shapes")), -moz-pref("sidebar.verticalTabs") {
+            corner-shape: bevel !important;
+        }
+
+        /* Group Label 'hover' effect */
+        &:hover {
+            outline: 1px solid var(--tab-group-line-color) !important;
+            outline-offset: -1px !important;
+            box-shadow: inset 0 0 0 2px var(--my-scheme-border-color) !important;
+        }
+        
+        /* Style when group is collapsed */
+        [collapsed] & {
+            background-color: var(--tab-group-color-invert) !important;
+            color: var(--my-font-color) !important;
+            
+            &:hover {
+                outline: 1px solid var(--tab-group-line-color) !important;
+                outline-offset: 0px !important;
+                box-shadow: 0 0 0 1px var(--tab-group-line-color) !important;
+            }
+        }
+        
+        /* Trick to clic on border */
+        &::after {
+            -moz-window-dragging: no-drag;
+            content: ""; position: absolute;
+            inset-block-start: 0px;
+            inset-inline-start: 0px;
+            width: 100%;
+            z-index: 1;
+        }
+        
+        /* Use pseudoelement from above -^ to make the group label background^2 */
+        tab-group[hasactivetab][collapsed] & ,
+        tab-group:not([collapsed]) & {
+            &::after {
+                background-image: linear-gradient(to bottom, 
+                    transparent var(--my-group-background-margin-top),
+                    var(--tab-group-background-color) var(--my-group-background-margin-top), 
+                    var(--tab-group-background-color)) !important;
+            }
+        }
+
+        /* Click on border 'Horizontal tabs' */
+        #tabbrowser-arrowscrollbox[orient="horizontal"] & {
+            &::after {
+                height: calc(var(--tab-height-personal) + var(--my-tab-margin-top) - 2px);
+            }
+        }
+
+        /* Click on border 'Vertical tabs' */
+        #tabbrowser-arrowscrollbox[orient="vertical"] & {
+            &::after {
+                height: var(--tab-group-label-container-size);
+            }
+        }
+    }
+}
+
+/* Group 'counter' when group collapsed with a 'selected' tab on \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.tab-group-overflow-count-container {
+    background-image: linear-gradient(to bottom, 
+            transparent var(--my-group-background-margin-top),
+            var(--tab-group-background-color) var(--my-group-background-margin-top), 
+            var(--tab-group-background-color)) !important;
+    
+    .tab-group-overflow-count {
+        color: var(--tab-group-line-color) !important;
+        margin-inline: 0px !important;  /* For vertical tabs */
+    }
+    
+     /* For 'Vertical tabs' */
+    #tabbrowser-tabs[orient="vertical"] & {        
+        #tabbrowser-tabs[expanded] & {
+            margin-inline-start: 0px !important;
+        }
+
+        &::after {
+            inset-inline-start: var(--tab-group-line-toolbar-border-distance) !important;
+        }
+    }
+}
+
+/* Vertical tabs 
+#tabbrowser-tabs[orient="vertical"] tab-group[collapsed][hasactivetab]:not([movingtabgroup]) > .tab-group-label-container::after {
+            inset-inline: var(--tab-group-line-toolbar-border-distance) auto !important;
+}*/
+
+/* _____________________________________ Tabs groups styles for Horizontal tabs _____________________________________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+#tabbrowser-arrowscrollbox[orient="horizontal"] {
+    
+    /* Remove default Line under tab  */    
+    .tab-group-line {
+        opacity: 0 !important;
+    }
+    
+    /* Smaller tab height */
+    tab-group {
+        /* Distance of the line below label from the toolbar */
+        --tab-group-line-toolbar-border-distance: 2px !important;
+        /* New tab height for groups */
+        --my-group-tab-min-height: calc(var(--tab-height-personal) + var(--my-tab-margin-top) - var(--tab-group-line-toolbar-border-distance));
+        
+        & .tabbrowser-tab {
+            --tab-min-height: calc(var(--my-group-tab-min-height) - var(--my-tab-margin-top, 0px)) !important;
+            max-height: var(--my-group-tab-min-height) !important;
+            /* Group Line under each tab  */
+            &:not([multiselected]) {
+                box-shadow: inset 0 calc(0px - var(--tab-group-line-thickness)) 0px 0px var(--tab-group-color) !important;
+                
+                tab-split-view-wrapper & {
+                    box-shadow: none !important;
+                }
+            }
+        }
+        
+        /* Set height for tabs and split container */
+        tab-split-view-wrapper {
+            --tab-height-personal: calc(var(--my-group-tab-min-height) - var(--my-tab-margin-top, 0px) + 1px) !important;/**/
+            height: var(--my-group-tab-min-height) !important;
+            box-shadow: inset 0 calc(0px - var(--tab-group-line-thickness)) 0px 0px var(--tab-group-color),
+                inset 0 calc(-1px - var(--tab-group-line-thickness)) 0px 0px var(--tab-group-background-color) !important;/**/
+        }
+    }
+    
+    /* Margins tab group label */
+    tab-group[hasactivetab][collapsed],
+    tab-group:not([collapsed]) {
+        .tab-group-label-container {
+            padding-inline: 4px 4px !important;
+            
+            /* When using tab-shapes */
+            @media -moz-pref("firefoxgx.tab-shapes") {
+                padding-inline: 4px 6px !important;
+            }
+        }
+    }
+
+    .tab-group-label-container {
+        padding-block-start: var(--my-tab-margin-top) !important;
+
+        /* When using tab-shapes */
+        @media -moz-pref("firefoxgx.tab-shapes") {
+                padding-inline: var(--uc-margin-left-newtab, 0px) !important;
+        }
+    }
+    
+    /* Line under group label when group not callapsed */
+    .tab-group-label-container {
+        #tabbrowser-tabs[orient="horizontal"] tab-group:not([collapsed]) > &::after, 
+            #tabbrowser-tabs[orient="horizontal"] tab-group[collapsed][hasactivetab]:not([movingtabgroup]) > &::after {
+                inset: auto 0 var(--tab-group-line-toolbar-border-distance) 4px !important;
+        }
+    }
+    
+    .tab-group-label-container {
+        #tabbrowser-tabs[orient="vertical"] tab-group:not([collapsed]) > &::after, #tabbrowser-tabs[orient="vertical"] tab-group[collapsed][hasactivetab]:not([movingtabgroup]) > &::after {
+            width: var(--tab-group-line-thickness);
+            inset-block: 0;
+            inset-inline: 2px auto;
+            border-start-start-radius: 1px;
+            border-start-end-radius: 1px;
+        }
+    }
+}
+
+/* _____________________________________ Tabs groups styles for Vertical tabs _____________________________________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+@media -moz-pref("sidebar.verticalTabs") {
+    
+    /* Smaller tab height */
+    tab-group {
+        /* Distance of the line below label from the toolbar */
+        --tab-group-line-toolbar-border-distance: 1px !important;
+    }
+    
+    /* Line before group label container - sidebar collapsed/expanded */
+    #tabbrowser-tabs[orient="vertical"] tab-group > .tab-group-label-container::after {
+        inset-inline-start: var(--tab-group-line-toolbar-border-distance) !important;
+    }
+    
+    /* Line before each tab */
+    .tab-group-line {
+        #tabbrowser-tabs[orient="vertical"] & {
+            inset-inline: var(--tab-group-line-toolbar-border-distance) 0 !important;
+        }
+    }
+    
+    /* Splitview group line */
+    tab-group > tab-split-view-wrapper {
+        #tabbrowser-tabs[orient="vertical"] & {
+            
+            /* Remove unwanted extra margin splitview into a group - sidebar 'expanded' */
+            #tabbrowser-tabs[expanded] & {
+                margin-inline-start: 0px !important;
+            }
+            
+            /* Group line splitview into a group - sidebar 'collapsed' */
+            #tabbrowser-tabs:not([expanded]) & .tab-group-line {
+                inset-inline-start: calc(var(--tab-group-line-toolbar-border-distance) - 5px) !important;
+            }
+            /* Group line splitview into a group - sidebar 'expanded' */
+            & > .tabbrowser-tab {
+                & .tab-group-line {
+                    inset-inline-start: calc(var(--tab-group-line-toolbar-border-distance) - 3px) !important;
+                }
+            }
+        }
+    }
+    
+    #tabbrowser-tabs[orient="vertical"][expanded] tab-split-view-wrapper {
+        & .tabbrowser-tab {
+            /*--split-view-tab-strip-inset: calc(var(--tab-margin-inline-inner) - 5px) !important;/**/
+        }
+    }
+    
+    /* Less space below group label */
+    .tab-group-label-container {
+        padding-block-end: 0px !important;
+    }
+    
+    /* Group label */
+    .tab-group-label {
+        --my-group-margin-inline: calc(var(--my-vertical-elements-width)/2 - 14px);
+        text-overflow: " " !important;  /* Test it using personal 'expand-on-hover' */
+        
+        /* First letter always capitalized */
+        &::first-letter {
+           text-transform: capitalize !important;
+        }
+        
+        /* Center label in all densities */
+        margin-inline: 6px !important;
+        
+        /* Group label when sidebar is expanded  
+           Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */        
+        /* When sidebar expanded - Align the group label with the same collapsed position */
+        #tabbrowser-tabs[orient="vertical"][expanded] & {
+            padding-inline-start: calc(var(--tab-height-personal)/2 - 6px) !important;
+            width: 100% !important;
+            text-align: start !important;/**/
+            align-content: center !important;/**/
+        }
+    }
+    
+    #tabbrowser-tabs[orient="vertical"][expanded] {
+        
+        /* Remove unwanted margin in group tabs - sidebar 'expanded' */
+        & tab-group > :is(.tab-group-label-container, .tabbrowser-tab),
+        &[movingtab][movingtab-addToGroup]:not([movingtab-createGroup], [movingtab-ungroup]) .tabbrowser-tab:is(:active, [multiselected]) {
+            margin-inline-start: 0px !important;
+        }
+        
+        /* Align group line */
+        .tab-group-line {
+            inset-inline-start: var(--tab-group-line-toolbar-border-distance) !important;
+        }
+    }
+    
+    /* Continuous group line when group & sidebar are expanded */
+    
+    tab-group:not([collapsed]) .tab-group-label-container,
+    tab-group[hasactivetab] .tab-group-label-container {
+        #tabbrowser-tabs[orient="vertical"][expanded] & {
+            &::before {
+                -moz-window-dragging: no-drag;
+                content: "";
+                position: absolute;
+                inset-block-start: 0px;
+                inset-inline-start: var(--tab-group-line-toolbar-border-distance);
+                width: 100%;
+                height: 100%;
+                border-inline-start: var(--my-group-line-thickness) solid var(--tab-group-color, initial);
+            }
+        }
+    }
+}

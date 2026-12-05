@@ -1,130 +1,141 @@
 /* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
    https://github.com/Godiesc/firefox-gx */
 
-:root{  
-/* --------------------- Variables de colores, puedes poner tu color personalizado y utilizarlo -----------------------------*/  
-  --fuchsia: #fa1e4e;     --blue: #4c4cff;     --aqua: #00bfff;         --cyan: #00ffff;          --lightblue: #45a1ff;     --pink: #FF0F7E;
-  --purple: #8d35e2;      --green: #05b694;    --aquamarine: #00ffa2;   --lightgreen: #36ff4e;    --yellowbrown: #febd60;   --swampautumn: #fdf008;
-  --gray: #bfb6d2;        --orange: #ff6c22;   --yellow: #ffe20f;       --red: #ff3230;           --navyblue: #0050cE;      --poison: #cb17cf; 
-  
-/*                                                                                                                                 
-    Accent color -----> UI del navegador.  -----|                  |---- userContent <------------ Accent color
-                                                |                  |     (Add-ons, preferences and newtab page.)
-                                                v                  v                                                          */
-  --general-color: var(--lwt-toolbarbutton-icon-fill-attention, var(--fuchsia));
+:root {           /* _______________ Color variables, you can put your custom color and use it _______________ */
 
-/* __________________________________________________________  Various customizations __________________________________________________________ */
-                  /* Dark wallpapers */                                               /* Accentcolor for each wallpaper */
+  --fuchsia: #fa1e4e;     --blue: #4c4cff;       --aqua: #00bfff;        --cyan: #00ffff;        --lightblue: #45a1ff;   --pink: #FF0F7E;        --poison: #cb17cf;
+  --purple: #8d35e2;      --green: #05b694;      --aquamarine: #00ffa2;  --lightgreen: #36ff4e;  --yellowbrown: #febd60; --swampautumn: #fdf008; --cheaterman: #33ff4e;
+  --gray: #bfb6d2;        --ashgray: #737373;    --orange: #ff6c22;      --yellow: #ffe20f;      --red: #ff3230;         --navyblue: #0050cE;    --fruttidimare: #FF5959;
+  --catppuccino: #f38ba8;
   
+  
+  /* Accent color ----> UI del navegador.  -----|              Newtab Accent color |                              |--- userContent <----- Accent color
+                                                v                                  v                              v    (Some 'about:' pages)     */
+  --general-color: var(--toolbarbutton-icon-fill-attention, var(--lwt-sidebar-highlight-background-color, var(--fuchsia)));
+
+  /* __________________________________________________________ Various customizations _________________________________________________________ */
+  
+                  /* Dark wallpapers ¯¯¯| */                                    /* Accentcolor for each wallpaper ¯¯¯|
+                                        v                                                                            v                           */
   --wallpaper-dark1: url("../newtab/wallpaper-dark1.png") !important;           --general-color-dark1: var(--fuchsia) !important;
   --wallpaper-dark2: url("../newtab/wallpaper-dark2.png") !important;           --general-color-dark2: var(--purple) !important;
   --wallpaper-dark3: url("../newtab/wallpaper-dark3.png") !important;           --general-color-dark3: var(--blue) !important;
-  --wallpaper-dark4: url("../newtab/wallpaper-dark4.png") !important;           --general-color-dark4: var(--swampautumn) !important;
-  --wallpaper-dark5: url("../newtab/wallpaper-dark5.png") !important;           --general-color-dark5: var(--gray) !important;
+  --wallpaper-dark4: url("../newtab/wallpaper-dark4.png") !important;           --general-color-dark4: var(--green) !important;
+  --wallpaper-dark5: url("../newtab/wallpaper-dark5.png") !important;           --general-color-dark5: var(--swampautumn) !important;
+  --wallpaper-dark6: url("../newtab/wallpaper-dark6.png") !important;           --general-color-dark6: var(--cheaterman) !important;
+  --wallpaper-dark7: url("../newtab/wallpaper-dark7.png") !important;           --general-color-dark7: var(--orange) !important;
+  --wallpaper-dark8: url("../newtab/wallpaper-dark8.png") !important;           --general-color-dark8: var(--catppuccino) !important;
+  --wallpaper-dark9: url("../newtab/wallpaper-dark9.png") !important;           --general-color-dark9: var(--gray) !important;
   
-                  /* Light wallpapers */                                             /* Accentcolor for each wallpaper */
-  
+                  /* light wallpapers ¯¯¯| */                                    /* Accentcolor for each wallpaper ¯¯¯|
+                                         v                                                                            v                          */  
   --wallpaper-light1: url("../newtab/wallpaper-light1.png") !important;         --general-color-light1: var(--fuchsia) !important;
   --wallpaper-light2: url("../newtab/wallpaper-light2.png") !important;         --general-color-light2: var(--purple) !important;
   --wallpaper-light3: url("../newtab/wallpaper-light3.png") !important;         --general-color-light3: var(--blue) !important;
   --wallpaper-light4: url("../newtab/wallpaper-light4.png") !important;         --general-color-light4: var(--fuchsia) !important;
   --wallpaper-light5: url("../newtab/wallpaper-light5.png") !important;         --general-color-light5: var(--lightgreen) !important;
-    }
-
-@media (prefers-color-scheme: dark){ :root{
-  --lwt-main-image:  url("../newtab/wallpaper-dark1.png") !important;                  /* new-tab page image - dark theme */
-  --lwt-private-image:  url("../newtab/private-dark.png") !important;                 /* new-tab private-page image - dark theme */
-  --brightness-wallpaper: brightness(99%);                                                   /* 99% -> default ; 51% -> to <<main-image>> config */ }}
-  
-@media (prefers-color-scheme: light){ :root{
-  --lwt-main-image:  url("../newtab/wallpaper-light1.png") !important;                 /* new-tab page image - white theme*/
-  --lwt-private-image:  url("../newtab/private-light.png") !important;                /* new-tab private-page image - white theme*/
-  --brightness-wallpaper: brightness(99%);                                                   /* 99% -> default and Main-image config */ }}
-
-:root[privatebrowsingmode="temporary"]{ --general-color: var(--purple) !important; }         /* Accent color private mode */
-  
-:root{  
-  --wallpaper-size: cover;                                                                   /* cover-> default ; auto auto -> to <<main-image>> config */
-  
-  --tab-height-personal: 30px ;                                                              /* Tamaño altura de pestañas - 30px mínimo*/
-  --toolbar-height-personal: 38px ;                                                          /* Toolbar height - 32px mínimo*/
-  
-  --menu-label: "Menu" ;                                                                     /* Label botón -Menú- */
-  --padding-left-tab: 74px ;                                                                 /* Tamaño horizontal botón -Menú- */
-  --my-vertical-toolbar-width: 41px ;                                                        /* Ancho de la left-sidebar */
-  --account-label: "My Firefox Account";                                                     /* Label to replace email in hamburger-menu*/
-  
-  --left-color: var(--general-color);                                                        /* Color left logo y wordmark */
-  --right-color: #0060bfdd ;                                                                 /* Color right logo y wordmark */
-  
-  --logo-wordmark-visibility: 1 ;                                                            /* :1 visible, :0 invisible ; Logo-wordmark*/
-  --logo-wordmark-display: flex ;                                                            /* :none ->eliminar , :flex ->Mostrar;  Logo-wordmark*/
-  --searchbar-on-off: 1 ;                                                                    /* :1 visible, :0 invisible ; searchbar*/
-  --searchbar-display: flex ;                                                                /* :none ->eliminar , :flex ->Mostrar; searchbar*/
-  --orientation-display: block ;                                                              /* :block -> vertical , :flex -> horizontal ; Logo-wordmark y searchbar*/
-  
-  --newtab-pinnedsites-background: color-mix(in srgb, white 1%, transparent) ;               /* color - fondo de sitios fijados y barra de búsqueda*/
-  --newtab-pinnedsites-position-top: 0px ;                                                   /* Posición pinnedsites - top-> : 0px ; default-> : auto*/
-  
-  --selected-text-background: var(--general-color);                                          /* Selected text background */
-   
-  --personal-blur: blur(16px) ;                                                              /* Utilizado para personalizar userContent.css */
-
+  --wallpaper-light6: url("../newtab/wallpaper-light6.png") !important;         --general-color-light6: var(--green) !important;
+  --wallpaper-light7: url("../newtab/wallpaper-light7.png") !important;         --general-color-light7: var(--orange) !important;
+  --wallpaper-light8: url("../newtab/wallpaper-light8.png") !important;         --general-color-light8: var(--fruttidimare) !important;
+  --wallpaper-light9: url("../newtab/wallpaper-light9.png") !important;         --general-color-light9: var(--ashgray) !important;
 }
 
-@media (-moz-bool-pref:"firefoxgx.main-image") {
+@media (prefers-color-scheme: dark) { :root {
+  --lwt-main-image: url("../newtab/about-page-dark.png") !important;                    /* 'about:' pages wallpaper - solid dark theme */
+  --lwt-private-image: url("../newtab/private-dark.png") !important;                    /* Private New-tab wallpaper - dark theme */
+  --brightness-toolbar: 30%;                                                            /* Themes with images - dark filter to navbar - bookmarksbar */
+  --brightness-wallpaper: 100%;                                                         /* 100% -> default */ }}
+
+@media (prefers-color-scheme: light) { :root {
+  --lwt-main-image: url("../newtab/about-page-light.png") !important;                   /* 'about:' pages wallpaper - solid light theme*/
+  --lwt-private-image: url("../newtab/private-light.png") !important;                   /* Private New-tab wallpaper - light theme*/
+  --brightness-toolbar: 50%;                                                            /* Themes with images - light filter to navbar - bookmarksbar */
+  --brightness-wallpaper: 100%;                                                         /* 100% -> default */ }}
+
+:root:is(
+[privatebrowsingmode="temporary"],
+[privatebrowsingrendercomplete]) { --general-color: var(--purple) !important; }         /* Accent color for private browsing */
   
-  @media (prefers-color-scheme: dark){ :root{
-    --lwt-main-image:  url("../images/newtab/main-image-dark.png") !important;                  /* new-tab page image - white team */
-    --brightness-wallpaper: brightness(51%);                                                    /* 100% -> default ; 51% -> to <<main-image>> config */ }}
+:root {
   
-  @media (prefers-color-scheme: light){ :root{
-    --lwt-main-image:  url("../images/newtab/main-image-light.png") !important;                 /* new-tab page image - dark theme*/
-    --brightness-wallpaper: brightness(100%);                                                   /* 100% -> default and Main-image config */ }}
+  --tab-height-personal: 32px ;                                                         /* Tab height - minimum 28px */
+  --tab-min-width-personal: 22px ;                                                      /* Tab min width | default -> :76px */
+  --my-tab-margin-top: 1px ;                                                            /* Top margin of the tabs bar: keeps the click on the edge */
+  --toolbar-height-personal: 38px ;                                                     /* Toolbar height */
   
-  :root{  
-  --wallpaper-size: auto auto;                                                                  /* cover-> default ; auto auto -> to <<main-image>> config */
-    
-  --background-align-y: -69px ;                                                                 /* Alinear new-tab wallpaper to <<main-image>> config 
-                                                                                                  -69px ventana normal; 
-                                                                                                  -97px con Barra de Marcadores;
-                                                                                                  -99px con B.Menu;
-                                                                                                  -127px con B.Marcadores y B.Menu  */
-  }
+  --my-group-line-thickness: 1px !important;                                            /* Tab-group line thickness */
+
+  --menu-label: "  Menu" ;                                                              /* Hamburger menu label */
+  --padding-left-tab: 74px ;                                                            /* Horizontal size of the hamburger menu button */
+  
+  --my-newtab-elements-background: color-mix(in srgb, 
+    white 3%, var(--newtab-background-color) 30%, transparent) ;                        /* Background color of newtab elements */
+  --my-border-radius: 10px ;                                                             /* Roundness of many elements in 'about:' pages */
+  --my-blur: blur(16px) ;                                                               /* Blur on new tab page elements */
+  
+  --my-selected-text-background: var(--general-color);                                  /* Selected text background */
 }
 
-/* ----------------------------- -Main Image- + -One line- config ---------------------------- */
-
-@media (-moz-bool-pref:"firefoxgx.main-image") and (-moz-bool-pref:"firefoxgx.oneline") {  
-    :root{
-      --background-align-y: -33px ;                                                                     /* Alinear new-tab wallpaper to <<main-image>> config 
-                                                                                                           -33px ventana normal
-                                                                                                           -64px con Barra de Marcadores  */
-    }}
-
-/* ----------------------------- -Main Image- + -tree-tabs- config ---------------------------- */
-
-@media (-moz-bool-pref:"firefoxgx.main-image") and (-moz-bool-pref:"firefoxgx.tree-tabs"){  
-    :root{
-      --background-align-y: -39px ;                                                                     /* Alinear new-tab wallpaper to <<main-image>> config 
-                                                                                                           -40px ventana normal
-                                                                                                           -66px con Barra de Marcadores  */
-    }}
-
-:root{
-  /*-----------------------------------Gradientes------------------------------------*/
-  --gradient: var(--general-color) !important;                                     
-  --panel-separator-zap-gradient1: linear-gradient(to left, var(--general-color) , var(--arrowpanel-background)) !important;
-  --panel-separator-zap-gradient2: linear-gradient(to right,var(--general-color) 82% , transparent 96%) !important;
-  --panel-separator-zap-gradient3: linear-gradient(to left, var(--general-color) 90.7%, transparent 90.7%) !important;
-  --panel-separator-zap-gradient4: linear-gradient(to left, var(--general-color) , transparent) !important;
-
-  /*------------------------------Botones hover, clic--------------------------------*/
-  --button-bgcolor: color-mix(in srgb, var(--general-color) 40%, transparent) !important;             /* Button background color */
-  --button-hover-bgcolor: color-mix(in srgb, var(--general-color) 55%, transparent) !important;       /* Button background color when 'hover' */
-  --button-active-bgcolor: color-mix(in srgb, var(--general-color) 75%, transparent) !important;      /* Button background color when 'active' */
-  }
-
-@media (-moz-platform: linux ){:root{
-  --panel-separator-zap-gradient2: linear-gradient(to right, color-mix(in srgb, var(--general-color) 80%, var(--toolbar-bgcolor, Field)) 92% , transparent 100%) !important;
+@media -moz-pref("floorp.panelSidebar.enabled"),
+       -moz-pref("sidebar.revamp"), -moz-pref("firefoxgx.tree-tabs"), -moz-pref("firefoxgx.oneline") {
+  :root {
+    --my-vertical-toolbar-width: 41px ;                                                 /* Sidebar width */
+    --uc-sidebar-hover-width: 5 ;                                                       /* 'Expanded' - Sidebar width x 5 */
   }}
+
+/* -----------------------------------------------------------------------------------------------------------------------------------------------
+/* ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ Main Image config ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+
+@media -moz-pref("firefoxgx.main-image") {  
+  @media (prefers-color-scheme: dark) { :root {
+    --lwt-main-image: url("../newtab/main-image-dark.png") !important;                  /* new-tab page image - dark theme */ }}
+  
+  @media (prefers-color-scheme: light) { :root {
+    --lwt-main-image: url("../newtab/main-image-light.png") !important;                 /* new-tab page image - light theme*/ }}
+}
+
+/* -----------------------------------------------------------------------------------------------------------------------------------------------
+¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡ The following variables were not included for user editing, but are required in this file !!!!!!!!!!!!!!!!!!!!!!!!!!!! 
+¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+:root {  
+  /* ________ Various Gradientes */
+  
+  --panel-separator-zap-gradient1: linear-gradient(to right,var(--general-color) 80% , transparent calc(94% - var(--my-elements-left-margin,0px)));
+  --panel-separator-zap-gradient2: linear-gradient(to left, var(--color-accent-primary-hover) , transparent);
+  --panel-separator-zap-gradient3: linear-gradient(to right, var(--color-accent-primary-hover) 50%, transparent);
+  --panel-separator-zap-gradient4: linear-gradient(to right, var(--color-accent-primary-hover) 80%, transparent);
+  --panel-separator-zap-gradient5: linear-gradient(to left, transparent 7px,var(--color-accent-primary-hover) 7px, 
+                                                   transparent calc(100% - var(--margin-left-icons-personal) - 8px), 
+                                                   transparent calc(100% - var(--margin-left-icons-personal) - 8px)) 1;
+
+  /* ________ Reverted Gradientes for RTL Languages */
+  
+  &:-moz-locale-dir(rtl) {
+    direction: rtl;
+    --panel-separator-zap-gradient1: linear-gradient(to left,var(--general-color) 80% , transparent calc(94% - var(--my-elements-left-margin,0px)));
+    --panel-separator-zap-gradient2: linear-gradient(to right, var(--color-accent-primary-hover) , transparent);
+    --panel-separator-zap-gradient3: linear-gradient(to left, var(--color-accent-primary-hover) 50%, transparent);
+    --panel-separator-zap-gradient4: linear-gradient(to left, var(--color-accent-primary-active) 80%, transparent);
+    --panel-separator-zap-gradient5: linear-gradient(to right, transparent 7px,var(--color-accent-primary-hover) 7px, 
+                                                     transparent calc(100% - var(--margin-left-icons-personal) - 8px), 
+                                                     transparent calc(100% - var(--margin-left-icons-personal) - 8px)) 1;
+  }
+
+  /* ________________ buttons background color when 'static' - 'hover' - 'click'  ________________ */
+  
+  --color-accent-primary-xsmall: color-mix(in srgb, transparent 75%, var(--color-accent-primary));                        /* Button background color smaller */
+  --color-accent-primary-small: color-mix(in srgb, transparent 60%, var(--color-accent-primary));                         /* Button background color small */
+  --color-accent-primary-medium: color-mix(in srgb, transparent 45%, var(--color-accent-primary));                        /* Button background color medium */
+  --color-accent-primary-hover: color-mix(in srgb, var(--my-scheme-color) 24%, var(--color-accent-primary)) !important;   /* Button background color when 'hover' */
+  --color-accent-primary-active: color-mix(in srgb, var(--my-scheme-color) 40%, var(--color-accent-primary)) !important;  /* Button background color when 'active' */
+}
+
+@media (-moz-platform: linux ) { 
+  :root {
+    --panel-separator-zap-gradient1: linear-gradient(to right, var(--general-color) 80% , transparent calc(94% - var(--my-elements-left-margin, var(--uc-window-control-width, 0px)))) !important;
+
+    @media (-moz-gtk-csd-reversed-placement) {
+      --panel-separator-zap-gradient1: linear-gradient(to right, var(--general-color) 90% , transparent 95%) !important;
+    }
+  }
+}
