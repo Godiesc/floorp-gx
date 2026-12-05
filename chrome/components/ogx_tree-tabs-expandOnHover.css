@@ -1,0 +1,363 @@
+/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text.
+   https://github.com/Godiesc/firefox-gx */
+
+/* ___________________________________________________                                        ___________________________________________________
+   ___________________________________________________ 'Tree-tabs' sidebar, expand on 'hover' ___________________________________________________
+   ___________________________________________________                                        ___________________________________________________ */
+
+@media -moz-pref("firefoxgx.verticalTabs-expandOnHover") and (-moz-pref("firefoxgx.tree-tabs") or -moz-pref("sidebar.verticalTabs")) {
+
+    @media -moz-pref("firefoxgx.tree-tabs") and ((not -moz-pref("firefoxgx.left-sidebar")) or (not -moz-pref("sidebar.verticalTabs"))) {
+
+        #sidebar-box:is(
+        [sidebarcommand*="tabcenter"],
+        [sidebarcommand*="treestyletab"],
+        [sidebarcommand*="_3c078156-979c-498b-8990-85f7987dd929"]) {
+            --my-vertical-elements-width: calc(var(--my-vertical-toolbar-width) - 1px) !important;
+            /*--uc-sidebar-hover-width: 250px;/**/
+            --uc-autohide-sidebar-delay: 50ms; /* Wait 0.6s before hiding sidebar - !Neccesary to avoid bug when bookmarksbar is enable */
+            --uc-autohide-transition-duration: 200ms;
+            --uc-autohide-transition-type: linear;
+            --browser-area-z-index-sidebar: 4;
+            background-color: var(--lwt-accent-color) !important;
+            position: relative;
+            min-width: var(--my-vertical-toolbar-width) !important;
+            width: var(--my-vertical-toolbar-width) !important;
+            max-width: var(--my-vertical-toolbar-width) !important;
+            z-index: var(--browser-area-z-index-sidebar,3) !important;
+            
+            /* Sidebar Width in fullscreen \
+            ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+            :root[sizemode="fullscreen"] & {
+                min-width: 1px !important;
+                max-width: 1px !important;
+            }
+            
+            /* Remove unwanted styles defined in other css files \
+            ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+            overflow-x: visible !important;
+            box-shadow: none !important;
+            
+            &[checked] {
+                &:not([sidebar-positionend])  {
+                    margin-inline-end: 0px !important;
+                }
+
+                &:is([sidebar-positionend])  {
+                    margin-inline-start: 0px !important;
+                }
+            }
+            
+            /* This directionality flipper is played so that sidebar "grows" into the right direction \
+            ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+            direction: ltr;
+            &:is([positionend],[sidebar-positionend]):not(:-moz-locale-dir(rtl)) {
+                direction: rtl;
+            }
+            
+            /* Remove unwanter elements \
+            ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+            & #sidebar-header,          /* Header */
+            & ~ #sidebar-splitter {     /* Splitter */
+                display: none;
+            }
+            
+            /* Expand on 'hover' - animation \
+            ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+            #sidebar {
+                transition: min-width var(--uc-autohide-transition-duration) var(--uc-autohide-transition-type) var(--uc-autohide-sidebar-delay) !important;
+                will-change: min-width;
+                
+                #sidebar-box:hover & {
+                    min-width: calc(var(--uc-sidebar-hover-width) * var(--my-vertical-elements-width) - 6px) !important;
+                    transition-delay: 0ms !important;
+                }
+            }
+
+            /* Move statuspanel to the other side when sidebar 'hover' so it doesn't get covered by sidebar \
+            ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+            &:not([sidebar-positionend]):hover ~ #tabbrowser-tabbox #statuspanel {
+                inset-inline: auto 0px !important;
+            }
+            
+            &:not([sidebar-positionend]):hover ~ #tabbrowser-tabbox #statuspanel-label {
+                margin-inline: 0px !important;
+                border-left-style: solid !important; 
+            }
+            
+            /* Sidebar-box style when other sidebars aren't enable \
+            ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+            @media -moz-pref("firefoxgx.tree-tabs") and (not -moz-pref("sidebar.revamp")) and (not -moz-pref("firefoxgx.left-sidebar")) {
+                
+                /* Border inline */
+                & #sidebar {
+                    margin-block-start: calc(-1px - var(--bookmarksbar-height-personal, 0px)) !important;
+                    border-block-start: 1px solid transparent !important;
+                    background-color: var(--lwt-accent-color) !important;
+                    border-inline-end: 1px solid var(--my-content-border-color) !important;
+                    border-image: linear-gradient(to bottom,
+                        var(--general-color) var(--my-vertical-toolbar-width),
+                        var(--general-color), transparent) 1 !important;
+
+                    /* Remove border line in fullscreen */
+                    :root[sizemode="fullscreen"] &:not(:hover) {
+                        border-image: none !important;
+                        border-color: transparent !important;
+                    }
+
+                    /* Remove & add style when sidebar is on right */
+                    #sidebar-box[sidebar-positionend] & {
+                        margin-block-start: 0 !important;
+                        border-block-start: none !important;
+                        border-image: none !important;
+                    }
+                }
+
+                /* Separator top tabs only when it i on left */
+                &:not([sidebar-positionend])::before {
+                    position: absolute; content: '';
+                    width: var(--my-vertical-toolbar-width) !important;
+                    top: calc(-1px - var(--bookmarksbar-height-personal, 0px)) !important;
+                    background-color: var(--lwt-accent-color) !important;
+                    border-block-start: 1px solid transparent !important;
+                    z-index: 1 !important;
+                    border-image: linear-gradient(to right,
+                        transparent 6px , var(--my-content-border-color) 6px,
+                        var(--my-content-border-color) calc(var(--my-vertical-elements-width) - 6px), transparent calc(var(--my-vertical-elements-width) - 6px),
+                        transparent calc(var(--my-vertical-elements-width) - 1px), var(--general-color) calc(var(--my-vertical-toolbar-width) - 2px)) 1 !important;
+                }
+            }
+            
+            /* 'Sidebar-box' style when 'sidebars' are enabled \
+            ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+            @media -moz-pref("firefoxgx.tree-tabs") and (-moz-pref("firefoxgx.left-sidebar") or -moz-pref("sidebar.revamp")) {
+                & #sidebar {
+                    background-color: var(--lwt-accent-color) !important;
+                    border-inline: 0px solid var(--my-content-border-color);
+                    border-inline-width: 0px 1px;
+                }
+            }
+        }
+    }
+    
+    /* ____________ Simulate continuous line before 'nav-bar and bookmarks-bar' ____________
+    ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+    @media  (not -moz-pref("firefoxgx.left-sidebar")) and (not -moz-pref("sidebar.revamp")) {
+
+        :root:not([customizing],[sizemode="fullscreen"]):has(#sidebar-box[checked]:not([sidebar-positionend]):is(
+        [sidebarcommand*="tabcenter"],
+        [sidebarcommand*="treestyletab"],
+        [sidebarcommand*="_3c078156-979c-498b-8990-85f7987dd929"])) {
+            --my-elements-left-margin: calc(var(--my-vertical-toolbar-width) - 1px) !important;
+            --space-before-gradient-line: var(--menubar-height-personal, 0px) !important;
+            --lwt-accent-color: light-dark(#eeeeee, #0a0a10) !important;
+
+            & #navigator-toolbox::before {
+                content:"";
+                position: absolute !important;
+                top: calc(-1px + var(--menubar-height-personal, 0px)) !important;/**/
+                background-color: var(--lwt-accent-color) !important;
+                width: var(--my-elements-left-margin, 0px) !important;
+                height: var(--toolbar-height-personal) !important;
+                border-inline-end: 1px solid var(--general-color) !important;
+                z-index: 5 !important; /* Tested it when using 'left-sidebar' + 'Vertical-tabs' on right */
+            }
+        }
+    }
+
+    /* ________________________________________________ Firefox Vertical tabs, expand on hover _________________________________________________
+    ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+
+    @media -moz-pref("sidebar.verticalTabs") {
+        :root {
+            --my-expand-sidebar-width: calc(var(--uc-sidebar-hover-width) * var(--my-vertical-elements-width) + 7px);
+            --my-vertical-elements-width: calc(var(--my-vertical-toolbar-width) - 1px) !important;
+            --uc-tabs-hide-animation-duration: 200ms;
+            --uc-tabs-hide-animation-delay: 200ms;
+        }
+
+        /* Keep sidebar expanded when some contextual menus are open \
+        ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+        #main-window:has(sidebar-main:is([expanded])):has(
+        #tabContextMenu[hasbeenopened]:hover,
+        #new-tab-button-popup[hasbeenopened]:hover,
+        .tab-group-editor-panel[hasbeenopened]:hover) sidebar-main { 
+            min-width: var(--my-expand-sidebar-width) !important;
+        }
+        
+        /* Remove overflow button for 'tools-and-extensions' */
+        .more-tools-button {
+            display: none !important;
+        }
+        
+        /* Code required to make the tab smaller in width when sidebar is 'collapsed' \
+        ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */        
+         #tabbrowser-tabs[orient="vertical"] {
+             width: var(--my-vertical-elements-width) !important;
+        }
+        
+        /* Expand inside 'sidebar-main' container \
+        ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+        #sidebar-container[sidebar-launcher-expanded] {
+            /*margin-block-start: 0px !important; /* to align separator with content border */
+            overflow: visible !important;
+            max-width: var(--my-vertical-toolbar-width) !important;
+            
+            /* Top separador when sidebar is on right */
+            &[sidebar-positionend]::before {
+                position: fixed; content: '';
+                inset-block-start: -1px !important;
+                width: var(--my-vertical-toolbar-width) !important;
+                border-block-start: 1px solid var(--my-content-border-color) !important;
+                border-image: linear-gradient(to right, transparent 9px, var(--my-content-border-color) 9px,
+                    var(--my-content-border-color) calc(100% - 9px), transparent calc(100% - 9px)) 1 !important;
+                z-index: 1 !important;
+            }
+
+            /* When 'left-sidebar' is enabled add the top separator in sidebar in left side too */
+            @media -moz-pref("firefoxgx.left-sidebar") {
+                &::before {
+                    position: fixed; content: '';
+                    inset-block-start: -1px !important;
+                    width: var(--my-vertical-toolbar-width) !important;
+                    border-block-start: 1px solid var(--my-content-border-color) !important;
+                    border-image: linear-gradient(to right, transparent 9px, var(--my-content-border-color) 9px,
+                        var(--my-content-border-color) calc(100% - 9px), transparent calc(100% - 9px)) 1 !important;
+                    z-index: 1 !important;
+                }
+            }
+
+            /* Remove unneeded splitter */
+            & ~ #sidebar-launcher-splitter {
+                display: none !important;
+            }
+        }
+        
+        sidebar-main[expanded] {
+            overflow: hidden;
+            min-width: var(--my-vertical-elements-width);
+            transition: min-width var(--uc-tabs-hide-animation-duration) ease-in-out var(--uc-tabs-hide-animation-delay);
+            border-inline-end: 0.01px solid var(--my-content-border-color);
+            border-image: linear-gradient(to bottom, var(--general-color) , transparent) 1 !important;
+            background-color: var(--lwt-accent-color) !important; /* For solid themes */
+
+            @media -moz-pref("firefoxgx.left-sidebar") {
+                background-color: rgb(from var(--toolbar-background-color) r g b / 100%) !important;
+                border-image: none !important;
+            }
+            
+            /* Style for themes with images */
+            :root:is([lwtheme-image],[style*="--lwt-additional-images"]) & {
+                background-color: rgb(from color-mix(in srgb, var(--toolbar-background-color) 70%, var(--lwt-accent-color)) r g b / 100%) !important;/**/
+                
+                &::before {
+                    content: ''; height: 100vh; width: 100vw; position: fixed;
+                    background-image: linear-gradient(transparent, transparent),
+                        linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                        var(--toolbox-background-image),
+                        linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+                    background-position: 0 0 ,0 0, var(--lwt-background-alignment) !important;
+                    background-position-y: calc(1px - var(--toolbar-height-personal) - var(--menubar-height-personal, 0px)) !important;
+                    background-repeat: no-repeat, no-repeat, var(--lwt-background-tiling) !important;
+                    background-size: var(--my-background-size, var(--lwt-background-size)) !important;
+                    z-index: -1 !important;
+                    mask-image: linear-gradient(to bottom, black  var(--bookmarksbar-height-personal, 0px), transparent calc(var(--toolbar-height-personal) + 100px));/**/
+
+                    @media -moz-pref("firefoxgx.left-sidebar") {
+                        background-image: linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                            linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                            var(--toolbox-background-image),
+                            linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;/**/
+                    }
+                }
+
+                &[sidebar-positionend] {
+                    &::before {
+                        background-image: linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                            linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                            var(--lwt-header-image, none), var(--lwt-additional-images,none),
+                            linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+                    }
+                }
+            }
+            
+            /* Align image when using 'left-sidebar' showed + 'sidebar' on left */
+            @media -moz-pref("firefoxgx.left-sidebar") {
+                :root:not([sizemode="fullscreen"]):has(#PersonalToolbar:not([collapsed])) & {
+                    &:not([sidebar-positionend])::before {
+                        transform: translateX(calc(0px - var(--my-vertical-toolbar-width, 0px))) !important;
+                    }
+                }
+            }
+
+            &[sidebar-positionend] {
+                background-color: rgb(from var(--toolbar-background-color) r g b / 100%) !important;
+                transition-property: min-width, transform, box-shadow;
+                border-inline-end: none !important;
+                box-shadow: -1px 0 transparent;
+
+                &::before {
+                    background-image: linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                        linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                        var(--lwt-header-image, none), var(--lwt-additional-images,none),
+                        linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+                    inset-inline-end: 0px !important;
+                }
+            }
+            
+            /* Expand sidebar on 'hover' */
+            &:hover {
+                min-width: var(--my-expand-sidebar-width);
+                transition-delay: 0ms !important;
+                
+                &[sidebar-positionend] {
+                    transform: translateX(calc(var(--my-vertical-toolbar-width) - 100%));
+                    box-shadow: -1px 0 var(--my-content-border-color);
+                }
+            }
+        }
+
+        /* ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ Pinned tabs ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ \
+        ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+        /* Size and width */        
+        :root:has(sidebar-main:is([expanded])) #tabbrowser-tabs[orient="vertical"] #pinned-tabs-container {
+            min-width: var(--my-expand-sidebar-width) !important;
+        }
+
+        /* The selected pinned tab is visible when the sidebar is collapsed - limited to 3 rows */
+        :root:has(sidebar-main:is([expanded])) #sidebar-container:not(:hover) #pinned-tabs-container .tabbrowser-tab[selected] {
+
+            &:nth-child(-n+15){
+                grid-row-start: 3 !important;
+                grid-column-start:1 !important;
+            }
+
+            &:nth-child(-n+10){
+                grid-row-start: 2 !important;
+                grid-column-start:1 !important;
+            }
+
+            &:nth-child(-n+5){
+                grid-row-start: 1 !important;
+                grid-column-start: 1 !important;
+            }
+        }
+
+        /* Bug fix - Hide close button when not needed \
+        ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+        :root:has(sidebar-main:is([expanded])) #sidebar-container:not(:hover) {
+            & .close-icon,
+            & #tabs-newtab-button .toolbarbutton-text,
+            & #vertical-tabs-newtab-button .toolbarbutton-text {
+                opacity: 0 !important;
+                transition: opacity 0ms ease 0.2s !important;
+            }
+        }
+        
+        /* Delay 'tools' show up to quit unwanted display when not need it \
+        ¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯ */
+        .actions-list[orientation="horizontal"]:is(:hover) moz-button[type="icon ghost"]:not(:first-child) {
+            transition-delay: 0.2s !important;
+        }
+    }
+}

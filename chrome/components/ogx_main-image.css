@@ -1,149 +1,240 @@
-/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
    https://github.com/Godiesc/firefox-gx */
 
-@media (-moz-bool-pref:"firefoxgx.main-image") {
+@media -moz-pref("firefoxgx.main-image") {
 
-@media (prefers-color-scheme: dark){
-   :root[brighttext]:-moz-lwtheme,
-   :root[lwt-toolbar-field-focus-brighttext],
-   :root:-moz-lwtheme{
-      --toolbar-bgcolor: #0000007d !important;
-      --toolbar-field-background-color: transparent !important;                                                    /* toolbar_field */
-      --toolbar-field-border-color: transparent !important;                                                        /* toolbar_field_border */
-      --lwt-selected-tab-background-color: #10101900 !important;                                                   /* tab_selected */
-      --toolbarbutton-hover-background:  color-mix(in srgb, 
-        transparent 90%, color-mix(in srgb, var(--lwt-tab-text)50%, var(--general-color))) !important;             /* button_background_hover */
-      --toolbarbutton-hover-personal:  var(--toolbarbutton-hover-background) !important;                           /* Button :hover color personal */
-      --lwt-sidebar-background-color: #101019 !important;                                                          /* Sidebar-background */
-      --chrome-content-separator-color: none !important                                                            /* toolbar_bottom_separator */
-      }}
-   
-@media (prefers-color-scheme: light){
-   :root:-moz-lwtheme{
-      --toolbar-bgcolor: #ffffff7d !important;
-      --toolbar-field-background-color: transparent !important;                                                    /*"toolbar_field":"#1a1b25"*/
-      --toolbar-field-border-color: transparent !important;                                                        /*"toolbar_field_border": "#363540"*/
-      --lwt-selected-tab-background-color: #f9f9f900 !important;                                                   /*"tab_selected":"#363540"*/
-      --toolbarbutton-hover-background:  color-mix(in srgb, 
-        transparent 90%, color-mix(in srgb, var(--lwt-tab-text)50%, var(--general-color))) !important;             /* button_background_hover */
-      --toolbarbutton-hover-personal:  var(--toolbarbutton-hover-background) !important;                           /* Button :hover color personal */
-      --lwt-sidebar-background-color: #f9f9f9 !important;                                                          /*Sidebar-background*/
-      --chrome-content-separator-color: none !important;                                                           /*"toolbar_bottom_separator": "#181818"*/
-      }}
-   
-@media (prefers-color-scheme: dark){
-   :root:is([lwtheme-image],[style*="--lwt-additional-images"]) {
-      --toolbar-bgcolor: #0000007d !important;
-      --lwt-selected-tab-background-color: transparent !important;
-      }}
-   
-@media (prefers-color-scheme: light){
-   :root:is([lwtheme-image],[style*="--lwt-additional-images"]) {
-      --toolbar-bgcolor: #ffffff7d !important;
-      --lwt-selected-tab-background-color: transparent !important;
-   }}
-   
-:root:not([privatebrowsingmode="temporary"]) #navigator-toolbox {
-   --lwt-header-image: var(--lwt-main-image) !important;
-     background-image: var(--lwt-header-image) !important; 
-}
-   
-/* Sobreescribo url-bar focus from ogx_urlbar-searchbar.css */
-   
-#urlbar:not([open]):is([focused]) #urlbar-background {
-   background-color: color-mix(in srgb, var(--general-color) 20%, transparent) !important;
-}
-   
-/* background-color para botones [open] en temas solidos - sirve para igualar los colores en temas solidos y con imágenes */
-   
-#TabsToolbar, #nav-bar {   
-    --toolbarbutton-active-background: color-mix(in srgb, transparent 90%, color-mix(in srgb, var(--lwt-tab-text)80%, var(--general-color))) !important;
-}
-   
-/* Compatibilidad con Left-sidebar */
-   
-@media (-moz-bool-pref:"firefoxgx.left-sidebar") {
-
-:root:not([privatebrowsingmode="temporary"]) #PersonalToolbar,
-:root:not([privatebrowsingmode="temporary"]):is([lwtheme-image]) #PersonalToolbar, 
-:root:not([privatebrowsingmode="temporary"]):is([style*="--lwt-additional-images"]) #PersonalToolbar {
-   background: var(--lwt-main-image) !important;
-   background-position: 0 var(--tab-height-personal) !important;
-   }}
-   
-/* Compatibilidad con Left-sidebar + oneline  */
-   
-@media (-moz-bool-pref:"firefoxgx.left-sidebar") and 
-       (-moz-bool-pref:"firefoxgx.oneline"){
-
-   :root:not([privatebrowsingmode="temporary"]) #PersonalToolbar,
-   :root:not([privatebrowsingmode="temporary"]):is([lwtheme-image]) #PersonalToolbar, 
-   :root:not([privatebrowsingmode="temporary"]):is([style*="--lwt-additional-images"]) #PersonalToolbar {
-      background: var(--lwt-main-image) !important;
-      background-position: 0 64px !important;
+   /* General Variables \
+   Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+   :root {
+      &:not([privatebrowsingmode="temporary"]) {
+         --toolbox-background-image: var(--lwt-main-image) !important;                                               /* Set image */
+         --newtab-wallpaper: var(--lwt-header-image) !important;                                                     /* Test it using personal 'expand-on-hover' */
+         --toolbar-background-color: color-mix(in srgb,
+            var(--my-scheme-color), transparent var(--brightness-toolbar)) !important;                               /* Toolbar background */
+         --toolbarbutton-background-color-hover: color-mix(in srgb,
+            transparent 90%, color-mix(in srgb, var(--my-font-color) 50%, var(--general-color))) !important;         /* Button background when 'hover' */
+         --toolbarbutton-hover-personal: var(--toolbarbutton-background-color-hover) !important;                     /* Button background 'hover' personal */
       }
-             
-   /* Linea gradiente corregida 1px en la union */
-   :root:not([chromehidden~="toolbar"]) #PersonalToolbar {
-      border-image: linear-gradient(to bottom, transparent calc(var(--tab-height-personal)*2 + var(--windowed-top-padding, 0px) + 33px),
-                    var(--general-color) calc(var(--tab-height-personal)*2 + var(--windowed-top-padding, 0px) + 33px),
-                    var(--button-active-bgcolor) 42% , var(--lwt-frame) 94%) 1 !important;  
-      }}
-   
-/* Compatibilidad con Left-sidebar + tree-tabs  */
-   
-@media (-moz-bool-pref:"firefoxgx.left-sidebar") and 
-       (-moz-bool-pref:"firefoxgx.tree-tabs") and not (-moz-bool-pref:"firefoxgx.autohide-bookmarks-bar"){
-
-   :root:not([privatebrowsingmode="temporary"]) #PersonalToolbar,
-   :root:not([privatebrowsingmode="temporary"]):is([lwtheme-image]) #PersonalToolbar, 
-   :root:not([privatebrowsingmode="temporary"]):is([style*="--lwt-additional-images"]) #PersonalToolbar {
-      background: var(--lwt-main-image) !important;
-      background-position: 0 1px !important;
+      
+      /* Fix tab selected background in private window */
+      &[privatebrowsingmode="temporary"] {
+         --toolbar-background-color: color-mix(in srgb,
+            var(--my-scheme-color), transparent var(--brightness-toolbar)) !important;                               /* toolbar background */
       }
-}
-   
-/* Compatibilidad con -oneline- config */
+   }
 
-@media (-moz-bool-pref:"firefoxgx.oneline") {
-          
-   @media (prefers-color-scheme: dark){
-      :root, :root:-moz-lwtheme, :root:not(:-moz-lwtheme){
-         --lwt-selected-tab-background-color: #0000007d !important;                                                     /* tab_selected */
-   }}
-  
-   @media (prefers-color-scheme: light){
-      :root, :root:-moz-lwtheme, :root:not(:-moz-lwtheme){
-         --lwt-selected-tab-background-color: #ffffff7d !important;                                                      /* tab_selected */
-   }}
-   
-   @media screen and (min-width: 1000px){
-      #nav-bar{
-          background-color: transparent !important;
-            }}}
-   
-/* COmpatibilidad con tree-tabs config */
-   
-@media (-moz-bool-pref:"firefoxgx.tree-tabs") and (-moz-bool-pref:"firefoxgx.autohide-bookmarks-bar"){
-   
-   @media (prefers-color-scheme: dark){
-       :root:not([chromehidden~="toolbar"]):is([lwtheme-image], [style*="--lwt-additional-images"]) #PersonalToolbar{
-           --toolbar-bgcolor: #0000007d !important;
-       }
+   /* Image size and posistion - in this way to keep align in 'expand-on-hover' \
+   Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */   
+   #main-window > body {
+      --toolbox-background-size: cover !important;
+      background-position-x: left !important;
+
+      /* Sidebar 'expand-on-hover' + Sidebar on right */
+      @media -moz-pref("sidebar.visibility", "expand-on-hover") and (not -moz-pref("sidebar.position_start")) {
+         background-position-x: right !important;
+      }
    }
-   @media (prefers-color-scheme: light){
-       :root:not([chromehidden~="toolbar"]):is([lwtheme-image], [style*="--lwt-additional-images"]) #PersonalToolbar{
-           --toolbar-bgcolor: #ffffff7d !important;
-       }
+
+   /* Align tab-background image \
+   Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+   #tabbrowser-tabs[orient="horizontal"] {
+      .tabbrowser-tab:is([visuallyselected],[multiselected]) {
+         .tab-background,
+         .tab-background::before,
+         .tab-background::after {
+            --my-tab-toolbar-bgcolor: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-wallpaper));
+            background-image: linear-gradient(var(--tab-group-background-color, var(--my-tab-toolbar-bgcolor)), var(--tab-group-background-color, var(--my-tab-toolbar-bgcolor))),
+               linear-gradient(var(--tab-group-background-color, var(--toolbar-background-color)), var(--tab-group-background-color, var(--toolbar-background-color))),
+               var(--toolbox-background-image),
+               linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+            background-position-x: left !important;
+            background-size: cover !important;
+         }
+      }
    }
-   
-   #PersonalToolbar:not([customizing]),
-   :root:not([chromehidden~="toolbar"]):is([lwtheme-image],[style*="--lwt-additional-images"]) #PersonalToolbar{
-       background-image: linear-gradient(var(--toolbar-bgcolor, transparent), var(--toolbar-bgcolor, transparent)),
-                         var(--lwt-header-image, var(--lwt-additional-images, none)) !important;
-       background-position: right top !important;
-       background-repeat:  repeat !important;
-       background-size:  auto !important;
-       background-position-y: calc(0px - var(--toolbar-height-personal)) !important;
-         }}
+
+   /* Improved background when moving tab \
+   Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+   #tabbrowser-tabs:is([movingtab]) {
+      .tab-background,
+      .tab-background::before,    /* 'before' & 'after' for tab-shapes config*/
+      .tab-background::after {    /* 'before' & 'after' for tab-shapes config*/
+         background-size: auto !important;
+      }
+   }
+
+   /* I override url-bar 'focus' from ogx_urlbar-searchbar.css */
+
+   #urlbar:not([open]):is([focused]) .urlbar-background {
+        background-color: color-mix(in srgb, var(--general-color) 25%, transparent) !important;
+   }
+
+   /* background-color when buttons are 'open' in solid themes - used to match colors in solid and image themes */
+
+   :root:not([privatebrowsingmode="temporary"]) {
+      #TabsToolbar, #nav-bar, #PersonalToolbar {
+         --toolbarbutton-background-color-hover: color-mix(in srgb, transparent 90%, color-mix(in srgb, var(--my-font-color) 50%, var(--general-color))) !important;
+         --toolbarbutton-background-color-active: color-mix(in srgb, transparent 90%, var(--my-font-color)) !important;
+      }
+   }
+
+   /* fix for status panel - findbar */
+
+   #statuspanel label, 
+   findbar {
+      background-color: transparent !important;
+      background-size: 100vw 100vh !important;
+      background-position: calc(0px - var(--my-vertical-toolbar-width)) bottom !important;
+      background-attachment: fixed !important;
+      border-color: var(--my-content-border-color) !important;
+   }
+
+   /* ____________________________________________ Vertical tabs ____________________________________________
+   Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+
+   @media -moz-pref("sidebar.verticalTabs") {
+      
+      /* When using default 'expand-on-hover' \
+      Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */      
+      :root[sidebar-expand-on-hover]:not([chromehidden~="toolbar"]) {
+         
+         /* Solve border color when using base solid theme - Overwrite code from 'ogx_left-sidebar.css' */
+         #sidebar-container {
+            &[sidebar-positionend] {
+                background-color: var(--toolbar-background-color) !important;
+            }
+            
+            @media -moz-pref("floorp.panelSidebar.enabled") {
+                background-color: var(--toolbar-background-color) !important;
+            }
+        }
+         
+         sidebar-main {
+            background-color: var(--toolbar-background-color) !important;
+            --toolbar-background-color: color-mix(in srgb,                                                              /* Toolbars - web content background color */
+               var(--my-scheme-color), transparent var(--brightness-wallpaper)) !important;
+            --my-background-size: cover !important; /* Important to align image when base theme use images */
+            
+            &::before {
+               content: ''; height: 100vh; width: 100vw; position: fixed;
+               background-image: linear-gradient(transparent, transparent),
+                  linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                  var(--toolbox-background-image),
+                  linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+               background-position: left top !important;
+               background-position-y: calc(1px - var(--toolbar-height-personal) - var(--menubar-height-personal, 0px)) !important;
+               background-repeat: no-repeat !important;
+               background-size: cover !important;
+               z-index: -1 !important;
+               mask-image: none;
+            }
+            
+            /* Sidebar on right */
+            &[sidebar-positionend] {
+               /* Add this extra background to match background color - added the same background used in ogx_main-window.css */
+               --my-additional-background: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-wallpaper));
+               --toolbar-background-color: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-toolbar)) !important;
+               background-color: rgb(from color-mix(in srgb, var(--toolbar-background-color) 70%, var(--my-scheme-color)) r g b / 100%) !important;
+               
+               &::before {
+                  background-image: linear-gradient(var(--my-additional-background), var(--my-additional-background)),
+                            linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                            var(--toolbox-background-image),
+                            linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+                  background-position-y: calc(0px - var(--toolbar-height-personal) - var(--bookmarksbar-height-personal, 0px) - var(--menubar-height-personal, 0px)) !important;
+                  inset-inline-end: 0 !important;
+               }
+            }
+            
+            /* Sidebar + 'left-sidebar' */
+            @media -moz-pref("floorp.panelSidebar.enabled") {
+               &:not([sidebar-positionend]) {
+                  --my-additional-background: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-wallpaper)) !important;
+                  --toolbar-background-color: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-toolbar)) !important;
+                  
+                  &::before {
+                     background-image: linear-gradient(var(--my-additional-background), var(--my-additional-background)),
+                            linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                            var(--toolbox-background-image),
+                            linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+                     background-position-y: calc(0px - var(--toolbar-height-personal) - var(--bookmarksbar-height-personal, 0px) - var(--menubar-height-personal, 0px)) !important;
+                  }
+               }
+               
+               /* Align image only when sidebar is on left and 'left-sidebar' is showed */
+               @media -moz-pref("browser.toolbars.bookmarks.visibility", 'always') and -moz-pref("sidebar.position_start") {
+                  :root:not([lwtheme-image],[style*="--lwt-additional-images"]) & {
+                     &::before {
+                        background-position-x: calc(0px - var(--my-vertical-toolbar-width, 0px)) !important;
+                     }
+                  }
+               }
+            }
+         }
+      }
+      
+      /* Not default 'expand-on-hover' - Put image in sidebar when expand-on-hover \
+      Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */      
+      @media -moz-pref("firefoxgx.verticalTabs-expandOnHover") {
+         
+         :root:not([chromehidden~="toolbar"]) {
+            sidebar-main {
+               background-color: var(--toolbar-background-color) !important;
+               --toolbar-background-color: color-mix(in srgb,                                                              /* Toolbars - web content background color */
+                  var(--my-scheme-color), transparent var(--brightness-wallpaper)) !important;
+               /*--my-background-size: cover !important; /* Important to align image when base theme use images */
+               
+               &::before {
+                  content: '';
+                  height: 100vh !important;
+                  width: 100vw !important;
+                  position: fixed !important;
+                  background-image: linear-gradient(transparent, transparent),
+                     linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                     var(--toolbox-background-image),
+                     linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;/**/
+                  background-position: 0 0, right top ,right top !important;
+                  background-position-y: calc(1px - var(--toolbar-height-personal) - var(--bookmarksbar-height-personal, 0px) - var(--menubar-height-personal, 0px)) !important;
+                  background-repeat: repeat-x, no-repeat, no-repeat !important;
+                  background-size: var(--my-background-size, auto 100%) !important;
+                  background-attachment: fixed, fixed, fixed !important;
+                  box-shadow: none !important;
+                  background-clip: padding-box;
+                  pointer-events: none !important;
+                  mask-image: none !important;
+                  z-index: -1 !important;
+               }
+               
+               &[sidebar-positionend] {
+                  --my-additional-background: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-wallpaper)) !important;
+                  --toolbar-background-color: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-toolbar)) !important;
+                  
+                  &::before {
+                     background-image: linear-gradient(var(--my-additional-background), var(--my-additional-background)),
+                            linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                            var(--lwt-header-image, none), var(--lwt-additional-images,none),
+                            linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+                     background-position-y: calc(0px - var(--toolbar-height-personal) - var(--bookmarksbar-height-personal, 0px) - var(--menubar-height-personal, 0px)) !important;
+                  }
+               }
+               
+               /* Sidebar + 'left-sidebar' */
+               @media -moz-pref("floorp.panelSidebar.enabled") {
+                  &:not([sidebar-positionend]) {
+                     --my-additional-background: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-wallpaper)) !important;
+                     --toolbar-background-color: color-mix(in srgb, var(--my-scheme-color), transparent var(--brightness-toolbar)) !important;
+
+                     &::before {
+                        background-image: linear-gradient(var(--my-additional-background), var(--my-additional-background)),
+                           linear-gradient(var(--toolbar-background-color), var(--toolbar-background-color)),
+                           var(--lwt-header-image, none), var(--lwt-additional-images,none),
+                           linear-gradient(var(--lwt-accent-color,Field), var(--lwt-accent-color,Field)) !important;
+                        background-position-y: calc(0px - var(--toolbar-height-personal) - var(--bookmarksbar-height-personal, 0px) - var(--menubar-height-personal, 0px)) !important;
+                     }
+                  }
+               }
+            }
+         }
+      }
+   }
 }

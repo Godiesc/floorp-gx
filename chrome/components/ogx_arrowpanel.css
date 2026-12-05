@@ -1,177 +1,288 @@
-/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
+﻿/* Source file made available under Mozilla Public License v. 2.0 See the main repository for updates as well as full license text. 
    https://github.com/Godiesc/firefox-gx */
 
-/* Gradient border for dropdown menus */
-
-slot {
-    --panel-shadow-margin: 2px !important;
-    margin-inline: 3px !important;
-    margin-block-end: 4px !important;
-    border-color: var(--border-contrast-color) !important;
-    /* Borde para anuncios emergentes, por ejemplo al instalar un complemento */
-    box-shadow: inset 0px 0 0 1px var(--button-active-bgcolor) !important;
-    margin-top: 1px !important;
+/* Arrowpanel, popup menus & panels styles \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+:is(menupopup, panel):where([type="arrow"]) {
+    --my-background-image-popup: radial-gradient( 100% 90% at 50% 100%,
+                           color-mix(in srgb, var(--general-color) 10%, transparent) 0%,
+                           var(--arrowpanel-background));
+    --panel-background-color: var(--my-background-image-popup), var(--noise-urlbar-personal),
+                        var(--noise-urlbar-personal) , var(--arrowpanel-background) !important;
 }
 
-panelview {    
-    background-image: var(--noise-urlbar-personal) !important;
-    border: 1px solid #0c0a10 !important;
-    border-image: var(--panel-separator-zap-gradient1) 1 !important;
+panel:where([type="arrow"]) {
+    --panel-box-shadow: 0 0 0 1px var(--my-scheme-color) !important;
+    
+    @media (prefers-color-scheme: light) {
+        --my-scheme-color: var(--my-scheme-border-color) !important;
+    }
 }
 
-/* Margin of some dropdown menus [Open] */
-
-#downloadsPanel, #widget-overflow, #customizationui-widget-panel, #unified-extensions-panel, #notification-popup,
-#identity-popup, #permission-popup, #appMenu-popup,
-#protections-popup, #editBookmarkPanel, #full-page-translations-panel {
-    margin-top: -1px !important;
-    margin-inline: -4px !important;
+/* Alignment of popups [Open] \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.panel-no-padding[type="arrow"] {
+    margin-block: calc(-1 * var(--panel-box-shadow-margin) + 1px) !important;
+    margin-inline: calc(-1 * var(--panel-box-shadow-margin)) !important;
 }
 
-#BMB_bookmarksPopup {
-    margin-top: -3px !important;
-    margin-inline: -4px !important;
+/* Gradient border around popups -&- border color in popups like bookmark \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+:is(menupopup, panel):where([type="arrow"]) {
+    position: relative;  /* Needed for round gradient border Â¯Â¯v */
+}
+                                         /* not: Firefox info messages */
+:is(menupopup, panel):where([type="arrow"]):not(#feature-callout)::after {
+    content: "";
+    position: absolute;
+    inset: var(--panel-box-shadow-margin);
+    border-radius: var(--panel-border-radius);
+    padding: 1px;
+    background-position: center center !important;
+    background: radial-gradient(ellipse at center, var(--color-accent-primary-hover), transparent);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none !important;
 }
 
-addon-install-confirmation-notification {
-    margin-inline: 1px !important;
+/* Panels like 'search engine' - 'open'  - affect too the group tabs preview list */
+.toolbar-menupopup {
+    &, 
+    & menupopup {
+        margin-block-start: 0px !important;
+    }
 }
 
-/* Gradient background color when :hover over different items in the main menus */
+/* Margin bottom last item of popups */
 
-.protections-popup-category:not(#appMenu-popup toolbarbutton,[disabled]):hover, .protections-popup-footer-button:not(#appMenu-popup toolbarbutton):hover, 
+.panel-subview-footer-button {
+    --panel-menuitem-margin-inline: 4px !important;
+}
+
+/* Gradient background color when ':hover' over different items in the main menus \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.protections-popup-category:not(#appMenu-popup toolbarbutton,[disabled]):hover, 
+.protections-popup-footer-button:not(#appMenu-popup toolbarbutton):hover, 
 #protections-popup-show-report-stack:not(#appMenu-popup toolbarbutton):hover > .protections-popup-footer-button:not(#appMenu-popup toolbarbutton), 
-panelview .toolbarbutton-1:not([disabled], [open]:not(#appMenu-popup toolbarbutton)):is(:hover), toolbarbutton.subviewbutton:not([disabled], [open], 
-.subviewbutton-back):is(:hover), .navigable.subviewbutton:not([disabled], [open]):is(:hover), menu.subviewbutton:not([disabled])[_moz-menuhover], 
-menuitem.subviewbutton:not([disabled])[_moz-menuhover], .widget-overflow-list .toolbarbutton-1:not([disabled], [open]):is(:hover), 
-.toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton:not([disabled], [open]):is(:hover) {
-    background: linear-gradient(to right, var(--button-bgcolor) 49%, transparent) !important;
-    color: var(--arrowpanel-color, var(--lwt-tab-text)) !important;
+panelview .toolbarbutton-1:not([disabled],[open]:not(#appMenu-popup toolbarbutton)):is(:hover), 
+toolbarbutton.subviewbutton:not([disabled], [open], .subviewbutton-back, .unified-extensions-item-action-button):is(:hover), 
+.navigable.subviewbutton:not([disabled], [open]):is(:hover),
+menu.subviewbutton:not([disabled])[_moz-menuhover], 
+menuitem.subviewbutton:not([disabled])[_moz-menuhover], 
+tab-groups-list>.subviewbutton:hover,
+.widget-overflow-list .toolbarbutton-1:not([disabled], [open]):is(:hover), 
+.toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton:not([disabled], [open]):is(:hover),
+#downloadsListBox > richlistitem[state="1"][exists].hoveringMainArea:hover {
+    background: var(--panel-separator-zap-gradient3) !important;
+    color: contrast-color(var(--color-accent-primary-hover)) !important;
+    --panel-text-color: contrast-color(var(--color-accent-primary-hover)) !important;   /* Test it in 'accout' button */
 }
 
-/* Background color when clicking on different items in the main menus */
-
-.protections-popup-category:active:not([disabled]), .protections-popup-footer-button:active, #protections-popup-show-report-stack:active > .protections-popup-footer-button, 
-panelview .toolbarbutton-1:not([disabled]):is(:active, [open]), toolbarbutton.subviewbutton:not([disabled], .subviewbutton-back):is(:active, [open]), 
-.navigable.subviewbutton:not([disabled]):is(:active, [open]), menu.subviewbutton:not([disabled])[_moz-menuactive], .panel-banner-item:hover, 
-menuitem.subviewbutton:not([disabled])[_moz-menuactive], .widget-overflow-list .toolbarbutton-1:not([disabled]):is(:active, [open]), 
-.toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton:not([disabled]):is(:active, [open]) {
-    background: linear-gradient(to right, var(--button-hover-bgcolor) 80%, transparent) !important;
+/* Background color when clicking on different items in the main menus \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.protections-popup-category:active:not([disabled]), 
+.protections-popup-footer-button:active, 
+#protections-popup-show-report-stack:active > .protections-popup-footer-button, 
+panelview .toolbarbutton-1:not([disabled]):is(:active, [open]), 
+toolbarbutton.subviewbutton:not([disabled], .subviewbutton-back,.unified-extensions-item-action-button):is(:active, [open]), 
+.navigable.subviewbutton:not([disabled]):is(:active, [open]), 
+menu.subviewbutton:not([disabled])[_moz-menuactive], .panel-banner-item:hover, 
+menuitem.subviewbutton:not([disabled])[_moz-menuactive], 
+tab-groups-list>.subviewbutton>:active,
+.widget-overflow-list .toolbarbutton-1:not([disabled]):is(:active, [open]), 
+.toolbaritem-combined-buttons:is(:not([cui-areatype="toolbar"]), [overflowedItem="true"]) > toolbarbutton:not([disabled]):is(:active, [open]),
+#downloadsListBox > richlistitem[state="1"][exists].hoveringMainArea:active {
+    background: var(--panel-separator-zap-gradient4) !important;
+    color: contrast-color(var(--color-accent-primary-hover)) !important;
+    --panel-text-color: contrast-color(var(--color-accent-primary-hover)) !important;   /* Test it in 'accout' button */
 }
 
-/* Colors on disabled items */
+/* Colors on disabled items \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.subviewbutton:is([disabled]), 
+.subviewbutton:where([disabled="true"]):hover {       
+    color: color-mix(in srgb, currentColor 70%, transparent) !important;
+    fill:  color-mix(in srgb, currentColor 70%, transparent) !important;
+}
 
-.subviewbutton:is([disabled]), .subviewbutton:where([disabled="true"]):hover {       
-    -moz-context-properties: fill;
-    color: color-mix(in srgb, var(--arrowpanel-color)30%, transparent) !important;
-    fill:  color-mix(in srgb, var(--arrowpanel-color)30%, transparent) !important;
+/* Shortcuts 'Ctrl +' into arrowpanels \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.subviewbutton[shortcut] {
+    &::after {
+        background-color: color-mix(in srgb, var(--my-scheme-color), var(--arrowpanel-background)) !important;
+        --text-color-deemphasized: light-dark(lch(from var(--arrowpanel-background) calc(l - 60) calc(c - 10) h),
+            lch(from var(--arrowpanel-background) calc(l + 60) calc(c + 10) h)) !important;
+        border-radius: var(--toolbarbutton-border-radius) !important;
+        padding: 4px !important;
+        margin-block: -4px !important;
+        margin-inline-end: calc(6px - var(--panel-menuitem-padding-inline)) !important;
+        font-family: monospace;
+        text-transform: uppercase;
+        font-size: 0.9rem;
     }
 
-/* Gradient line - separators */
+    &:hover::after {
+        --text-color-deemphasized: var(--my-font-color) !important;
+    }
+    
+    #appMenu-popup & {
+        margin-inline-end: 8px !important;
+    }
+}
 
+/* Shortcuts 'Ctrl +' into menubar items \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+menuitem {
+    .menu-accel::before {
+        background-color: color-mix(in srgb, var(--my-scheme-color), var(--arrowpanel-background)) !important;
+        color: light-dark(lch(from var(--arrowpanel-background) calc(l - 60) calc(c - 10) h),
+            lch(from var(--arrowpanel-background) calc(l + 60) calc(c + 10) h)) !important;
+        border-radius: var(--toolbarbutton-border-radius) !important;
+        padding: 2px 4px !important;
+        margin-block: -4px !important;
+        margin-inline: 4px -8px !important;
+        font-family: monospace;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+    }
+
+    &:hover .menu-accel::before {
+        color: var(--my-font-color) !important;
+    }
+}
+
+menupopup > menu::after {
+    margin-inline-end: -6px !important;
+}
+
+/* Keep arrow icon the same color when hover (into arrowpanel items) */
+#protections-popup-mainView .subviewbutton-nav:not(.notFound), 
+.widget-overflow-list .subviewbutton-nav, 
+.PanelUI-subView .subviewbutton-nav, 
+.tab-preview-add-note.subviewbutton-nav {
+    &:hover::after {
+        fill: contrast-color(var(--my-scheme-color)) !important;
+    }
+}
+
+/* Gradient line - separators \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
 toolbarseparator {
-    border-image: var(--panel-separator-zap-gradient1) 1 !important;
-    margin-inline: 6px !important;
+    &::before {
+        border-image: var(--panel-separator-zap-gradient2) 1 !important;
+    }
+    
+    /* Remove gradient in bookmarks 'bar' separator */
+    :is(#PlacesToolbarItems) & {
+        &::before {
+            border-image: none !important;
+        }
+    }
 }
 
-#PlacesToolbar menupopup[placespopup] menuseparator {
-    margin-inline: 4px !important;
+/* 'Manage Account' menu item \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#PanelUI-fxa-menu-manage-account-button {
+    --panel-separator-zap-gradient3: linear-gradient(to left, var(--color-accent-primary) 50%, 
+        lch(from var(--color-accent-primary) calc(l - 10) calc(c + 0) calc(h + 10)));
+    --panel-separator-zap-gradient4: linear-gradient(to left, var(--color-accent-primary) 20%, 
+        lch(from var(--color-accent-primary) calc(l - 20) calc(c + 0) calc(h + 10)));
 }
 
-/* Label color  'learn more about' */
-
-toolbar .text-link:hover, panel .text-link:hover {
-    color: var(--general-color) !important;
+/* 'Monitor' and 'Relay' items from account dropdown menu \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#PanelUI-fxa-menu .fxa-cta-button {
+    padding-inline-start: var(--margin-left-icons-personal, 0px) !important;
+    
+    .ctaMenuLogo {
+        margin-inline-end: 0.5em !important;
+    }
 }
 
-/* Downloads dropdown menu */
-
-#downloadsListBox > richlistitem {
-    border-radius: 0px !important;
-    background-color: transparent !important;
-    padding-inline: 4px 4px !important;
-    color: var(--arrowpanel-color, var(--lwt-tab-text)) !important;
-    padding-inline-end: 14px !important;
+/* Header buttons e.g. back button \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.panel-header {
+    --button-background-color-menu-active: var(--color-accent-primary-active) !important;
+    --panel-menuitem-border-radius: 3px !important;
+    --panel-header-back-icon-padding: 6px 6px 6px 4px !important;
+    --button-text-color-menu-hover: contrast-color(var(--color-accent-primary-hover)) !important;
+    --button-text-color-menu-active: contrast-color(var(--color-accent-primary-hover)) !important;
 }
 
-#downloadsListBox > richlistitem:is(:hover) {
-    background: linear-gradient(to right, var(--button-bgcolor) 70%, transparent) !important;
-    color: var(--arrowpanel-color, var(--lwt-tab-text)) !important;
+/* Color sign when moving bookmark into a folder in bookmarksbar \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+image[part='drop-indicator'] {
+  background-color: var(--general-color) !important;
 }
 
-#downloadsPanel-blockedSubview, #downloadsPanel-mainView {
-    padding: 0.62em 0.0em 0.62em 0em !important;
-}
-
-#downloadsFooterButtons .button-icon{ 
-    margin-inline: 10px 6px !important;
-}
-
-/* Sidebar colors */
-
-#sidebar-header {
-    background-color: var(--lwt-sidebar-background-color) !important;
-    border-top: 1px dotted var(--sidebar-border-color) !important;
-    padding: 4px 6px !important;
-}
-
-#sidebar-header toolbarbutton:is(:hover, [open]) {
-    background-color: var(--toolbarbutton-hover-personal) !important;
-    color: var(--general-color) !important;
-}
-
-/* Remove limit when resizing 'Firefox sidebar' */
-
-#sidebar-box {
-    max-width: none !important;
-    min-width: 1px !important;
-}
-
-/* Separator line into Firefox Sidebar items */
-
-treechildren::-moz-tree-separator {
-    border-bottom: none !important;
-    border-image: linear-gradient(to right, transparent, var(--general-color)) 1 !important;
-    margin-inline-end: 6px !important;
-}
-
-/* Hide sidebar header buttons when width is reduced */
-
-#sidebar2-header { overflow: hidden }
-
-/* 'Monitor' and 'Relay' items from account dropdown menu */
-
-#PanelUI-fxa-cta-menu .fxa-cta-button {
-    margin: var(--space-xsmall) 0px var(--space-xsmall) 0px !important;
-    padding-inline-start: 4px !important;
-}
-
-/* 'back' button */
-
-.panel-header > .subviewbutton-back {
-    border-radius: 3px !important;
-}
-
-.panel-header > .subviewbutton-back image {
-    margin-inline-start: -2px !important;
-}
-
-.panel-header > .subviewbutton-back:hover {
-    background: var(--button-hover-bgcolor) !important;
-}
-
-.panel-header > .subviewbutton-back:active {
-    background: var(--button-active-bgcolor) !important;
-}
-
-/* bug fix for Background-color when :hover on zoom buttons */
-
-.PanelUI-subView .toolbaritem-combined-buttons > .subviewbutton:is(:hover, :hover:active) {
+/* bug fix for Background-color when :hover on zoom buttons \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.PanelUI-subView .toolbaritem-combined-buttons > .subviewbutton:is(:hover, :hover:active):not([disabled]) {
     background: transparent !important;
 }
 
-/* Status bar */
+/* Remove unwanted styles in 'tabgroup' 'hover' preview \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#tabgroup-panel-content {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    
+    & .group-preview-button {
+        border-width: 0px !important;
+    }
+}
 
-:root:not([invisibleBMS]) #statusBar:not([customizing="true"]) {
-    margin-inline-start: var(--padding-left-tab) !important;
+/* _______________________ 'Firefox Messages' show in some buttons e.g. Messages of new features _______________________
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#feature-callout:not([arrow-position="inline-start-top"]) {
+    --arrow-corner-distance: 0px !important;
+    --panel-arrow-space: 16px !important;
+    --panel-box-shadow: none !important;
+    margin-inline: -28px !important;
+}
+
+#feature-callout:is([arrow-position="inline-start-top"]) {
+    --panel-arrow-space: 16px !important;
+    --panel-box-shadow: none !important;
+    margin-block-start: -26px !important;
+}
+
+/* Top position and Remove incompatibility styles \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+.arrow-box {
+    #feature-callout & {
+        top: -8px !important;
+        transform: none !important;
+        transform-style: unset !important;
+        z-index: 2 !important;
+    }
+
+    #feature-callout[arrow-position="inline-start-top"] & {
+        top: 16px !important;
+        transform: rotate(-90deg) !important;
+        inset-inline-start: -20px !important;
+    }
+}
+
+/* Replace default 'arrow' with GX style \
+Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯Â¯ */
+#feature-callout .arrow {
+    outline-color: transparent !important;
+    box-shadow: none !important;
+    width: 34px!important; 
+    height: 9px !important;
+    background-size: 34px 9px !important;
+    background-image: url("../icons/panelarrow-menu.svg") !important;
+    background-color: transparent !important;
+    -moz-context-properties: fill, stroke !important;
+    fill: var(--arrowpanel-background) !important;
+    stroke: var(--panel-border-color) !important;
+    filter: drop-shadow(0px -1px 0px var(--my-scheme-color)) !important;
+}
+
+/* Fix panel external border */
+#feature-callout .section-main {
+    background-color: var(--arrowpanel-background) !important;
+    border-radius: 3px !important;/**/
+    box-shadow: 0 0 0 1px var(--my-scheme-color) !important;/**/
 }

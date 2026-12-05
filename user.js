@@ -3,13 +3,16 @@
 
 /* Default rules */
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
-user_pref("svg.context-properties.content.enabled", true); 
-user_pref("layout.css.color-mix.enabled", true);
+user_pref("svg.context-properties.content.enabled", true);
 user_pref("browser.tabs.delayHidingAudioPlayingIconMS", 0);
-user_pref("layout.css.backdrop-filter.enabled", true);
-user_pref("browser.newtabpage.activity-stream.improvesearch.handoffToAwesomebar", false);
-user_pref("browser.newtabpage.activity-stream.newtabWallpapers.enabled", true);
-user_pref("browser.newtabpage.activity-stream.newtabWallpapers.v2.enabled", true);
+user_pref("browser.tabs.allow_transparent_browser", true);
+user_pref("sidebar.revamp.round-content-area", false);
+user_pref("layout.css.corner-shape.enabled", true);
+
+/*To active container tabs without any extension */
+user_pref("privacy.userContext.enabled", true);
+user_pref("privacy.userContext.ui.enabled", true);
+user_pref("privacy.userContext.longPressBehavior", 2);
 
 /* Make it True (only one) the rule with the form of the tab you want */
 user_pref("userChrome.tab.bottom_rounded_corner.wave",          false);
@@ -17,3 +20,10 @@ user_pref("userChrome.tab.bottom_rounded_corner.australis",     true);
 user_pref("userChrome.tab.bottom_rounded_corner.chrome",        false);
 user_pref("userChrome.tab.bottom_rounded_corner.chrome_legacy", false);
 user_pref("userChrome.tab.bottom_rounded_corner.edge",          false);
+
+/* Floorp Panel Sidebar (the GX left rail)
+   - enabled: shows the rail that the theme styles as the GX sidebar
+   - config: 'position_start' false puts the rail on the LEFT side like Opera GX.
+     Remove this line if you prefer to manage the sidebar position from Floorp Hub. */
+user_pref("floorp.panelSidebar.enabled", true);
+user_pref("floorp.panelSidebar.config", "{\"globalWidth\":400,\"autoUnload\":false,\"position_start\":false,\"displayed\":true,\"webExtensionRunningEnabled\":false,\"overlay\":false,\"openOnHover\":false}");
